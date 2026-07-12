@@ -1,0 +1,1852 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────────── */
+:root {
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #F4F1EB;
+  --bg-glass: rgba(250, 250, 248, 0.72);
+  --text-primary: #0A0908;
+  --text-secondary: #706B63;
+  --text-muted: #9E9890;
+  --gold: #2A5B96;
+  --gold-bright: #4A7FC0;
+  --silver: #A8A29C;
+  --border: rgba(42, 91, 150, 0.18);
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.10);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+  /* Photoshoot studio light — default warm; overridden per environment
+     (architecture §7 / ui-design-bible §3) */
+  --studio-light: rgba(42, 91, 150, 0.075);
+}
+
+.dark {
+  --bg-primary: #0F0E0C;
+  --bg-secondary: #1C1A17;
+  --bg-glass: rgba(20, 18, 15, 0.78);
+  --text-primary: #F5F2EC;
+  --text-secondary: #9E9890;
+  --text-muted: #6B6560;
+  --gold: #6FA8DC;
+  --gold-bright: #8FC1EE;
+  --silver: #B8B2AA;
+  --border: rgba(111, 168, 220, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --studio-light: rgba(111, 168, 220, 0.085);
+}
+
+/* ─────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 500ms ease, color 500ms ease;
+}
+
+/* ─────────────────────────────────────────────
+   LOGO SHIMMER
+───────────────────────────────────────────── */
+.logo-part {
+  position: relative;
+  display: inline-block;
+  transition: color 500ms ease;
+}
+
+.logo-part::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 15%,
+    var(--silver) 35%,
+    var(--gold) 50%,
+    #C0DBF5 56%,
+    var(--gold) 62%,
+    var(--silver) 72%,
+    transparent 82%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo-shimmer .logo-part::after {
+  opacity: 1;
+  animation: logoShimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.logo-shimmer .logo-part:nth-child(2)::after { animation-delay: 0.05s; }
+.logo-shimmer .logo-part:nth-child(3)::after { animation-delay: 0.1s; }
+
+@keyframes logoShimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -80% center; }
+}
+
+.logo-wrapper:hover .logo-part {
+  filter: drop-shadow(0 0 6px rgba(42, 91, 150, 0.28));
+}
+
+/* ─────────────────────────────────────────────
+   GLASS SURFACE
+───────────────────────────────────────────── */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border);
+}
+
+/* ─────────────────────────────────────────────
+   BACKGROUND MESH BLOBS
+───────────────────────────────────────────── */
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mesh-1 {
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 68%);
+  top: -120px; right: -80px;
+  opacity: 0.055;
+  animation: meshDrift1 28s ease-in-out infinite;
+}
+
+.mesh-2 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, var(--silver) 0%, transparent 68%);
+  bottom: -60px; left: 5%;
+  opacity: 0.045;
+  animation: meshDrift2 22s ease-in-out infinite;
+}
+
+.mesh-3 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--gold-bright) 0%, transparent 68%);
+  top: 30%; left: 42%;
+  opacity: 0.035;
+  animation: meshDrift3 32s ease-in-out infinite;
+}
+
+.mesh-4 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--silver) 0%, transparent 68%);
+  top: 8%; left: -40px;
+  opacity: 0.04;
+  animation: meshDrift4 24s ease-in-out infinite;
+}
+
+@keyframes meshDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-24px, 18px) scale(1.04); }
+  66%       { transform: translate(16px, -12px) scale(0.96); }
+}
+@keyframes meshDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(20px, -18px) scale(1.06); }
+}
+@keyframes meshDrift3 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%       { transform: translateY(14px) scale(0.97); }
+  70%       { transform: translateY(-10px) scale(1.03); }
+}
+@keyframes meshDrift4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  60%       { transform: translate(12px, 22px) scale(1.05); }
+}
+
+/* ─────────────────────────────────────────────
+   VIGNETTE
+───────────────────────────────────────────── */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 9, 8, 0.045) 100%);
+}
+
+.dark .hero-vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* ─────────────────────────────────────────────
+   AMBIENT LIGHT SWEEP — sunlight drifting through a showroom
+───────────────────────────────────────────── */
+.ambient-sweep {
+  position: absolute;
+  inset: -15% -35%;
+  background: linear-gradient(
+    100deg,
+    transparent 32%,
+    rgba(160, 196, 232, 0.045) 47%,
+    rgba(200, 224, 248, 0.07) 50%,
+    rgba(160, 196, 232, 0.045) 53%,
+    transparent 68%
+  );
+  filter: blur(46px);
+  pointer-events: none;
+  will-change: transform;
+  animation: ambientSweep 23s ease-in-out infinite alternate;
+}
+
+.dark .ambient-sweep {
+  background: linear-gradient(
+    100deg,
+    transparent 32%,
+    rgba(111, 168, 220, 0.05) 47%,
+    rgba(143, 193, 238, 0.075) 50%,
+    rgba(111, 168, 220, 0.05) 53%,
+    transparent 68%
+  );
+}
+
+@keyframes ambientSweep {
+  0%   { transform: translateX(-22%) translateY(-2%); }
+  100% { transform: translateX(22%) translateY(2%); }
+}
+
+/* ─────────────────────────────────────────────
+   BACKGROUND GLOW BREATHING
+───────────────────────────────────────────── */
+.bg-glow-breathe {
+  animation: glowBreathe 13s ease-in-out infinite;
+  transform-origin: 60% 50%;
+}
+
+@keyframes glowBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.055); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────
+   SPOTLIGHT
+───────────────────────────────────────────── */
+.hero-spotlight {
+  position: absolute;
+  width: 55%;
+  height: 65%;
+  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.07) 0%, transparent 62%);
+  pointer-events: none;
+  transition: top 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              right 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.dark .hero-spotlight {
+  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.09) 0%, transparent 62%);
+}
+
+/* ─────────────────────────────────────────────
+   GOLDEN THREAD — silk-like sway & breathing
+───────────────────────────────────────────── */
+.silk-sway {
+  animation: silkSway 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: 7.5s;
+  transform-origin: 50% 45%;
+}
+
+@keyframes silkSway {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  22%  { transform: translate(1.2px, -1.5px) rotate(0.15deg); }
+  48%  { transform: translate(-1px, 1.1px) rotate(-0.2deg); }
+  71%  { transform: translate(0.8px, 0.5px) rotate(0.1deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+.silk-breathe {
+  animation: threadBreathe 14s ease-in-out infinite;
+  animation-delay: 7.5s;
+}
+
+@keyframes threadBreathe {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.08); }
+}
+
+/* ─────────────────────────────────────────────
+   CAMERA DOLLY VEIL — directional motion-blur sweep
+   during a ModelViewport camera-angle transition
+───────────────────────────────────────────── */
+.camera-dolly-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: cameraDollyVeil 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+  will-change: opacity, transform;
+}
+
+.dark .camera-dolly-veil {
+  background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+}
+
+@keyframes cameraDollyVeil {
+  0%   { opacity: 0; transform: translateX(-6%); }
+  35%  { opacity: 0.35; }
+  65%  { opacity: 0.18; }
+  100% { opacity: 0; transform: translateX(6%); }
+}
+
+/* ─────────────────────────────────────────────
+   DASHBOARD GLASS — reflection sweep & shadow breathing
+───────────────────────────────────────────── */
+.glass-reflection-sweep {
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 62%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+  animation: glassShine 19s ease-in-out infinite;
+}
+
+.dark .glass-reflection-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.035) 48%,
+    rgba(255, 255, 255, 0.045) 52%,
+    transparent 62%
+  );
+}
+
+@keyframes glassShine {
+  0%   { transform: translateX(-120%) rotate(9deg); opacity: 0; }
+  38%  { opacity: 0; }
+  50%  { opacity: 1; }
+  62%  { opacity: 0; }
+  100% { transform: translateX(120%) rotate(9deg); opacity: 0; }
+}
+
+/* One-shot variant of glassShine (above) — the fabric weave's settle pass
+   fires once per transition rather than looping every 19s. */
+.weave-settle-sweep {
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 62%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: glassShine 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+
+.dark .weave-settle-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.035) 48%,
+    rgba(255, 255, 255, 0.045) 52%,
+    transparent 62%
+  );
+}
+
+/* One-shot specular pass timed to each gallery card's arrival (architecture
+   §9 / motion-design-bible §9). Mounts only when the card is revealed so it
+   fires exactly once per card. Reuses the glassShine keyframes above at
+   duration-base (500ms) — concurrent with the card's Framer entrance. */
+.gallery-card-sweep {
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.055) 48%,
+    rgba(255, 255, 255, 0.065) 52%,
+    transparent 62%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: glassShine 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 forwards;
+}
+
+.dark .gallery-card-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.05) 52%,
+    transparent 62%
+  );
+}
+
+.dashboard-glow-breathe {
+  animation: dashboardGlowBreathe 14s ease-in-out infinite;
+}
+
+@keyframes dashboardGlowBreathe {
+  0%, 100% { opacity: 0.85; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+
+/* ─────────────────────────────────────────────
+   PARTICLES
+───────────────────────────────────────────── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────────
+   ACTIVE INDICATOR DOT
+───────────────────────────────────────────── */
+.active-dot {
+  animation: dotPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.75); }
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL INDICATOR
+───────────────────────────────────────────── */
+.scroll-arrow {
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50%       { transform: translateY(7px); opacity: 0.35; }
+}
+
+/* ─────────────────────────────────────────────
+   BUTTONS — Premium Microinteractions
+───────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background 500ms ease, color 500ms ease;
+  text-decoration: none;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(42, 91, 150, 0.15) 45%,
+    rgba(42, 91, 150, 0.3) 50%,
+    rgba(42, 91, 150, 0.15) 55%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 0 1px var(--gold), 0 12px 32px rgba(42, 91, 150, 0.22);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-primary:disabled,
+.btn-primary:disabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 220ms ease, border-color 220ms ease, gap 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border);
+  gap: 14px;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* ─────────────────────────────────────────────
+   THEME TOGGLE
+───────────────────────────────────────────── */
+.theme-track {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 100px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: background 500ms ease, border-color 500ms ease;
+}
+
+.theme-thumb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─────────────────────────────────────────────
+   NAV LINK UNDERLINE
+───────────────────────────────────────────── */
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   FOCUS & ACCESSIBILITY
+───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   CUSTOM SCROLLBAR
+───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* ─────────────────────────────────────────────
+   PHOTOSHOOT — Studio Atmosphere
+   Separate from Hero's ambient layer. All classes
+   prefixed `photoshoot-` to avoid collision.
+───────────────────────────────────────────── */
+
+/* Pause ALL child ambient loops when section fully leaves viewport.
+   Applied by PhotoshootBackground when isVisible = false
+   (motion-design-bible §13 rule 9 / architecture §3). */
+.photoshoot-ambient-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Vignette — slightly warmer and tighter than hero's */
+.photoshoot-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(10, 9, 8, 0.05) 100%);
+}
+
+.dark .photoshoot-vignette {
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* Studio ambient sweep — vertical drift, suggests overhead studio lights
+   (architecture §7 / motion-design-bible §6) */
+.photoshoot-ambient-sweep {
+  position: absolute;
+  inset: -25% -20%;
+  background: linear-gradient(
+    168deg,
+    transparent 28%,
+    rgba(160, 196, 232, 0.038) 43%,
+    rgba(200, 224, 248, 0.055) 50%,
+    rgba(160, 196, 232, 0.038) 57%,
+    transparent 72%
+  );
+  filter: blur(56px);
+  pointer-events: none;
+  will-change: transform;
+  animation: studioLightDrift 26s ease-in-out infinite alternate;
+}
+
+.dark .photoshoot-ambient-sweep {
+  background: linear-gradient(
+    168deg,
+    transparent 28%,
+    rgba(111, 168, 220, 0.042) 43%,
+    rgba(143, 193, 238, 0.060) 50%,
+    rgba(111, 168, 220, 0.042) 57%,
+    transparent 72%
+  );
+}
+
+/* Studio light drifts subtly up/down (overhead light breathing),
+   distinct from Hero's horizontal ambient-sweep */
+@keyframes studioLightDrift {
+  0%   { transform: translateY(-14%) translateX(-6%); }
+  100% { transform: translateY(10%) translateX(6%); }
+}
+
+/* Environment-tinted mesh blobs — background color set via inline style
+   in PhotoshootBackground.jsx so the hue shifts per fabric category.
+   Reuse existing meshDrift keyframes (already defined for Hero). */
+.photoshoot-mesh-1 {
+  position: absolute;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+  top: -80px; right: -50px;
+  animation: meshDrift1 30s ease-in-out infinite;
+}
+
+.photoshoot-mesh-2 {
+  position: absolute;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  bottom: -30px; left: 6%;
+  animation: meshDrift2 24s ease-in-out infinite;
+}
+
+/* Fixed gold accent blob — not environment-reactive, adds depth */
+.photoshoot-mesh-3 {
+  position: absolute;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(42, 91, 150, 0.04) 0%, transparent 68%);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+  top: 38%; left: 44%;
+  animation: meshDrift3 20s ease-in-out infinite;
+}
+
+.dark .photoshoot-mesh-3 {
+  background: radial-gradient(circle, rgba(111, 168, 220, 0.05) 0%, transparent 68%);
+}
+
+/* Reveal bloom — opacity controlled inline (0 → 1 when Revealing/Reviewing)
+   Extra ambient surge for the campaign reveal payoff moment */
+.photoshoot-reveal-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: blur(64px);
+  will-change: opacity;
+}
+
+/* ─────────────────────────────────────────────
+   MIS ASSISTANT — cinematic video showcase
+   Static intro only (the interactive experience
+   lives on its own page). Classes prefixed `mis-`.
+───────────────────────────────────────────── */
+
+/* AI-employee product title — THE shared heading system for every AI
+   Workforce section (rendered by components/AIEmployeeTitle.jsx): first
+   line text-primary ultra-light, second line gold with a slow brushed-
+   metal shimmer travelling across it every ~8s. The shimmer is a
+   text-clipped ::after clone (the proven logo-part technique) over plain
+   flat-gold text, so the heading itself always renders reliably. Armed by
+   .mis-shimmer-play once the heading's entrance completes; the long
+   keyframe tail is the pause between sweeps. */
+.mis-hero-heading {
+  transition: filter 500ms ease;
+}
+
+.mis-hero-heading:hover {
+  filter: drop-shadow(0 0 18px rgba(42, 91, 150, 0.28));
+}
+
+.mis-hero-gold {
+  position: relative;
+  display: inline-block;
+}
+
+.mis-hero-gold::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 15%,
+    var(--silver) 35%,
+    var(--gold) 50%,
+    #C0DBF5 56%,
+    var(--gold) 62%,
+    var(--silver) 72%,
+    transparent 82%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mis-shimmer-play .mis-hero-gold::after {
+  opacity: 1;
+  animation: misGoldShimmer 8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s infinite;
+}
+
+@keyframes misGoldShimmer {
+  0%   { background-position: 200% center; }
+  32%  { background-position: -80% center; }
+  100% { background-position: -80% center; }
+}
+
+/* Feature block cards — glass surface with a calm lift / glow / border
+   highlight on hover. Kept on a plain div (not the Framer wrapper) so the
+   CSS hover transform never fights an inline transform left by Framer. */
+.mis-feature-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 340ms ease;
+}
+
+.mis-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(42, 91, 150, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+}
+
+.dark .mis-feature-card:hover {
+  border-color: rgba(111, 168, 220, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+}
+
+/* Elegant overhead spotlight falling onto the video frame — sways almost
+   imperceptibly (the animation supplies the centering transform) */
+.mis-spotlight {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 64%;
+  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.09) 0%, transparent 62%);
+  pointer-events: none;
+  will-change: transform;
+  animation: misSpotlightSway 32s ease-in-out infinite alternate;
+}
+
+.dark .mis-spotlight {
+  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.12) 0%, transparent 62%);
+}
+
+@keyframes misSpotlightSway {
+  0%   { transform: translateX(-53%) translateY(0); }
+  100% { transform: translateX(-47%) translateY(3%); }
+}
+
+/* Floating radial lights — very slow ambient drift, reusing the hero's
+   meshDrift keyframes at longer durations */
+.mis-float-light-1 {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42, 91, 150, 0.05) 0%, transparent 68%);
+  filter: blur(70px);
+  top: 8%;
+  left: -60px;
+  pointer-events: none;
+  will-change: transform;
+  animation: meshDrift2 34s ease-in-out infinite;
+}
+
+.dark .mis-float-light-1 {
+  background: radial-gradient(circle, rgba(111, 168, 220, 0.06) 0%, transparent 68%);
+}
+
+.mis-float-light-2 {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 193, 238, 0.04) 0%, transparent 68%);
+  filter: blur(64px);
+  bottom: -40px;
+  right: -50px;
+  pointer-events: none;
+  will-change: transform;
+  animation: meshDrift1 40s ease-in-out infinite;
+}
+
+.dark .mis-float-light-2 {
+  background: radial-gradient(circle, rgba(143, 193, 238, 0.05) 0%, transparent 68%);
+}
+
+/* Slow drifting light gradient across the stage — calmer sibling of the
+   hero's ambient-sweep */
+.mis-light-drift {
+  position: absolute;
+  inset: -20% -30%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(160, 196, 232, 0.05) 47%,
+    rgba(200, 224, 248, 0.075) 50%,
+    rgba(160, 196, 232, 0.05) 53%,
+    transparent 66%
+  );
+  filter: blur(42px);
+  pointer-events: none;
+  will-change: transform;
+  animation: misLightDrift 24s ease-in-out infinite alternate;
+}
+
+.dark .mis-light-drift {
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(111, 168, 220, 0.055) 47%,
+    rgba(143, 193, 238, 0.08) 50%,
+    rgba(111, 168, 220, 0.055) 53%,
+    transparent 66%
+  );
+}
+
+@keyframes misLightDrift {
+  0%   { transform: translateX(-16%) translateY(-2%); }
+  100% { transform: translateX(16%) translateY(2%); }
+}
+
+/* Live MIS dashboard window frame. The animated border lives on
+   .mis-border-ring — a masked overlay (only the 1.5px ring is visible) whose
+   travelling light is an infinite CSS loop, so it keeps orbiting the running
+   dashboard. The frame breathes a soft gold glow. */
+.mis-live-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: 24px;
+  animation: misFrameBreathe 9s ease-in-out infinite;
+  /* Hard layout boundary: nothing inside (typed text, counting numbers,
+     drawing charts) may ever resize this frame or leak into ancestor
+     layout — only the ancestor's own width can move it. */
+  contain: layout;
+}
+
+.mis-live-surface {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Soft hover lighting over the dashboard window */
+.mis-live-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 36%, rgba(200, 224, 248, 0.4) 0%, transparent 62%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.mis-live-frame:hover .mis-live-surface::after {
+  opacity: 1;
+}
+
+/* Static gold hairline ring + slow travelling light orbiting the border.
+   mask-composite keeps only the outer 1.5px visible. */
+.mis-border-ring,
+.de-border-ring,
+.ais-border-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1.5px;
+  overflow: hidden;
+  background: rgba(42, 91, 150, 0.28);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .mis-border-ring,
+.dark .de-border-ring,
+.dark .ais-border-ring {
+  background: rgba(111, 168, 220, 0.30);
+}
+
+.mis-border-ring::before,
+.de-border-ring::before,
+.ais-border-ring::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(42, 91, 150, 0.5) 52deg,
+    rgba(192, 219, 245, 0.95) 70deg,
+    rgba(42, 91, 150, 0.5) 88deg,
+    transparent 140deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+  will-change: transform;
+  animation: misBorderTravel 11s linear infinite;
+}
+
+@keyframes misBorderTravel {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Soft gold glow breathing around the frame */
+@keyframes misFrameBreathe {
+  0%, 100% { box-shadow: 0 16px 44px rgba(0, 0, 0, 0.10), 0 0 30px rgba(42, 91, 150, 0.10); }
+  50%      { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 54px rgba(42, 91, 150, 0.20); }
+}
+
+/* ─────────────────────────────────────────────
+   MIS EXPERIENCE — interactive demo page
+   (/mis-assistant-demo). Classes prefixed `misx-`
+   to stay clear of the showcase's `mis-` set.
+───────────────────────────────────────────── */
+
+/* Chart color roles — categorical slots validated with the dataviz six
+   checks against both surfaces (light #FAFAF8 / dark #1C1A17): lightness
+   band, chroma floor, CVD ΔE ≥ 12, ≥3:1 mark contrast. Slot 1 is the
+   brand's sapphire family stepped dark enough to work as a data mark; the
+   brand blue itself (#2A5B96) stays reserved for chrome, never data. Slot 3
+   reuses the former brand-gold hue (now unreserved, since gold is no longer
+   the site accent) rather than sitting on a second blue that would compete
+   with the new brand color. */
+:root {
+  --misx-s1: #0F5CA8;
+  --misx-s2: #00836A;
+  --misx-s3: #A8760F;
+  --misx-s4: #BA4A2E;
+  --misx-good: #1E7B34;
+  --misx-bad: #B3402F;
+  --misx-warn: #8A6116;
+  --misx-grid: rgba(10, 9, 8, 0.06);
+  --misx-axis: rgba(10, 9, 8, 0.16);
+  /* Sequential sapphire ramp, low → high magnitude (heatmaps) */
+  --misx-seq-1: #C8DDF1;
+  --misx-seq-2: #A0C2E3;
+  --misx-seq-3: #79A6D2;
+  --misx-seq-4: #5288BD;
+  --misx-seq-5: #2F69A3;
+  --misx-seq-6: #1A5086;
+  --misx-seq-7: #0E3D6B;
+  --misx-tip-bg: rgba(255, 255, 255, 0.94);
+}
+
+.dark {
+  --misx-s1: #3379BE;
+  --misx-s2: #25A38C;
+  --misx-s3: #BE8A33;
+  --misx-s4: #CC6B47;
+  --misx-good: #53B96E;
+  --misx-bad: #E0785C;
+  --misx-warn: #D9A94E;
+  --misx-grid: rgba(255, 255, 255, 0.06);
+  --misx-axis: rgba(255, 255, 255, 0.16);
+  /* Dark ramp flips its anchor — low magnitude recedes toward the surface */
+  --misx-seq-1: #17232E;
+  --misx-seq-2: #1E3245;
+  --misx-seq-3: #26435F;
+  --misx-seq-4: #30577D;
+  --misx-seq-5: #3E6D9C;
+  --misx-seq-6: #5287BC;
+  --misx-seq-7: #6EA4DA;
+  --misx-tip-bg: rgba(28, 26, 23, 0.94);
+}
+
+/* Suggestion chips — Card glass tier, AI-assistant feel */
+.misx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 100px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  font-family: inherit;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 260ms ease,
+              color 260ms ease,
+              box-shadow 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Subtle lighting that blooms under the pointer side on hover */
+.misx-chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(160, 196, 232, 0.28) 0%, transparent 66%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.misx-chip:hover {
+  transform: translateY(-2px);
+  color: var(--text-primary);
+  border-color: rgba(42, 91, 150, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07), 0 0 20px rgba(42, 91, 150, 0.12);
+}
+
+.dark .misx-chip:hover {
+  border-color: rgba(111, 168, 220, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 24px rgba(111, 168, 220, 0.14);
+}
+
+.misx-chip:hover::after {
+  opacity: 1;
+}
+
+.misx-chip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* AI Orb — layered gold sphere with breathing halo */
+.misx-orb {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #D4E6F8 0%, var(--gold-bright) 26%, var(--gold) 52%, rgba(46, 100, 154, 0.9) 100%);
+  box-shadow:
+    0 0 44px rgba(42, 91, 150, 0.5),
+    0 0 130px rgba(42, 91, 150, 0.28),
+    inset 0 0 26px rgba(255, 255, 255, 0.38),
+    inset -10px -14px 34px rgba(28, 59, 90, 0.35);
+  animation: misxOrbPulse 1.5s ease-in-out infinite;
+}
+
+.dark .misx-orb {
+  box-shadow:
+    0 0 54px rgba(111, 168, 220, 0.55),
+    0 0 150px rgba(111, 168, 220, 0.3),
+    inset 0 0 26px rgba(255, 255, 255, 0.3),
+    inset -10px -14px 34px rgba(14, 32, 50, 0.55);
+}
+
+@keyframes misxOrbPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.045); filter: brightness(1.09); }
+}
+
+/* Soft rotating halo ring around the orb */
+.misx-orb-halo {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(42, 91, 150, 0.22) 80deg,
+    rgba(192, 219, 245, 0.4) 120deg,
+    rgba(42, 91, 150, 0.22) 160deg,
+    transparent 240deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  animation: misxHaloSpin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes misxHaloSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Data particles flowing into the orb — each span orbits on its own
+   radius/duration (set inline via CSS vars --r / --d / --delay) */
+.misx-orb-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(74, 127, 192, 0.9);
+  animation: misxParticleOrbit var(--d, 2.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes misxParticleOrbit {
+  0% {
+    transform: rotate(0deg) translateX(var(--r, 90px)) scale(1);
+    opacity: 0;
+  }
+  18% { opacity: 0.95; }
+  82% { opacity: 0.95; }
+  100% {
+    transform: rotate(360deg) translateX(calc(var(--r, 90px) * 0.55)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Glass card for KPIs / charts / panels — same Card tier as
+   mis-feature-card, plus an optional linked-highlight state */
+.misx-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 340ms ease;
+}
+
+.misx-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(42, 91, 150, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+}
+
+.dark .misx-card:hover {
+  border-color: rgba(111, 168, 220, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+}
+
+/* Applied to a chart card while its linked KPI is hovered */
+.misx-card-linked {
+  border-color: rgba(42, 91, 150, 0.55);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 34px rgba(42, 91, 150, 0.2);
+}
+
+.dark .misx-card-linked {
+  border-color: rgba(111, 168, 220, 0.6);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 38px rgba(111, 168, 220, 0.24);
+}
+
+/* Recommendation rows glow softly on hover (Scene 4 microinteraction) */
+.misx-reco {
+  transition: box-shadow 320ms ease, border-color 320ms ease, background 320ms ease;
+}
+
+.misx-reco:hover {
+  border-color: rgba(42, 91, 150, 0.45);
+  box-shadow: 0 0 26px rgba(42, 91, 150, 0.16);
+}
+
+/* Subtle perpetual float for the outcome summary card */
+.misx-float {
+  animation: misxFloat 9s ease-in-out infinite;
+}
+
+@keyframes misxFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Chart tooltip — small glass chip following the hovered mark */
+.misx-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--misx-tip-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+  transition: opacity 160ms ease;
+}
+
+/* Shimmering skeleton block — the dashboard placeholders visible while the
+   AI is thinking (Scene 2). The travelling highlight is killed by the global
+   reduced-motion rule. */
+.misx-skel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(10, 9, 8, 0.05);
+}
+
+.dark .misx-skel {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.misx-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 32%,
+    rgba(42, 91, 150, 0.14) 50%,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+  animation: misxSkelSweep 2.2s ease-in-out infinite;
+}
+
+@keyframes misxSkelSweep {
+  to { transform: translateX(100%); }
+}
+
+/* Screen-reader-only data table twin for each chart */
+.misx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Arrow icon inside CTA buttons slides forward on hover */
+.btn-arrow {
+  transition: transform 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-primary:hover .btn-arrow,
+.btn-secondary:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* ─────────────────────────────────────────────
+   DATA ENTRY OPERATOR — landing showcase
+   Static showcase only (the interactive
+   experience opens in its own tab). Classes
+   prefixed `de-`.
+───────────────────────────────────────────── */
+
+/* Glass cards — same calm lift / golden glow / border illumination language
+   as the MIS showcase cards, namespaced for this section. */
+.de-card,
+.ais-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 340ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 340ms ease;
+}
+
+.de-card:hover,
+.ais-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(42, 91, 150, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+}
+
+.dark .de-card:hover,
+.dark .ais-card:hover {
+  border-color: rgba(111, 168, 220, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+}
+
+/* Application-window frame around the screen recording — breathes the same
+   soft gold glow as the MIS video frame (shared misFrameBreathe keyframes).
+   The orbiting border light reuses .de-border-ring, aliased above. */
+.de-window-frame,
+.ais-window-frame {
+  position: relative;
+  border-radius: 24px;
+  animation: misFrameBreathe 9s ease-in-out infinite;
+}
+
+.de-window,
+.ais-window {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Subtle light reflection sweeping over the window glass on hover */
+.de-window::after,
+.ais-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 28%, rgba(200, 224, 248, 0.22) 0%, transparent 58%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.dark .de-window::after,
+.dark .ais-window::after {
+  background: radial-gradient(ellipse at 50% 28%, rgba(143, 193, 238, 0.10) 0%, transparent 58%);
+}
+
+.de-window-frame:hover .de-window::after,
+.ais-window-frame:hover .ais-window::after {
+  opacity: 1;
+}
+
+/* Typing caret inside the simulated command field (shared with the
+   experience page's prompt bar as .dex-caret) */
+.de-caret,
+.dex-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--gold);
+  animation: deCaretBlink 1.05s steps(1) infinite;
+}
+
+@keyframes deCaretBlink {
+  0%, 55%   { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────
+   DATA ENTRY EXPERIENCE — dedicated full-screen
+   workspace at /ai-data-entry-demo (opened by the
+   showcase's "Try Live AI Operator"). Always
+   rendered in the dark token set (the page wraps
+   itself in `.dark`). Classes prefixed `dex-`.
+───────────────────────────────────────────── */
+.dex-panel {
+  position: relative;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  transition: border-color 500ms ease;
+}
+
+/* Hover lighting — a faint bloom falls from the panel's top edge while the
+   pointer rests on it. Low enough to feel like light, not a state change. */
+.dex-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 0%, rgba(160, 196, 232, 0.07) 0%, transparent 58%);
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.dex-panel:hover {
+  border-color: rgba(111, 168, 220, 0.18);
+}
+
+.dex-panel:hover::after {
+  opacity: 1;
+}
+
+/* Ambient workspace lighting — two slow-drifting radial glows over the
+   deep background (reuses the hero's meshDrift keyframes) */
+.dex-ambient-1 {
+  position: absolute;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(111, 168, 220, 0.07) 0%, transparent 65%);
+  top: -220px;
+  left: 22%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+  animation: meshDrift1 36s ease-in-out infinite;
+}
+
+.dex-ambient-2 {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 178, 170, 0.05) 0%, transparent 65%);
+  bottom: -180px;
+  right: 8%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  animation: meshDrift2 30s ease-in-out infinite;
+}
+
+/* AI core orb — calm idle breathe. (The MIS orb's fast pulse reads as
+   "thinking"; this core is awaiting instruction, so it breathes slowly.) */
+.dex-orb {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #D4E6F8 0%, var(--gold-bright) 26%, var(--gold) 52%, rgba(46, 100, 154, 0.9) 100%);
+  box-shadow:
+    0 0 40px rgba(111, 168, 220, 0.4),
+    0 0 110px rgba(111, 168, 220, 0.22),
+    inset 0 0 24px rgba(255, 255, 255, 0.34),
+    inset -10px -14px 30px rgba(20, 45, 70, 0.4);
+  animation: dexOrbBreathe 6.5s ease-in-out infinite;
+}
+
+@keyframes dexOrbBreathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.035); filter: brightness(1.06); }
+}
+
+/* Soft rotating halo — reuses the MIS experience's spin keyframes at a
+   much slower, calmer speed */
+.dex-orb-halo {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(111, 168, 220, 0.18) 80deg,
+    rgba(143, 193, 238, 0.34) 120deg,
+    rgba(111, 168, 220, 0.18) 160deg,
+    transparent 240deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  animation: misxHaloSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+/* Idle data particles drifting into the core — orbit radius/duration/delay
+   set inline via --r / --d / --delay (misxParticleOrbit keyframes) */
+.dex-orb-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 7px rgba(143, 193, 238, 0.85);
+  animation: misxParticleOrbit var(--d, 5.5s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+/* Hairline energy links from the core toward the side panels */
+.dex-link {
+  position: absolute;
+  height: 1px;
+  pointer-events: none;
+  animation: dexLinkBreathe 7s ease-in-out infinite;
+}
+
+.dex-link-left {
+  background: linear-gradient(90deg, transparent, rgba(111, 168, 220, 0.4));
+}
+
+.dex-link-right {
+  background: linear-gradient(90deg, rgba(111, 168, 220, 0.4), transparent);
+}
+
+@keyframes dexLinkBreathe {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.9; }
+}
+
+/* Caret holds steady while the AI conversation is actively typing;
+   it blinks (the shared deCaretBlink keyframes) whenever it rests */
+.dex-caret-steady {
+  animation: none;
+  opacity: 1;
+}
+
+/* Recognition chips drift gently once they've arrived. The float lives on
+   this wrapper so it never fights the inner entrance transform; negative
+   inline delays desynchronize the chips. */
+.dex-chip-float {
+  display: inline-block;
+  animation: dexChipFloat 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes dexChipFloat {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+/* Reasoning engine: the single active node breathes a soft expanding ring */
+.dex-node-pulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  animation: dexNodePulse 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dexNodePulse {
+  0%   { opacity: 0.75; transform: scale(0.7); }
+  70%  { opacity: 0; transform: scale(1.4); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* While the engine reasons, the core's slow breathe quickens into the
+   MIS orb's thinking pulse */
+.dex-orb-thinking {
+  animation: misxOrbPulse 1.6s ease-in-out infinite;
+}
+
+/* Dormant field slots in the ERP workspace — slow premium sheen */
+.dex-slot {
+  display: block;
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--border-subtle) 0%,
+    var(--border-subtle) 38%,
+    rgba(111, 168, 220, 0.16) 50%,
+    var(--border-subtle) 62%,
+    var(--border-subtle) 100%
+  );
+  background-size: 220% 100%;
+  animation: dexSlotSheen 3.4s ease-in-out infinite;
+}
+
+@keyframes dexSlotSheen {
+  0%   { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* ─────────────────────────────────────────────
+   AI IMAGE SEARCH — landing showcase
+   Continuous Lens-style demo window. Shares the
+   window/card/ring surfaces via the ais- aliases
+   above; only the scan + shuffle effects are new.
+   Classes prefixed `ais-`.
+───────────────────────────────────────────── */
+
+/* Scanning beam sweeping the uploaded garment top ↔ bottom */
+.ais-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(42, 91, 150, 0.16) 40%,
+    rgba(192, 219, 245, 0.42) 50%,
+    rgba(42, 91, 150, 0.16) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  will-change: transform;
+  animation: aisScanBeam 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+.dark .ais-scan-beam {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(111, 168, 220, 0.18) 40%,
+    rgba(192, 219, 245, 0.34) 50%,
+    rgba(111, 168, 220, 0.18) 60%,
+    transparent 100%
+  );
+}
+
+@keyframes aisScanBeam {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+/* Detection point pulse — reuses the reasoning-node ring keyframes */
+.ais-detect-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  animation: dexNodePulse 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Catalog tiles flickering while the AI races through the inventory */
+.ais-shuffle-tile {
+  background: var(--border-subtle);
+  animation: aisShuffle 0.9s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes aisShuffle {
+  0%   { opacity: 0.25; transform: translateY(0) scale(1); filter: blur(0.5px); }
+  50%  { opacity: 0.7;  transform: translateY(-2px) scale(1.03); filter: blur(1.5px); }
+  100% { opacity: 0.35; transform: translateY(2px) scale(0.97); filter: blur(0.5px); }
+}
+
+/* ─────────────────────────────────────────────
+   AI CALLING AGENT (SAM)
+   The living-character stage + communication
+   panel. Reuses de-card, glass surfaces and the
+   shared particle/dot keyframes; only the voice
+   and telephony effects are new.
+   Classes prefixed `ca-`.
+───────────────────────────────────────────── */
+
+/* Voice waveform bars — each bar breathes on its own beat */
+.ca-eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: center;
+  animation: caEq 0.9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes caEq {
+  0%   { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+/* Expanding ring around a ringing phone / live mic */
+.ca-ring-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  animation: caRingPulse 1.3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes caRingPulse {
+  0%   { transform: scale(0.85); opacity: 0.8; }
+  100% { transform: scale(1.8);  opacity: 0; }
+}
+
+/* Thin animated connection lines drifting across the stage */
+.ca-line {
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.22;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+  animation: caLineDrift 6s linear infinite;
+}
+
+@keyframes caLineDrift {
+  to { stroke-dashoffset: -44; }
+}
+
+/* Blurred glowing communication nodes */
+.ca-node {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  filter: blur(3px);
+  animation: caNodeBreathe 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes caNodeBreathe {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50%      { opacity: 0.65; transform: scale(1.35); }
+}
+
+/* Mic button — soft glowing ring at rest, expands on hover,
+   pulses while "listening" (ca-mic-live) */
+.ca-mic-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 91, 150, 0.35);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease;
+  animation: caMicBreathe 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ca-mic:hover .ca-mic-ring {
+  transform: scale(1.12);
+  border-color: rgba(42, 91, 150, 0.6);
+}
+
+.ca-mic-live .ca-mic-ring {
+  animation: caRingPulse 1.4s ease-out infinite;
+}
+
+@keyframes caMicBreathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(42, 91, 150, 0.14); }
+  50%      { box-shadow: 0 0 18px 4px rgba(42, 91, 150, 0.14); }
+}
+
+/* Feature checklist — golden shimmer sweeps the check icon on hover */
+.ca-feature-icon {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 300ms ease;
+}
+
+.ca-feature-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(192, 219, 245, 0.75) 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+}
+
+.ca-feature:hover .ca-feature-icon {
+  box-shadow: 0 0 12px rgba(42, 91, 150, 0.35);
+}
+
+.ca-feature:hover .ca-feature-icon::after {
+  animation: caIconShimmer 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes caIconShimmer {
+  to { transform: translateX(110%); }
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
