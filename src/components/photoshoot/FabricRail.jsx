@@ -14,7 +14,7 @@ const FabricRail = memo(function FabricRail({ activeFabricId, onSelect, disabled
         Choose a Fabric
       </h3>
       <ul
-        className="flex flex-row gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0 lg:max-h-[820px] lg:overflow-y-auto lg:pr-1"
+        className="flex flex-row gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0 lg:max-h-[660px] lg:overflow-y-auto lg:pr-1"
         aria-label="Fabric selector"
       >
         {FABRICS.map(fabric => (

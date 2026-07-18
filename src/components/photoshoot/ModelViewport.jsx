@@ -231,8 +231,9 @@ export default function ModelViewport({
       className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden"
       style={{
         background: 'var(--bg-primary)',
+        // No drop shadow — the AI Studio card in PhotoshootSection owns the
+        // single shared shadow for the whole workspace.
         border: '1px solid var(--border)',
-        boxShadow: 'var(--shadow-lg)',
       }}
     >
       <span className="sr-only" aria-live="polite">

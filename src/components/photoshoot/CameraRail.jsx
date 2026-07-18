@@ -36,9 +36,10 @@ const CameraRail = memo(function CameraRail({ activeCode, onSelect, disabled }) 
                   backdropFilter: 'blur(16px) saturate(150%)',
                   WebkitBackdropFilter: 'blur(16px) saturate(150%)',
                   border: isActive ? '1px solid var(--gold)' : '1px solid var(--border)',
+                  // Active ring only — the AI Studio card owns the drop shadow.
                   boxShadow: isActive
-                    ? 'var(--shadow-md), 0 0 0 1px rgba(42, 91, 150,0.18)'
-                    : 'var(--shadow-card)',
+                    ? '0 0 0 1px rgba(42, 91, 150,0.18)'
+                    : 'none',
                   transition: `border-color ${DURATION_QUICK}ms ${EASE_PREMIUM}, box-shadow ${DURATION_QUICK}ms ${EASE_PREMIUM}`,
                   cursor: disabled ? 'default' : 'pointer',
                   opacity: disabled && !isActive ? 0.6 : 1,

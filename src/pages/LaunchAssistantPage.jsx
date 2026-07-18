@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { BOOK_DEMO_HREF } from '../content/contact'
 
 // Placeholder for the real SaaS application (the "Launch Live AI Assistant"
 // CTA lands here until the product URL exists). Swap the copy + Link for a
@@ -36,8 +37,22 @@ export default function LaunchAssistantPage() {
             be among the first to run your business on Vastra AI.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="tel:+911234567890" className="btn-primary justify-center">
+            <a href={BOOK_DEMO_HREF} className="btn-primary justify-center">
               Book a Live Demo
+              <svg
+                className="btn-arrow"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
             </a>
             <Link to="/mis-assistant-demo" className="btn-secondary justify-center">
               Back to the Experience

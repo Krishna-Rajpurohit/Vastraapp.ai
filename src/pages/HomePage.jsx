@@ -4,10 +4,12 @@ import MISAssistantSection from '../sections/MISAssistantSection'
 import DataEntrySection from '../sections/DataEntrySection'
 import CallingAgentSection from '../sections/CallingAgentSection'
 import ImageSearchSection from '../sections/ImageSearchSection'
+import SmartBusinessPlanningSection from '../sections/SmartBusinessPlanningSection'
+import Footer from '../components/Footer'
 
 // Continuous scrolling landing page — each AI feature appears as its own
 // section immediately after Hero, in the AI Workforce order the hero panel
-// scrolls to. Suggestive AI will follow the same pattern once built.
+// scrolls to.
 export default function HomePage() {
   return (
     <>
@@ -17,6 +19,8 @@ export default function HomePage() {
       <DataEntrySection />
       <CallingAgentSection />
       <ImageSearchSection />
+      <SmartBusinessPlanningSection />
+      <Footer />
     </>
   )
 }

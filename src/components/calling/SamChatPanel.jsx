@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePrefersReducedMotion } from '../../utilities/usePrefersReducedMotion'
 import { Waveform } from './SamStage'
-import { SAM_INTRO, TEXT_PROMPTS, GENERIC_REPLY } from './callingData'
+import { TEXT_PROMPTS, GENERIC_REPLY } from './callingData'
 
 const EASE = [0.16, 1, 0.3, 1]
 
 const THINK_MS = 1100
 
 // Both modes share this height so switching tabs never jumps the layout.
-const MODE_MIN_H = 'min-h-[190px]'
+const MODE_MIN_H = 'min-h-[96px]'
 
 function ThinkingDots() {
   return (
@@ -57,78 +57,37 @@ function MicIcon({ size = 22 }) {
 }
 
 /* ── Voice mode ───────────────────────────────────────────────────────────
-   A playback view, not a fake recorder: "Listen to Sam" (in the section's
-   left column) plays the real recording; here the mic pulses as a speaking
-   indicator and the transcript unfolds sentence by sentence, the spoken
-   one highlighted. The mic never listens and takes no clicks. */
-function VoiceMode({ playing, sentenceIdx }) {
-  const listRef = useRef(null)
-
-  // Keep the sentence being spoken in view as the transcript grows.
-  useEffect(() => {
-    const el = listRef.current
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-  }, [sentenceIdx])
-
+   A compact playback preview: "Listen to Sam" plays the real recording and
+   the mic pulses as a speaking indicator. Visual only — the mic never
+   listens and takes no clicks. */
+function VoiceMode({ playing }) {
   return (
-    <div className={`flex flex-col items-center gap-3 ${MODE_MIN_H}`}>
-      {/* Speaking indicator — visual only */}
+    <div className={`flex items-center justify-center gap-2.5 ${MODE_MIN_H}`}>
+      {/* Speaking indicator — deliberately small: this is a preview of Sam,
+          not a live "tap to talk" control. */}
       <div
         role="img"
         aria-label={playing ? 'Sam is speaking' : "Sam's voice"}
-        className={`ca-mic relative flex items-center justify-center w-16 h-16 rounded-full ${playing ? 'ca-mic-live' : ''}`}
+        className={`ca-mic relative flex items-center justify-center w-9 h-9 rounded-full ${playing ? 'ca-mic-live' : ''}`}
         style={{
           background: 'rgba(42, 91, 150,0.09)',
           border: '1px solid var(--border)',
           color: 'var(--gold)',
-          opacity: playing ? 1 : 0.8,
+          opacity: playing ? 1 : 0.7,
           transition: 'opacity 300ms ease',
         }}
       >
-        <MicIcon size={20} />
-        <span className="ca-mic-ring" aria-hidden="true" />
-        {playing && <span className="ca-mic-ring" style={{ animationDelay: '0.7s' }} aria-hidden="true" />}
+        <MicIcon size={15} />
+        {playing && <span className="ca-mic-ring" aria-hidden="true" />}
       </div>
 
-      <p className="text-[11px] m-0" style={{ color: 'var(--text-muted)' }} aria-live="polite">
-        {playing ? 'Sam is speaking' : 'Press “Listen to Sam” and he’ll introduce himself'}
-      </p>
-
-      {playing && <Waveform bars={13} height={16} />}
-
-      {/* Live transcript */}
-      <AnimatePresence>
-        {playing && (
-          <motion.div
-            ref={listRef}
-            className="w-full max-h-[150px] overflow-y-auto flex flex-col gap-1.5 pr-1"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-          >
-            {SAM_INTRO.slice(0, sentenceIdx + 1).map((sentence, i) => {
-              const current = i === sentenceIdx
-              return (
-                <motion.p
-                  key={sentence}
-                  className="text-[12.5px] leading-[1.6] m-0 pl-2.5"
-                  style={{
-                    color: current ? 'var(--text-primary)' : 'var(--text-muted)',
-                    borderLeft: `2px solid ${current ? 'var(--gold)' : 'transparent'}`,
-                    transition: 'color 400ms ease, border-color 400ms ease',
-                  }}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                >
-                  {sentence}
-                </motion.p>
-              )
-            })}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {playing ? (
+        <Waveform bars={11} height={14} />
+      ) : (
+        <span className="text-[11px]" style={{ color: 'var(--text-muted)' }} aria-live="polite">
+          Voice preview
+        </span>
+      )}
     </div>
   )
 }
@@ -249,7 +208,7 @@ function TextMode() {
 }
 
 /* ── The panel ────────────────────────────────────────────────────────────*/
-export default function SamChatPanel({ playing = false, sentenceIdx = -1 }) {
+export default function SamChatPanel({ playing = false, onListen }) {
   const reduced = usePrefersReducedMotion()
   const [mode, setMode] = useState('voice')
 
@@ -304,7 +263,41 @@ export default function SamChatPanel({ playing = false, sentenceIdx = -1 }) {
         </div>
       </div>
 
-      {mode === 'voice' ? <VoiceMode playing={playing} sentenceIdx={sentenceIdx} /> : <TextMode />}
+      {mode === 'voice' ? <VoiceMode playing={playing} /> : <TextMode />}
+
+      {/* Listen to Sam — the single action inside the preview panel. */}
+      <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <button
+          type="button"
+          onClick={onListen}
+          aria-pressed={playing}
+          className="w-full inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-[14px] font-semibold transition-all duration-300 hover:-translate-y-[1px] active:scale-[0.98]"
+          style={{
+            color: 'var(--text-primary)',
+            border: `1px solid ${playing ? 'rgba(42, 91, 150,0.45)' : 'var(--border)'}`,
+            background: 'var(--bg-primary)',
+          }}
+          onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(42, 91, 150,0.45)')}
+          onMouseLeave={e => {
+            if (!playing) e.currentTarget.style.borderColor = 'var(--border)'
+          }}
+        >
+          {playing ? (
+            <>
+              <Waveform bars={5} height={13} />
+              Sam is speaking…
+            </>
+          ) : (
+            <>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0118 0v6" />
+                <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
+              </svg>
+              Listen to Sam
+            </>
+          )}
+        </button>
+      </div>
     </div>
   )
 }

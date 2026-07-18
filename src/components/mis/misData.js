@@ -1064,3 +1064,27 @@ export const QUESTIONS = [
     },
   },
 ]
+
+// The Question Library — 15 of the 20 experiences, ordered as a story:
+// sales → profit → customers → inventory → operations → the full report.
+const LIBRARY_IDS = [
+  'sales-drop',
+  'month-compare',
+  'profit-products',
+  'margin-category',
+  'top-customers',
+  'top-dealer',
+  'restock-inventory',
+  'stockout-7-days',
+  'fabric-demand',
+  'saree-collection',
+  'regional-sales',
+  'employee-sales',
+  'delayed-orders',
+  'manufacturing-efficiency',
+  'monthly-report',
+]
+
+export const LIBRARY_QUESTIONS = LIBRARY_IDS.map(id =>
+  QUESTIONS.find(q => q.id === id)
+)

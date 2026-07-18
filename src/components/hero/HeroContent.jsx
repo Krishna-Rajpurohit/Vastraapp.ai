@@ -98,16 +98,18 @@ export default function HeroContent({ onWatchFeatures }) {
         <a href="#demo" className="btn-primary">
           Book Live Demo
           <svg
-            width="16"
-            height="16"
+            className="btn-arrow"
+            width="15"
+            height="15"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <path d="M5 12h14M12 5l7 7-7 7" />
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
           </svg>
         </a>
         <button type="button" onClick={onWatchFeatures} className="btn-secondary">

@@ -19,7 +19,7 @@ const FEATURE_SECTION_IDS = [
   'ai-data-entry-operator',
   'ai-calling-agent',
   'ai-image-search',
-  'suggestive-ai',
+  'smart-business-planning',
 ]
 
 // Golden-thread weave timing (Task 2): thread travel, then a staggered
@@ -105,7 +105,6 @@ export default function HeroSection() {
       id="hero"
       ref={sectionRef}
       className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >

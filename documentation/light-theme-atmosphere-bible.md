@@ -1,9 +1,10 @@
 # Light Theme Atmosphere Bible
 ## Premium Ambient White Design System — VastraApp.ai
 
-**Status:** Proposal for review · 2026-07-12
+**Status:** Approved foundation · Final refinement pass applied 2026-07-12 — see Part II · **Implemented 2026-07-16** (§11 items 1–6: tokens in `src/index.css`, canvas in `src/components/AmbientCanvas.jsx`; item 7 cursor light deliberately not shipped per §II·7; item 8 local-rig trim not yet needed by eye)
 **Scope:** Light theme only. Dark theme, layout, spacing, typography, content, animation timing, and component hierarchy are untouched.
-**Companion docs:** `ui-design-bible.md`, `visual-language.md`, `motion-bible.md`
+**Note:** Part I is the approved foundation, amended in place where Part II overrules it. Every amendment is logged in Part II §6.
+**Companion docs:** `ui-design-bible.md`, `motion-design-bible.md` (the empty `visual-language.md` / `motion-bible.md` skeletons were removed 2026-07-17)
 
 ---
 
@@ -65,7 +66,8 @@ A single `position: fixed; inset: 0; z-index: 0; pointer-events: none` element b
 
 - **Primary light** — one very large radial (`120vmax`), pre-blurred by its own gradient falloff (no `filter: blur()` — falloff in the gradient stops render cost). Peak opacity **0.05–0.08**, never higher. Position and hue are driven by two CSS custom properties (`--ambient-hue`, `--ambient-x/--ambient-y`) that the existing scrollspy updates.
 - **Counter-light** — a second, dimmer radial (opacity ~0.03) placed roughly opposite the primary. Real rooms are never lit from one side; the counter-light is what makes it feel spatial instead of decorative.
-- **Haze floor** — an ultra-soft vertical gradient, `rgba(hue, 0.02)` at the top of the viewport fading to transparent by 40% — the "sky through a window" cue.
+
+*(An earlier third element — a separate "haze floor" gradient — was folded into the primary light's falloff in Part II §6. Two lights and a vignette light the room; a third named layer was inventory, not illumination.)*
 
 ### 4.2 Rules of light
 
@@ -76,7 +78,7 @@ A single `position: fixed; inset: 0; z-index: 0; pointer-events: none` element b
 
 ### 4.3 Cursor light (extends §Hero's existing language)
 
-One global cursor-following radial in the ambient canvas: ~600px, `rgba(accent, 0.04)`, following the pointer with a 150–200ms lag (spring, not instant — instant reads as a flashlight, lagged reads as ambient reflection). Disabled on touch devices and under `prefers-reduced-motion`. On interactive cards, this pairs with §7's border illumination. Light theme only; dark theme keeps its current behavior unchanged.
+One global cursor-following radial in the ambient canvas: ~600px, `rgba(accent, 0.04)`, following the pointer with a 150–200ms lag (spring, not instant — instant reads as a flashlight, lagged reads as ambient reflection). Disabled on touch devices and under `prefers-reduced-motion`. It stays in the ambient layer only — it never tracks along card borders or highlights individual elements *(per-card cursor-border tracking cut in Part II §6 as a landing-page trend)*. Light theme only; dark theme keeps its current behavior unchanged.
 
 ---
 
@@ -84,16 +86,16 @@ One global cursor-following radial in the ambient canvas: ~600px, `rgba(accent, 
 
 **Every surface is a stone or a glass — nothing is "just white."**
 
-### 5.1 Token evolution (light theme block only)
+### 5.1 Token evolution (light theme block only) — *amended per Part II §1*
 
-| Token | Current | Proposed | Rationale |
+| Token | Current | Final | Rationale |
 |---|---|---|---|
-| `--bg-primary` | `#FAFAF8` | `#F7F8FA` | Steps off pure white, rotates the warm cast toward neutral-cool. Still reads white; the eye only notices it's *comfortable*. |
-| `--bg-secondary` | `#F4F1EB` (warm cream) | `#EFF2F7` | The cream is the biggest character change in this proposal — flagged in §12 for a side-by-side decision. |
-| `--bg-glass` | `rgba(250,250,248,0.72)` | `rgba(252,253,255,0.66)` | Slightly cooler, slightly more transparent so the ambient canvas shows through the frost. |
-| *(new)* `--bg-elevated` | — | `#FCFDFF` | Card face. One step *brighter* than the page — in daylight, raised surfaces catch more light. This single token creates the material hierarchy §2.3 says is missing. |
+| `--bg-primary` | `#FAFAF8` | `#F8F7F4` | Steps off maximum luminance while staying warm paper. The problem was brightness, not warmth — warmth is the material's character and it stays. |
+| `--bg-secondary` | `#F4F1EB` (warm cream) | `#F4F1EB` — **unchanged** | The cream question is resolved: surfaces remain warm-neutral; all coolness lives in the lighting layer (Part II §1). |
+| `--bg-glass` | `rgba(250,250,248,0.72)` | `rgba(253,252,249,0.66)` | Slightly more transparent so the ambient canvas shows through the frost. Warm-neutral, not cooled. |
+| *(new)* `--bg-elevated` | — | `#FDFCF9` | Card face. One step *brighter* than the page — in daylight, raised surfaces catch more light. This single token creates the material hierarchy §2.3 says is missing. |
 
-Undertone budget: no surface deviates from neutral grey by more than ~2 points of blue. Beyond that it stops being an undertone and becomes a color.
+Undertone budget: **surfaces carry zero blue.** Blue enters only as light on top of them (ambient canvas, glass edges, shadows, interactive states — see Part II §2). A surface tinted blue is paint; the same blue arriving as a translucent layer is light. Only the second is in this system's vocabulary.
 
 ### 5.2 Material vocabulary
 
@@ -126,8 +128,8 @@ What the background must never do: move fast, show an edge, contain a shape with
 Anatomy, top to bottom:
 
 1. **Top keyline** — `inset 0 1px 0 rgba(255,255,255,0.65)`. The edge catching skylight. This one highlight does more premium work than any other single change in this document.
-2. **Face** — `--bg-elevated` for opaque cards; `--bg-glass` + `backdrop-filter: blur(20px) saturate(1.1)` for glass cards. The slight saturate makes the ambient blue behind the card bloom faintly through the frost — the "translucent" feeling, achieved honestly.
-3. **Border** — replace flat `--border-subtle` with a soft dual edge: `1px solid rgba(42,91,150,0.10)`, brightening toward the top via a border-image or a ::before gradient overlay. Reads as edge lighting, not as an outline.
+2. **Face** — `--bg-elevated` for opaque cards; `--bg-glass` + `backdrop-filter: blur(20px)` for glass cards. The ambient blue behind the card blooms faintly through the frost on its own — the "translucent" feeling, achieved honestly. *(A `saturate()` boost was considered and cut in Part II §6 — real frost does not saturate what's behind it.)*
+3. **Border** — `1px solid rgba(42,91,150,0.10)`. One value, uniform. Together with the top keyline above it, this already reads as a lit edge; a gradient border on top of a keyline is two devices doing one job *(gradient borders cut in Part II §6)*.
 4. **Shadow** — see §7.1.
 5. **Hover** (interactive cards only) — border alpha rises to ~0.18 and the shadow's blue layer deepens one step, 400ms. No lift/translate changes — motion is frozen per the project rule; only light responds.
 
@@ -189,7 +191,7 @@ A visitor's eye reads the locked set as "one designer made this whole page" and 
 ## 11. Implementation Priorities (highest impact → lowest)
 
 1. **Shadow system (§7.1) + top keylines.** One token block, touches every card on the site, zero layout/perf risk. The single biggest premium-per-line-of-CSS change available.
-2. **Base surface retune (§5.1).** Four token values. Kills the pure-white fatigue globally. Needs the §12 cream decision first.
+2. **Base surface retune (§5.1).** Four token values, warm-neutral family (decision resolved in Part II §1). Kills the pure-white fatigue globally.
 3. **Global ambient canvas + scrollspy hue drive (§4.1, §8, §9).** The headline feature — extends the Hero's atmosphere to the whole page and delivers the per-section identities. One new component, one fixed element.
 4. **Film grain (§6.3).** Trivial to add, and it protects item 3 from banding — ship it in the same change.
 5. **Page vignette promotion (§6.4).** One element moved from Hero-scope to fixed-scope.
@@ -209,10 +211,144 @@ Items 1, 2, 4, 5 are pure CSS-token work. Items 3 and 7 are the only new compone
 
 **Honest risks:**
 
-1. **The cream question — the one decision requiring the user's eye.** `#F4F1EB` is warm cream, and it is part of the site's current character; §5.1 replaces it with a cool `#EFF2F7` per the brief. The alternative — keep surfaces warm-neutral and let the *lighting layer alone* carry all the blue — is arguably more distinctive (warm marble under blue daylight, rather than a cool-on-cool scheme). Build both as a token-swap side-by-side before committing. This is flagged, not decided.
+1. **The cream question — RESOLVED (Part II §1).** The alternative won: surfaces stay warm-neutral and the lighting layer alone carries all the blue. §5.1 has been amended accordingly. Warm marble under blue daylight, not a cool-on-cool scheme.
 2. **Backdrop-filter cost.** Many glass cards over a fixed animated canvas can hurt low-end GPUs. Mitigation: `backdrop-filter` only on cards that visibly overlap atmosphere; static frost fallback via `@supports`.
 3. **Subtlety verification.** Every opacity here is below conscious perception, which means QA must be A/B (toggle the canvas on/off) rather than inspection — "can you feel the difference" is the test, and it needs multiple displays, because 0.04 on a calibrated P3 panel is 0.00 on a dim office monitor.
 4. **Contrast compliance.** Text tokens are untouched and surfaces move ≤ 2%, so AA margins should hold, but §accessibility-standards checks re-run on `--text-secondary`/`--text-muted` over the new `--bg-secondary` before lock.
 5. **What was deliberately left out:** parallax on the canvas (motion budget is frozen), per-section grain flavors (violates §10 — grain is locked), any gold/warm light source (the brief's blue family is the family; one warm light would read as an error, not an accent).
 
-**Verdict.** Approve for implementation in the §11 order, pending the cream decision (risk 1) and a two-display subtlety check after item 3 lands.
+**Verdict.** Approve for implementation in the §11 order, with a two-display subtlety check after item 3 lands. The cream decision (risk 1) is resolved in Part II.
+
+---
+---
+
+# PART II — Final Refinement Pass
+## Creative Director's pre-engineering review · 2026-07-12
+
+Part I stands. This pass adds no visual effects. It finalizes the one open architectural decision, formalizes hierarchies that prevent future drift, and removes what a second look revealed as decoration. Optimized for restraint, longevity, and calm — not richness.
+
+---
+
+## II·1. Surface Temperature Philosophy — FINAL
+
+**Warm Neutral Materials + Cool Ambient Light.** Decided, closed.
+
+Surfaces are white marble, premium paper, ceramic, brushed aluminium — warm-neutral, zero blue in any fill. Blue exists only as *light arriving in the space*: the ambient canvas, glass edge borders, shadow tint, interactive states, cursor light, atmospheric haze. The AI is light entering the room, never paint on its walls.
+
+Why this is the more timeless choice:
+
+1. **Pigment dates; light doesn't.** Blue-grey surface palettes are the signature of a specific era of SaaS design and will look like that era in five years. Warm paper, marble, and ceramic are what premium physical materials have looked like for centuries — they have no expiry date. By keeping all blue in the lighting layer, the "AI identity" can be retuned, dimmed, or re-hued in the future without repainting a single surface: the longevity is structural.
+2. **Contrast is what creates atmosphere.** Cool light on cool surfaces is a color scheme. Cool light on warm material is *dimension* — the eye reads two temperatures as two physical phenomena (a room and its daylight) instead of one flat aesthetic. This is precisely how museum and luxury-retail lighting works: warm stone, cool wash.
+3. **It unifies the two themes into one place.** The dark theme's bases (`#0F0E0C`, `#1C1A17`) are *warm* blacks under cool blue accents. Warm-white surfaces under the same cool light make the light theme the same room at daytime — one material world, two times of day. Cooling the light surfaces would have made the themes two different buildings.
+
+Enforcement: the §5.1 undertone budget is now absolute — surface fills carry zero blue. Any blue that appears must be attributable to a named light source in §II·3.
+
+---
+
+## II·2. Light Temperature Hierarchy
+
+Five levels. As the level rises, **permitted area shrinks and permitted intensity rises** — the inverse area–brightness law. A large dim thing is atmosphere; a small bright thing is a signal; a large bright thing is forbidden.
+
+| Level | Name | Temperature | Peak opacity | Saturation | Lives in | Never appears |
+|---|---|---|---|---|---|---|
+| 1 | **Material lighting** | Neutral-warm | n/a (it *is* the surface) + white keylines up to 0.65 | none | All surfaces, top edges of cards and chrome | As a color; L1 is the only warm level |
+| 2 | **Environmental light** | Cool blue, 185°–235° | 0.08 | low | Ambient canvas, local rigs, vignette-adjacent haze | Inside cards, on foreground elements, on text |
+| 3 | **Glass reflection** | Ice blue, heavily desaturated | 0.18 | very low | Card borders, glass edges, chrome edges — *edges only* | As a fill of any area |
+| 4 | **Interactive glow** | Luminous azure (`--gold-bright` `#4A7FC0`) | 0.25 | medium | Hover/focus border brighten, shadow deepen, pressed states | At rest; persisting after the interaction ends |
+| 5 | **Cursor / AI energy** | Brightest cool accent | small-area, transient | highest in system | Cursor radial; live AI activity inside demo frames (scan beam, Sam's voice pulse, MIS thinking) | Statically; in more than one place at once outside demos; anywhere on touch |
+
+The hierarchy's purpose is that any future contributor can classify a proposed effect in ten seconds: *what level is this?* If it doesn't fit a level, it doesn't ship. If it fits a level but violates that level's "never" column, it doesn't ship. Consistency stops depending on taste and starts depending on a table.
+
+Reading it as a story: the room is warm (L1), the day is blue (L2), the glass catches it (L3), things respond when touched (L4), and the AI itself is the brightest living thing in the space (L5) — brightest precisely because it is smallest and most transient.
+
+---
+
+## II·3. Lighting Source Hierarchy
+
+Every photon on the page must come from one of six named sources. Priority is visual dominance, first to last:
+
+1. **Primary Ambient Light** — the canvas radial (Part I §4.1). ~120vmax, gradient-falloff blur (no filter), opacity 0.05–0.08, drifts on 20–30s tempo, repositions per section over 1.5–2s. Level 2. *Responsibility: the day.* It is the only source that defines the section identities.
+2. **Secondary Fill Light** — the counter-radial. Opposite side, ~0.03, same tempo, follows the primary a beat behind. Level 2. *Responsibility: spatial credibility.* Never differentiated per section — it fills, it doesn't perform.
+3. **Architectural Accent Light** — the existing local rigs: hero spotlight, photoshoot `--studio-light`. Fixed to their sections, slow or static, Level 2–3. *Responsibility: featured objects.* No new accent lights may be added without retiring one — the count is capped at the current two.
+4. **Interactive Lighting** — hover/focus responses (Part I §7.5). Zero blur radius growth, zero movement — only intensity changes, 400ms. Level 4. *Responsibility: response.* It never initiates; it only answers the visitor. A surface that glows unprompted has broken the contract.
+5. **Cursor Lighting** — the lagged 600px radial (Part I §4.3). Level 5, ambient layer only. *Responsibility: presence.* The room noticing you — which is why it lags: reflections follow, flashlights point.
+6. **AI Activity Lighting** — light *emitted by the AI demonstrations themselves*: the image-search scan sweep, Sam's voice pulse, MIS thinking states. The only diegetic source — it exists inside the fiction of the demo. Level 5. *Responsibility: life.* Hard rule: demo light never bleeds past its demo frame. The workspace glows; the page does not glow back.
+
+Opacity philosophy across all six: intensity is inversely proportional to area (§II·2) and to permanence — the longer a light persists, the dimmer it must be. The two eternal sources (1, 2) are the dimmest things on the page; the most vivid (6) lives only for the seconds a demo state lasts.
+
+---
+
+## II·4. The Dead Zone Rule
+
+**Official rule: no full viewport, at any scroll position, may consist of uninterrupted flat background — and no viewport may contain more than two perceptible light sources plus grain.**
+
+Both halves are binding. The first kills dead zones; the second stops the cure from becoming decoration.
+
+- **Acceptable density:** exactly one primary gradient crossing every viewport (guaranteed by construction — the 120vmax canvas radial plus vignette covers every scroll position), at most one additional perceptible source (fill light or a local rig). Grain and vignette are exempt from the count: they are air, not lights.
+- **Acceptable spacing:** primary light centers of adjacent sections sit ≥ 60vh apart vertically and alternate sides (Part I §8), so no two viewports present the same geometry, and no viewport catches two section-lights at similar strength.
+- **Acceptable frequency:** atmospheric *change* happens at section boundaries only (one interpolation per boundary) plus the constant 20–30s drift. Nothing else moves. A visitor idling on any viewport should register at most one barely-moving thing.
+
+Compliance test: screenshot any viewport, apply a strong levels adjustment. Pass = visible gradient structure appears (no dead zone) and no more than two distinct light shapes appear (no decoration). This is checkable in QA without a designer present — the rule survives the people who wrote it.
+
+---
+
+## II·5. Negative Space Philosophy
+
+**Whitespace is lit air, not blank paper.**
+
+In this system, no region of the page is ever outside the environment: every "empty" area sits inside the vignette, under the ambient canvas, beneath the grain. Emptiness therefore always carries a 1–2% luminance gradient across it — imperceptible as an effect, unmistakable as a feeling. That is what "it breathes" means operationally: whitespace participates in the same slow drift as everything else, because it is made of the same air.
+
+The distinction from typical SaaS whitespace is what the space *is*:
+
+- SaaS whitespace is **margin** — a separator whose only property is width. It's the absence of content, and it reads as the page not being used. This is why SaaS sites fear whitespace and fill it with badges and floating UI screenshots.
+- Luxury whitespace is **room** — the space *around* an object in a gallery. It has material (the wall), light (the wash), and depth (the vignette). It reads as expensive precisely because someone chose to light three square meters and place one object in them.
+
+Practical consequences: never fill negative space with content to "fix" it — light it (the Dead Zone Rule already does). Never let a section's padding fall outside the atmosphere — impossible by construction with a fixed canvas. And headline breathing room (Part I §4.2.3's "light beside, never on, typography") is the flagship case: the space around the AIEmployeeTitle headings is where the atmosphere is most felt, because it is where the least is happening.
+
+---
+
+## II·6. Restraint Amendments — change log of this pass
+
+Reviewed the full Part I proposal against one filter: *architectural or decorative? timeless or trendy?* (Standard: Rams, Ive, museum lighting, Vision Pro's environmental realism — not landing-page fashion.)
+
+**Cut or simplified (amended in place in Part I):**
+
+1. **Cool-tinted surfaces** (§5.1) — replaced with warm-neutral finals. Blue paint pretending to be blue light. The largest correction of the pass.
+2. **`saturate(1.1)` on card frost** (§7.2) — cut. Real frosted glass doesn't saturate what's behind it; the boost was a digital tell.
+3. **Gradient card borders** (§7.3) — simplified to a single uniform 1px edge. The white top keyline already says "lit edge"; two devices for one job is ornament.
+4. **Cursor light pairing with card borders** (§4.3) — cut. Spotlight-border tracking is the most recognizable landing-page trend of the current cycle; the cursor light stays purely ambient.
+5. **The "haze floor" layer** (§4.1) — folded into the primary light's falloff. Three named background elements where two suffice was inventory, not lighting.
+
+**Reviewed and deliberately kept:**
+
+- **Film grain** — kept. It is engineering (gradient dithering) that happens to be atmosphere; removing it would re-expose banding.
+- **Counter-light** — kept. It is the difference between a lit room and a decorated page; cutting it would save one gradient and cost the spatial illusion.
+- **Top keylines and blue-tinted shadows** — kept unreservedly. They are the two most physically honest devices in the system.
+- **The six-hue section table** — kept, with its existing guardrails (≥12° adjacent separation, 185°–235° family) reaffirmed as the only thing standing between "environmental identity" and "theme park."
+
+---
+
+## II·7. Final Creative Director Review
+
+The Ive questions, answered honestly:
+
+**"What would I simplify?"** Done above — five cuts in §II·6. Beyond those, the system now has exactly three moving ideas (a canvas, a material set, a response model) and everything else is a parameter of one of them. Simplifying further would remove function, not noise.
+
+**"What would I remove?"** The strongest remaining candidate is the cursor light. It survives because it is the one moment the environment acknowledges the visitor — but it is explicitly the first thing to cut if implementation reveals it competing with content. It is priority 7 of 8 for exactly this reason: the system must be complete without it.
+
+**"What feels too obvious?"** The per-section hues, if implemented at the top of their allowed ranges. The defense is procedural: sat/opacity ceilings are locked constants, and the §II·4 levels-adjustment test catches any tuning drift. If a visitor can name a section's color, the tuning has failed even if every number is within spec.
+
+**"What feels too digital?"** Anything that moves faster than architecture. The remaining motion inventory: 20–30s ambient drift, 1.5–2s section interpolation, 400ms interactive response, 150–200ms cursor lag. Each maps to a physical referent (weather, walking, materials responding, reflection). Nothing pulses, spins, or loops on a perceivable beat. That inventory is now closed — additions require retiring an entry.
+
+**"What would make the experience calmer?"** Less certainty, more air: the final tuning direction for every constant in this document is *downward*. Implementation should start each opacity at the specified value and then reduce until the effect disappears, then step back up once. The specified numbers are ceilings, not targets.
+
+**Final verdict.** The system is finished when a visitor spends four minutes on the page, cannot name a single visual effect, and afterwards describes the site with a word like *calm*, *expensive*, or *considered*. It should feel less like a website and more like a beautifully lit AI design studio — a space someone lit on purpose, for you. Approved for engineering, §11 order, ceilings-not-targets.
+
+---
+---
+
+# PART III — Surface Temperature Amendment · 2026-07-16
+
+**Owner decision, overriding §II·1:** surfaces move from warm porcelain to **cinematic paper white** — neutral-cool, never pure white. The client reviewed the implemented warm-marble pass and asked for a paper-white tone with the same soft ambient lighting. Everything else in Parts I–II stands: the lighting architecture, shadow recipes, opacity ceilings, and the rule that blue arrives as light, not paint (the surfaces now sit *near* neutral with a whisper of coolness — they are paper, not blue paint).
+
+Amended token finals (light block): `--bg-primary #F6F7F9`, `--bg-secondary #F0F2F5`, `--bg-glass rgba(252,253,255,0.66)`, `--bg-elevated #FCFDFE`. Ambient primary softened and lifted (`38% sat / 0.07`), counter-light `24% / 0.035`; vignettes re-tinted from warm black to cool ink (`rgba(13,18,28,…)`). Dark theme untouched.

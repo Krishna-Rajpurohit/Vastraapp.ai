@@ -6,9 +6,10 @@ import { fmt, SERIES } from './misChartTheme'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Scene timing (ms). Typing and thinking self-pace; the analytical scenes
-// hold long enough to read, then hand off. Tuned so one full cycle is ~20s.
-const TYPE_HOLD = 900
+// Scene timing (ms). The question arrives whole (no typing — asking should
+// feel effortless), holds while it reads, then the AI thinks; the analytical
+// scenes hold long enough to read, then hand off. One full cycle ~18s.
+const ASK_HOLD = 1500
 const THINK_MS = 520
 const PHASE_MS = { kpi: 2600, charts: 3400, insights: 3600, report: 4600 }
 
@@ -146,13 +147,6 @@ const DATA = [
   },
 ]
 
-// Human typing texture — bursts, with rests at spaces and punctuation.
-function humanDelay(prevChar) {
-  if (prevChar && ',.?'.includes(prevChar)) return 190 + Math.random() * 130
-  if (prevChar === ' ') return 50 + Math.random() * 60
-  return 24 + Math.random() * 44
-}
-
 // A self-running, forever-looping AI Business Intelligence workspace — the
 // live replacement for the old demo-video placeholder. It runs the full
 // story (ask → think → KPIs → charts → insights → report → reset) inside one
@@ -164,8 +158,7 @@ export default function MISLiveDashboard() {
   const inView = useInView(ref, { margin: '-80px' })
 
   const [rot, setRot] = useState(0)
-  const [phase, setPhase] = useState('type') // type → think → kpi → charts → insights → report
-  const [typed, setTyped] = useState(0)
+  const [phase, setPhase] = useState('ask') // ask → think → kpi → charts → insights → report
   const [think, setThink] = useState(0)
 
   const data = DATA[rot % DATA.length]
@@ -173,25 +166,15 @@ export default function MISLiveDashboard() {
 
   // Reduced motion: skip the loop, show a settled dashboard (counts snap).
   useEffect(() => {
-    if (reduced) {
-      setTyped(question.length)
-      setPhase('kpi')
-    }
-  }, [reduced, question.length])
+    if (reduced) setPhase('kpi')
+  }, [reduced])
 
-  // Scene 1 — the question types itself, then holds.
+  // Scene 1 — the question surfaces whole and holds while it reads.
   useEffect(() => {
-    if (!inView || reduced || phase !== 'type') return undefined
-    if (typed >= question.length) {
-      const t = setTimeout(() => setPhase('think'), TYPE_HOLD)
-      return () => clearTimeout(t)
-    }
-    const t = setTimeout(
-      () => setTyped(c => c + 1),
-      typed === 0 ? 650 : humanDelay(question[typed - 1])
-    )
+    if (!inView || reduced || phase !== 'ask') return undefined
+    const t = setTimeout(() => setPhase('think'), ASK_HOLD)
     return () => clearTimeout(t)
-  }, [inView, reduced, phase, typed, question])
+  }, [inView, reduced, phase])
 
   // Scene 2 — the AI thinks through its status beats.
   useEffect(() => {
@@ -210,9 +193,8 @@ export default function MISLiveDashboard() {
     const t = setTimeout(() => {
       if (phase === 'report') {
         setRot(r => r + 1)
-        setTyped(0)
         setThink(0)
-        setPhase('type')
+        setPhase('ask')
       } else {
         setPhase({ kpi: 'charts', charts: 'insights', insights: 'report' }[phase])
       }
@@ -220,13 +202,16 @@ export default function MISLiveDashboard() {
     return () => clearTimeout(t)
   }, [inView, reduced, phase])
 
-  const analysing = phase !== 'type' && phase !== 'think'
-  const bodyKey = phase === 'type' || phase === 'think' ? 'load' : phase
+  const analysing = phase !== 'ask' && phase !== 'think'
+  const bodyKey = phase === 'ask' || phase === 'think' ? 'load' : phase
 
   return (
     <div ref={ref} className="mis-live-frame w-full" role="img" aria-label="Live demonstration of the AI MIS Assistant analysing sample business data">
       <div className="mis-live-surface relative w-full p-4 sm:p-5" style={{ background: 'var(--bg-glass)', backdropFilter: 'blur(20px) saturate(160%)', WebkitBackdropFilter: 'blur(20px) saturate(160%)' }}>
         <div className="glass-reflection-sweep" aria-hidden="true" />
+        {/* Interior studio light — breathing radial + ambient edge lighting,
+            lighting the software window itself rather than the page */}
+        <div className="misx-inner-light" aria-hidden="true" />
 
         {/* Window title bar */}
         <div className="relative flex items-center justify-between mb-3.5" aria-hidden="true">
@@ -246,26 +231,46 @@ export default function MISLiveDashboard() {
           </span>
         </div>
 
-        {/* Persistent prompt bar */}
-        <div className="relative rounded-xl px-3.5 py-2.5 mb-3.5 flex items-center gap-2.5" style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }} aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
+        {/* Persistent prompt bar — the focal point: the question surfaces
+            whole, a soft pulse travels the bar while the AI reads it, and
+            "Analysed" settles in before the dashboard responds */}
+        <div
+          className="misx-ask-bar relative rounded-xl px-3.5 py-2.5 mb-3.5 flex items-center gap-2.5 overflow-hidden"
+          data-active={phase === 'ask' || phase === 'think' ? 'true' : undefined}
+          aria-hidden="true"
+        >
+          {phase === 'think' && <span className="misx-bar-pulse" />}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="relative flex-shrink-0">
             <path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z" />
           </svg>
-          <div className="flex-1 min-w-0 text-[12.5px] leading-snug truncate" style={{ color: 'var(--text-primary)' }}>
-            {phase === 'type' ? (
-              <>
-                {question.slice(0, typed)}
-                <span className="dex-caret" />
-              </>
-            ) : (
-              question
-            )}
+          <div className="relative flex-1 min-w-0 text-[12.5px] leading-snug" style={{ color: 'var(--text-primary)' }}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={question}
+                className="block truncate"
+                initial={{ opacity: 0, y: 5, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, filter: 'blur(4px)', transition: { duration: 0.3, ease: EASE } }}
+                transition={{ duration: 0.65, ease: EASE }}
+              >
+                {question}
+              </motion.span>
+            </AnimatePresence>
           </div>
           {phase === 'think' && <ThinkingTag message={data.thinking[think]} />}
           {analysing && (
-            <span className="hidden sm:inline text-[10.5px] tracking-[0.1em] uppercase flex-shrink-0" style={{ color: 'var(--misx-good)' }}>
+            <motion.span
+              className="relative hidden sm:flex items-center gap-1.5 text-[10.5px] tracking-[0.1em] uppercase flex-shrink-0"
+              style={{ color: 'var(--misx-good)' }}
+              initial={{ opacity: 0, x: 6, filter: 'blur(3px)' }}
+              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.55, ease: EASE }}
+            >
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.6 2.6L16 9.5" />
+              </svg>
               Analysed
-            </span>
+            </motion.span>
           )}
         </div>
 

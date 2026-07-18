@@ -1,12 +1,12 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
 import ImageSearchExperience from '../components/imagesearch/ImageSearchExperience'
 import { CATALOG_SIZE } from '../components/imagesearch/imageSearchData'
+import { BOOK_DEMO_HREF } from '../content/contact'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Matches the "book a demo" phone CTA already used across the site.
-const BOOK_DEMO_HREF = 'tel:+911234567890'
 
 const VIEWPORT = { once: true, margin: '-100px' }
 
@@ -29,19 +29,20 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.11 } },
 }
 
-const listStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
+// Key Benefits dropdown — height-auto reveal with a staggered per-row
+// entrance (same progressive-disclosure pattern used across the site).
+const benefitsListVariants = {
+  collapsed: { height: 0, opacity: 0, transition: { duration: 0.35, ease: EASE } },
+  open: {
+    height: 'auto',
+    opacity: 1,
+    transition: { duration: 0.45, ease: EASE, staggerChildren: 0.06, delayChildren: 0.06 },
+  },
 }
 
-const rowPop = {
-  hidden: { opacity: 0, y: 14, filter: 'blur(4px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.55, ease: EASE },
-  },
+const benefitsItemVariants = {
+  collapsed: { opacity: 0, y: -6 },
+  open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
 }
 
 const stageVariants = {
@@ -69,6 +70,14 @@ const metricsVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 1.0, ease: EASE } },
 }
 
+// The three live metrics below the window; values arrive per search cycle
+// from ImageSearchExperience and refresh with every garment.
+const METRIC_TILES = [
+  { key: 'time', label: 'Avg. search time' },
+  { key: 'searched', label: 'Products searched' },
+  { key: 'matchPct', label: 'Top match accuracy' },
+]
+
 const BENEFITS = [
   'Search products using an image instead of keywords',
   'Instantly find similar designs',
@@ -76,12 +85,6 @@ const BENEFITS = [
   'View sizes and stock availability',
   'Eliminate manual searching',
   'Works only inside your VastraApp inventory',
-]
-
-const METRICS = [
-  { value: '0.4s', label: 'Avg. search time' },
-  { value: CATALOG_SIZE.toLocaleString(), label: 'Products searched' },
-  { value: '98%', label: 'Top match accuracy' },
 ]
 
 function CheckIcon({ size = 11, color = 'var(--gold)' }) {
@@ -102,30 +105,21 @@ function CheckIcon({ size = 11, color = 'var(--gold)' }) {
   )
 }
 
-function LabelRule({ children }) {
-  return (
-    <div className="w-full flex items-center gap-4">
-      <h3
-        className="text-[13px] font-semibold tracking-[0.18em] uppercase"
-        style={{ color: 'var(--gold)' }}
-      >
-        {children}
-      </h3>
-      <div
-        className="flex-1 h-px"
-        aria-hidden="true"
-        style={{ background: 'linear-gradient(90deg, var(--border), transparent)' }}
-      />
-    </div>
-  )
-}
-
 export default function ImageSearchSection() {
+  const [benefitsOpen, setBenefitsOpen] = useState(true)
+  // Seeded with sensible defaults until the first search cycle reports in.
+  const [metrics, setMetrics] = useState({ time: '0.4s', searched: CATALOG_SIZE, matchPct: 98 })
+
+  const metricValue = key => {
+    if (key === 'searched') return Number(metrics.searched).toLocaleString()
+    if (key === 'matchPct') return `${metrics.matchPct}%`
+    return metrics.time
+  }
+
   return (
     <section
       id="ai-image-search"
       className="relative overflow-hidden"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       {/* Ambient backdrop — same language as the rest of the page */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -200,40 +194,83 @@ export default function ImageSearchSection() {
               manage hundreds or thousands of products.
             </motion.p>
 
-            {/* Key Benefits */}
-            <motion.div variants={fadeUp} className="w-full mt-10 mb-5">
-              <LabelRule>Key Benefits</LabelRule>
+            {/* Key Benefits — collapsed dropdown; expands on demand. */}
+            <motion.div variants={fadeUp} className="w-full mt-10">
+              <button
+                type="button"
+                onClick={() => setBenefitsOpen(o => !o)}
+                aria-expanded={benefitsOpen}
+                aria-controls="image-search-benefits"
+                className="w-full flex items-center gap-4"
+              >
+                <span
+                  className="text-[13px] font-semibold tracking-[0.18em] uppercase"
+                  style={{ color: 'var(--gold)' }}
+                >
+                  Key Benefits
+                </span>
+                <span
+                  className="flex-1 h-px"
+                  aria-hidden="true"
+                  style={{ background: 'linear-gradient(90deg, var(--border), transparent)' }}
+                />
+                <motion.svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--gold)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  animate={{ rotate: benefitsOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3, ease: EASE }}
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </motion.svg>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {benefitsOpen && (
+                  <motion.ul
+                    id="image-search-benefits"
+                    key="image-search-benefits"
+                    variants={benefitsListVariants}
+                    initial="collapsed"
+                    animate="open"
+                    exit="collapsed"
+                    style={{ overflow: 'hidden' }}
+                    className="w-full flex flex-col gap-2.5 list-none p-0 m-0 pt-4"
+                  >
+                    {BENEFITS.map(benefit => (
+                      <motion.li
+                        key={benefit}
+                        variants={benefitsItemVariants}
+                        className="de-card flex items-center gap-3 rounded-xl px-4 py-3"
+                      >
+                        <span
+                          className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
+                          aria-hidden="true"
+                          style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                        >
+                          <CheckIcon size={10} />
+                        </span>
+                        <span
+                          className="text-[13.5px] font-medium"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
+                          {benefit}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
             </motion.div>
 
-            <motion.ul
-              variants={listStagger}
-              className="w-full flex flex-col gap-2.5 list-none p-0 m-0"
-            >
-              {BENEFITS.map(benefit => (
-                <motion.li
-                  key={benefit}
-                  variants={rowPop}
-                  className="de-card flex items-center gap-3 rounded-xl px-4 py-3"
-                >
-                  <span
-                    className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
-                    aria-hidden="true"
-                    style={{ background: 'rgba(42, 91, 150, 0.12)' }}
-                  >
-                    <CheckIcon size={10} />
-                  </span>
-                  <span
-                    className="text-[13.5px] font-medium"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {benefit}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            {/* CTA */}
-            <motion.div variants={fadeUp} className="w-full mt-8">
+            {/* CTA — directly under the Key Benefits dropdown */}
+            <motion.div variants={fadeUp} className="w-full mt-6">
               <a href={BOOK_DEMO_HREF} className="btn-primary w-full sm:w-auto justify-center">
                 Book Live Demo
                 <svg
@@ -258,7 +295,7 @@ export default function ImageSearchSection() {
           <motion.div initial="hidden" whileInView="visible" viewport={VIEWPORT}>
             <motion.div
               variants={stageVariants}
-              className="relative rounded-3xl overflow-hidden px-6 sm:px-7 xl:px-8 py-8 sm:py-9"
+              className="relative rounded-3xl overflow-hidden px-5 sm:px-6 py-5 sm:py-6"
               style={{
                 background: 'var(--bg-secondary)',
                 border: '1px solid var(--border-subtle)',
@@ -277,30 +314,37 @@ export default function ImageSearchSection() {
                 <div className="hero-vignette" />
               </div>
 
-              <div className="relative w-full max-w-[720px] mx-auto flex flex-col gap-6">
+              <div className="relative w-full max-w-[720px] mx-auto flex flex-col gap-5">
                 <motion.div variants={frameVariants}>
-                  <ImageSearchExperience />
+                  <ImageSearchExperience onMetrics={setMetrics} />
                 </motion.div>
 
-                {/* Floating metrics beneath the window */}
+                {/* Live metrics — refresh with each search cycle */}
                 <motion.div variants={metricsVariants} className="grid grid-cols-3 gap-3">
-                  {METRICS.map((m, i) => (
-                    <div
-                      key={m.label}
-                      className="de-card rounded-xl px-4 py-4 text-center"
-                      style={{ animation: `misxFloat 9s ease-in-out ${i * 1.4}s infinite` }}
-                    >
-                      <p
-                        className="text-[19px] font-[650] tracking-[-0.02em] tabular-nums"
-                        style={{ color: 'var(--gold)' }}
+                  {METRIC_TILES.map((t, i) => {
+                    const value = metricValue(t.key)
+                    return (
+                      <div
+                        key={t.label}
+                        className="de-card rounded-xl px-4 py-4 text-center"
+                        style={{ animation: `misxFloat 9s ease-in-out ${i * 1.4}s infinite` }}
                       >
-                        {m.value}
-                      </p>
-                      <p className="text-[10.5px] mt-1" style={{ color: 'var(--text-muted)' }}>
-                        {m.label}
-                      </p>
-                    </div>
-                  ))}
+                        <motion.p
+                          key={value}
+                          className="text-[19px] font-[650] tracking-[-0.02em] tabular-nums"
+                          style={{ color: 'var(--gold)' }}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.4, ease: EASE }}
+                        >
+                          {value}
+                        </motion.p>
+                        <p className="text-[10.5px] mt-1" style={{ color: 'var(--text-muted)' }}>
+                          {t.label}
+                        </p>
+                      </div>
+                    )
+                  })}
                 </motion.div>
               </div>
             </motion.div>

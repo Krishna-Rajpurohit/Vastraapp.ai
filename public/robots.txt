@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vastraapp.ai/sitemap.xml

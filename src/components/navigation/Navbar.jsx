@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { smoothScrollToSection } from '../../utilities/smoothScroll'
 import { useActiveSection } from '../../utilities/useActiveSection'
+import { BOOK_DEMO_HREF, BOOK_DEMO_PHONE_DISPLAY } from '../../content/contact'
 
 // Every AI Workforce section on the landing page, in page order — drives
 // the scrollspy highlight for the workforce nav items.
@@ -12,7 +13,7 @@ const WORKFORCE_SECTION_IDS = [
   'ai-data-entry-operator',
   'ai-calling-agent',
   'ai-image-search',
-  'suggestive-ai',
+  'smart-business-planning',
 ]
 
 // Home is a router link: from any other page (including the demo tab) it
@@ -54,8 +55,8 @@ function Logo() {
   }, [])
 
   return (
-    <a
-      href="#"
+    <Link
+      to="/"
       className={`logo-wrapper flex items-center select-none no-underline ${shimmer ? 'logo-shimmer' : ''}`}
       aria-label="VastraApp.ai — home"
       style={{ textDecoration: 'none' }}
@@ -81,7 +82,7 @@ function Logo() {
       >
         .ai
       </span>
-    </a>
+    </Link>
   )
 }
 
@@ -245,13 +246,13 @@ export default function Navbar({ theme, toggleTheme }) {
 
         <div className="hidden md:flex items-center gap-5">
           <a
-            href="tel:+918087212223"
+            href={BOOK_DEMO_HREF}
             className="text-[13px] transition-colors duration-200"
             style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
             onMouseEnter={e => (e.target.style.color = 'var(--text-secondary)')}
             onMouseLeave={e => (e.target.style.color = 'var(--text-muted)')}
           >
-            +91 8087212223
+            {BOOK_DEMO_PHONE_DISPLAY}
           </a>
           <ThemeToggle theme={theme} toggle={toggleTheme} />
         </div>
@@ -333,11 +334,11 @@ export default function Navbar({ theme, toggleTheme }) {
                 )
               })}
               <a
-                href="tel:+918087212223"
+                href={BOOK_DEMO_HREF}
                 className="text-sm py-2.5 mt-1"
                 style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
               >
-                +91 8087212223
+                {BOOK_DEMO_PHONE_DISPLAY}
               </a>
             </nav>
           </motion.div>

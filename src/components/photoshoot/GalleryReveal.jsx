@@ -88,7 +88,9 @@ export default function GalleryReveal({
       {/* flex-wrap + justify-center (not CSS grid) so the 7th card's partial
           bottom row (3 cards) centers itself under the 4-up top row instead
           of hugging the left edge — architecture §12, card sizing unchanged. */}
-      <div className="flex flex-wrap justify-center gap-3">
+      {/* max-w cap shrinks the 4+3 card rows so the full campaign fits one
+          screen — arrangement and card aspect unchanged. */}
+      <div className="flex flex-wrap justify-center gap-3 max-w-[900px] mx-auto">
         {GALLERY_TYPES.map((type, i) => (
           <div
             key={type.id}

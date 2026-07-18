@@ -235,11 +235,11 @@ export default function DataEntryExperience() {
       {/* The workspace — conversation | intelligence | ERP. Keyed on the
           loop cycle: exit dissolves the finished story, remount replays the
           entrance choreography as the next take. */}
-      <main className="relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-5 lg:h-[calc(100vh-120px)] lg:min-h-[560px]">
+      <main className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-5 lg:h-[calc(100vh-120px)] lg:min-h-[560px]">
         <AnimatePresence mode="wait">
         <motion.div
           key={cycle}
-          className="grid grid-cols-1 lg:grid-cols-[30fr_26fr_44fr] gap-5 lg:gap-6 items-stretch h-full"
+          className="grid grid-cols-1 lg:grid-cols-[30fr_26fr_44fr] lg:grid-rows-[minmax(0,1fr)] gap-5 lg:gap-6 items-stretch h-full"
           exit={{ opacity: 0, filter: 'blur(8px)', transition: { duration: 0.55, ease: EASE } }}
         >
         <motion.div

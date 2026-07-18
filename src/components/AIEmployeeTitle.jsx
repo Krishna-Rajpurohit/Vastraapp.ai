@@ -29,11 +29,15 @@ const VIEWPORT = { once: true, margin: '-100px' }
  * `standalone` makes the heading its own scroll-trigger; omit it when the
  * heading sits inside a parent that already propagates hidden/visible
  * variants (the stagger-column pattern).
+ *
+ * Defaults to <h2> — the landing page already has its one <h1> in the Hero.
+ * Pass as="h1" only when the title is the top heading of a dedicated page
+ * (PhotoshootPage / MISAssistantPage thread this via the section's titleAs).
  */
 export default function AIEmployeeTitle({
   line1,
   gold,
-  as: tag = 'h1',
+  as: tag = 'h2',
   standalone = false,
   className = '',
 }) {

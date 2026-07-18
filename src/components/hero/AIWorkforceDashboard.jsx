@@ -33,9 +33,12 @@ const CallingIcon = () => (
   </svg>
 )
 
-const SuggestiveIcon = () => (
+const PlanningIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 21h6M12 3a6 6 0 016 6c0 2.22-1.2 4.16-3 5.2V17a1 1 0 01-1 1H10a1 1 0 01-1-1v-2.8C7.2 13.16 6 11.22 6 9a6 6 0 016-6z" />
+    <polyline points="17 1 21 5 17 9" />
+    <path d="M3 11V9a4 4 0 014-4h14" />
+    <polyline points="7 23 3 19 7 15" />
+    <path d="M21 13v2a4 4 0 01-4 4H3" />
   </svg>
 )
 
@@ -82,12 +85,12 @@ const AGENTS = [
     scrollTo: 'ai-calling-agent',
   },
   {
-    id: 'suggestive',
-    title: 'Suggestive AI',
-    description: 'Smart recommendations for buyers and sales',
-    Icon: SuggestiveIcon,
-    activity: { type: 'sparkline', count: 147, label: 'recommendations' },
-    scrollTo: 'suggestive-ai',
+    id: 'planning',
+    title: 'Smart Business Planning',
+    description: 'Repeat workflows regenerated in seconds',
+    Icon: PlanningIcon,
+    activity: { type: 'sparkline', count: 147, label: 'workflows' },
+    scrollTo: 'smart-business-planning',
   },
   {
     id: 'image-search',

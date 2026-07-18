@@ -3,24 +3,97 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────
+   TYPEFACE — self-hosted Plus Jakarta Sans variable font
+   (public/fonts/, copied from @fontsource-variable/plus-jakarta-sans).
+   Variable 200–800 axis: the design system's in-between weights
+   (font-[280], font-[680]) render exactly, which discrete Google Fonts
+   weights never did. Same family name as before — nothing else changes.
+   latin-ext carries ₹ (U+20B9) for the MIS dashboards. The single italic
+   use (SamStage caption) renders as synthesized oblique — imperceptible
+   at 12px and not worth a third font file.
+───────────────────────────────────────────── */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* Skip link — visually hidden until keyboard-focused, then a small pill in
+   the top-left above the navbar. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--bg-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+#main-content:focus {
+  outline: none;
+}
+
+/* ─────────────────────────────────────────────
    DESIGN TOKENS
 ───────────────────────────────────────────── */
 :root {
-  --bg-primary: #FAFAF8;
-  --bg-secondary: #F4F1EB;
-  --bg-glass: rgba(250, 250, 248, 0.72);
+  /* Light theme = "paper white under soft daylight" (direction changed
+     2026-07-16, atmosphere bible Part III) — surfaces are neutral-cool
+     cinematic paper, never pure white; blue arrives as light: shadows,
+     borders, ambient canvas. Recipes and ceilings live in
+     documentation/light-theme-atmosphere-bible.md. */
+  --bg-primary: #F6F7F9;
+  --bg-secondary: #F0F2F5;
+  --bg-glass: rgba(252, 253, 255, 0.66);
+  --bg-elevated: #FCFDFE;
   --text-primary: #0A0908;
   --text-secondary: #706B63;
   --text-muted: #9E9890;
   --gold: #2A5B96;
   --gold-bright: #4A7FC0;
   --silver: #A8A29C;
-  --border: rgba(42, 91, 150, 0.18);
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.10);
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --border: rgba(42, 91, 150, 0.10);
+  --border-subtle: rgba(23, 43, 77, 0.07);
+  /* Shadow = skylight keyline + tight contact + cool ambient occlusion.
+     Blue-tinted shade reads as air; black reads as dirt. */
+  --shadow-sm:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(23, 43, 77, 0.05),
+    0 4px 12px rgba(42, 91, 150, 0.06);
+  --shadow-md:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(23, 43, 77, 0.05),
+    0 8px 28px rgba(42, 91, 150, 0.08),
+    0 20px 44px rgba(42, 91, 150, 0.05);
+  --shadow-lg:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 4px rgba(23, 43, 77, 0.05),
+    0 16px 44px rgba(42, 91, 150, 0.09),
+    0 36px 80px rgba(42, 91, 150, 0.055);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(23, 43, 77, 0.05),
+    0 8px 24px rgba(42, 91, 150, 0.07),
+    0 24px 48px rgba(42, 91, 150, 0.045);
   /* Photoshoot studio light — default warm; overridden per environment
      (architecture §7 / ui-design-bible §3) */
   --studio-light: rgba(42, 91, 150, 0.075);
@@ -30,6 +103,7 @@
   --bg-primary: #0F0E0C;
   --bg-secondary: #1C1A17;
   --bg-glass: rgba(20, 18, 15, 0.78);
+  --bg-elevated: #201E1A;
   --text-primary: #F5F2EC;
   --text-secondary: #9E9890;
   --text-muted: #6B6560;
@@ -196,11 +270,112 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 9, 8, 0.045) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(13, 18, 28, 0.05) 100%);
 }
 
 .dark .hero-vignette {
   background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* ─────────────────────────────────────────────
+   AMBIENT CANVAS — one sky, many rooms (light theme only)
+   A single fixed lighting rig behind the whole landing page: a primary
+   daylight radial + a dim counter-light, repositioned and re-hued per
+   section by AmbientCanvas.jsx, plus the promoted page vignette and a
+   film-grain dither. Ceilings, hues and rules live in
+   documentation/light-theme-atmosphere-bible.md §4/§9/§II·4.
+───────────────────────────────────────────── */
+@property --amb-h { syntax: '<number>'; inherits: true; initial-value: 215; }
+@property --amb-x { syntax: '<number>'; inherits: true; initial-value: 70; }
+@property --amb-y { syntax: '<number>'; inherits: true; initial-value: 18; }
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --amb-h: 215;
+  --amb-x: 70;
+  --amb-y: 18;
+}
+
+.amb-light,
+.amb-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Primary light — the day. Falloff lives in the gradient (no filter). */
+.amb-light {
+  background: radial-gradient(
+    circle closest-side,
+    hsl(calc(var(--amb-h) * 1deg) 38% 58% / 0.07) 0%,
+    transparent 70%
+  );
+  transform: translate(calc(var(--amb-x) * 1vw - 50%), calc(var(--amb-y) * 1vh - 50%));
+  transition: --amb-h 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              --amb-x 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              --amb-y 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: ambDrift 26s ease-in-out infinite alternate;
+}
+
+/* Counter-light — spatial credibility. Opposite side, dimmer, a beat behind. */
+.amb-fill {
+  background: radial-gradient(
+    circle closest-side,
+    hsl(calc(var(--amb-h) * 1deg) 24% 62% / 0.035) 0%,
+    transparent 70%
+  );
+  transform: translate(
+    calc((100 - var(--amb-x)) * 1vw - 50%),
+    calc((100 - var(--amb-y)) * 1vh - 50%)
+  );
+  transition: --amb-h 2400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 150ms,
+              --amb-x 2400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 150ms,
+              --amb-y 2400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 150ms;
+  animation: ambDrift 34s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambDrift {
+  from { translate: -1.1vmax -0.7vmax; }
+  to   { translate: 1.1vmax 0.7vmax; }
+}
+
+/* Page vignette, promoted from Hero-scope to the fixed stack — pulls edge
+   luminance down so content sits in the brightest zone. */
+.amb-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(13, 18, 28, 0.045) 100%);
+}
+
+/* Film grain — engineering disguised as atmosphere: dithers every gradient
+   on the page so "subtle" never bands. Sits above content, felt not seen. */
+.amb-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  mix-blend-mode: overlay;
+}
+
+.dark .ambient-canvas,
+.dark .amb-grain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-light,
+  .amb-fill {
+    animation: none;
+  }
 }
 
 /* ─────────────────────────────────────────────
@@ -818,6 +993,473 @@ nav a:hover::after {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
 }
 
+/* Cursor-following ambient light inside the card (--mx/--my via
+   trackCursor) — the module responds to attention like an OS window */
+.mis-feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(74, 127, 192, 0.09),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.mis-feature-card:hover::after {
+  opacity: 1;
+}
+
+/* Soft highlight sweeping the glass once on hover-in; opacity hides the
+   return pass so it never reads as a bounce */
+.mis-feature-card::before {
+  content: '';
+  position: absolute;
+  inset: -20% -35%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.10) 50%,
+    transparent 58%
+  );
+  transform: translateX(-80%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: transform 1100ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 350ms ease;
+}
+
+.mis-feature-card:hover::before {
+  transform: translateX(80%);
+  opacity: 1;
+}
+
+.dark .mis-feature-card::after {
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(111, 168, 220, 0.10),
+    transparent 70%
+  );
+}
+
+/* ── Capability modules ───────────────────────
+   Architectural daylight behind the capability chapter — two barely-there
+   pools of blue light, fading in as the chapter's first entrance beat. */
+.misx-cap-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 34% at 30% 12%, rgba(74, 127, 192, 0.05), transparent 70%),
+    radial-gradient(40% 32% at 78% 72%, rgba(42, 91, 150, 0.04), transparent 70%);
+  filter: blur(30px);
+}
+
+.dark .misx-cap-ambient {
+  background:
+    radial-gradient(46% 34% at 30% 12%, rgba(111, 168, 220, 0.06), transparent 70%),
+    radial-gradient(40% 32% at 78% 72%, rgba(111, 168, 220, 0.045), transparent 70%);
+}
+
+/* Icon in a refined glass container — soft blue glow, inner reflection,
+   slight depth; illuminates gently when the module is hovered. */
+.misx-icon-chip {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08)),
+    rgba(42, 91, 150, 0.08);
+  border: 1px solid rgba(42, 91, 150, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 8px rgba(42, 91, 150, 0.10),
+    0 0 14px rgba(74, 127, 192, 0.10);
+  transition: border-color 400ms ease, box-shadow 400ms ease;
+}
+
+.mis-feature-card:hover .misx-icon-chip {
+  border-color: rgba(42, 91, 150, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 10px rgba(42, 91, 150, 0.14),
+    0 0 22px rgba(74, 127, 192, 0.22);
+}
+
+.dark .misx-icon-chip {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(111, 168, 220, 0.10);
+  border-color: rgba(111, 168, 220, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 14px rgba(111, 168, 220, 0.12);
+}
+
+.dark .mis-feature-card:hover .misx-icon-chip {
+  border-color: rgba(111, 168, 220, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 10px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(111, 168, 220, 0.24);
+}
+
+/* Checklist marker — a small point of light rather than a flat dot */
+.misx-bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px rgba(74, 127, 192, 0.55);
+}
+
+/* ── The intelligence core ────────────────────
+   One seamless 7s timeline shared by every piece (core, beams, border
+   traces, icon lift): the core breathes at the seam between the three
+   cards, releases its light along invisible paths (8–20%), a soft segment
+   flows once around each card frame (20–72%), the light returns home
+   (74–88%), and the core glows again (90–100%). Energy through a glass
+   circuit — never a loading indicator. Desktop only. */
+.misx-core-anchor {
+  position: relative;
+  height: 0;
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .misx-core-anchor { display: block; }
+}
+
+.misx-core {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  animation: misxCorePulse 7s ease-in-out infinite;
+}
+
+/* No expanding rings — only the point itself swells and dims as it
+   releases and reabsorbs its light. */
+@keyframes misxCorePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 12px rgba(74, 127, 192, 0.6), 0 0 26px rgba(74, 127, 192, 0.28);
+  }
+  10%, 86% {
+    transform: scale(0.82);
+    opacity: 0.55;
+    box-shadow: 0 0 6px rgba(74, 127, 192, 0.35), 0 0 14px rgba(74, 127, 192, 0.14);
+  }
+  94% {
+    transform: scale(1.12);
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(74, 127, 192, 0.7), 0 0 30px rgba(74, 127, 192, 0.32);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 12px rgba(74, 127, 192, 0.6), 0 0 26px rgba(74, 127, 192, 0.28);
+  }
+}
+
+/* Invisible rails from the core toward each card; only the small comet
+   (::before) is ever visible while it travels. */
+.misx-beam {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 150px;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.misx-beam-l { transform: rotate(-152deg); }
+.misx-beam-r { transform: rotate(-28deg); }
+.misx-beam-d { transform: rotate(90deg); width: 70px; }
+
+.misx-beam::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright));
+  box-shadow: 0 0 8px rgba(74, 127, 192, 0.55);
+  opacity: 0;
+  animation: misxBeamTravel 7s ease-in-out infinite;
+}
+
+.misx-beam-d::before {
+  animation-name: misxBeamTravelShort;
+}
+
+@keyframes misxBeamTravel {
+  0%, 8%     { transform: translateX(0); opacity: 0; }
+  11%        { opacity: 0.85; }
+  20%, 74%   { transform: translateX(126px); opacity: 0; }
+  77%        { opacity: 0.85; }
+  88%, 100%  { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes misxBeamTravelShort {
+  0%, 8%     { transform: translateX(0); opacity: 0; }
+  11%        { opacity: 0.85; }
+  20%, 74%   { transform: translateX(46px); opacity: 0; }
+  77%        { opacity: 0.85; }
+  88%, 100%  { transform: translateX(0); opacity: 0; }
+}
+
+/* Border trace — the masked ring is invisible at rest; while the energy
+   is inside the frame (20–72%) a single soft conic segment makes one full
+   orbit, the glass behind it fading back as it passes. */
+.misx-trace-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1.5px;
+  overflow: hidden;
+  display: none;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  animation: misxTraceFade 7s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .misx-trace-ring { display: block; }
+}
+
+.misx-trace-ring::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(74, 127, 192, 0.5) 26deg,
+    rgba(192, 219, 245, 0.85) 36deg,
+    rgba(74, 127, 192, 0.5) 46deg,
+    transparent 72deg,
+    transparent 360deg
+  );
+  will-change: transform;
+  animation: misxTraceOrbit 7s linear infinite;
+}
+
+@keyframes misxTraceFade {
+  0%, 20%   { opacity: 0; }
+  27%, 65%  { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes misxTraceOrbit {
+  0%, 20%   { transform: translate(-50%, -50%) rotate(0deg); }
+  72%, 100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Micro-detail while the energy is inside a module: the icon lifts a
+   breath brighter, then settles as the light leaves. */
+@media (min-width: 1024px) {
+  .misx-icon-chip {
+    animation: misxIconPower 7s ease-in-out infinite;
+  }
+}
+
+@keyframes misxIconPower {
+  0%, 24%   { filter: none; }
+  40%, 55%  { filter: brightness(1.06) drop-shadow(0 0 10px rgba(74, 127, 192, 0.3)); }
+  72%, 100% { filter: none; }
+}
+
+/* ── Live-dashboard question bar ──────────────
+   The focal point of the workspace: a quiet field that visibly holds the
+   AI's attention while it reads the question. */
+.misx-ask-bar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+}
+
+.misx-ask-bar[data-active] {
+  border-color: rgba(42, 91, 150, 0.32);
+  box-shadow:
+    0 0 0 3px rgba(42, 91, 150, 0.06),
+    0 0 18px rgba(42, 91, 150, 0.10);
+}
+
+.dark .misx-ask-bar[data-active] {
+  border-color: rgba(111, 168, 220, 0.42);
+  box-shadow:
+    0 0 0 3px rgba(111, 168, 220, 0.08),
+    0 0 18px rgba(111, 168, 220, 0.14);
+}
+
+/* Soft blue light travelling across the bar while the AI thinks */
+.misx-bar-pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(74, 127, 192, 0.10) 42%,
+    rgba(143, 193, 238, 0.18) 50%,
+    rgba(74, 127, 192, 0.10) 58%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: misxBarPulse 1.7s ease-in-out infinite;
+}
+
+@keyframes misxBarPulse {
+  to { transform: translateX(100%); }
+}
+
+/* ── Dashboard interior light ─────────────────
+   Lighting inside the software window only: a breathing radial from the
+   top of the glass plus ambient edge lighting. */
+.misx-inner-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    75% 55% at 50% 0%,
+    rgba(74, 127, 192, 0.07),
+    transparent 70%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 60px rgba(42, 91, 150, 0.05);
+  animation: psAmbientBreathe 7s ease-in-out infinite;
+}
+
+.dark .misx-inner-light {
+  background: radial-gradient(
+    75% 55% at 50% 0%,
+    rgba(111, 168, 220, 0.09),
+    transparent 70%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 60px rgba(111, 168, 220, 0.07);
+}
+
+/* ── "Ask Your Business Anything" canvas ──────
+   Live AI signal above the heading — a small point of light breathing,
+   with a ring that expands and dissolves. */
+.misx-signal {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(74, 127, 192, 0.6);
+  animation: misxSignalBreathe 3.4s ease-in-out infinite;
+}
+
+/* Quietly listening, never recording — a slow breath, not a blink */
+@keyframes misxSignalBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(74, 127, 192, 0.4); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 16px rgba(74, 127, 192, 0.7); }
+}
+
+.misx-signal::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 127, 192, 0.45);
+  animation: misxSignalRing 2.6s ease-out infinite;
+}
+
+.dark .misx-signal::before {
+  border-color: rgba(111, 168, 220, 0.5);
+}
+
+@keyframes misxSignalRing {
+  0%        { transform: scale(0.55); opacity: 1; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* The word "Anything" — the site's polished-glass gradient as its resting
+   fill, with a soft shimmer passing across it occasionally once the card
+   has entered (misx-anything-play armed via onAnimationComplete). The
+   misGoldShimmer keyframes sweep briefly, then hold — a long quiet tail
+   between passes. */
+.misx-anything {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #7FB0E0 0%,
+    var(--gold-bright) 30%,
+    var(--gold) 64%,
+    #234E80 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .misx-anything {
+  background: linear-gradient(
+    180deg,
+    #CDE4F8 0%,
+    var(--gold-bright) 42%,
+    var(--gold) 78%,
+    #4E86BC 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.misx-anything::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 15%,
+    var(--silver) 35%,
+    var(--gold) 50%,
+    #C0DBF5 56%,
+    var(--gold) 62%,
+    var(--silver) 72%,
+    transparent 82%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.misx-anything-play .misx-anything::after {
+  opacity: 1;
+  animation: misGoldShimmer 9s cubic-bezier(0.4, 0, 0.2, 1) 0.5s infinite;
+}
+
 .dark .mis-feature-card:hover {
   border-color: rgba(111, 168, 220, 0.45);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
@@ -963,7 +1605,8 @@ nav a:hover::after {
    mask-composite keeps only the outer 1.5px visible. */
 .mis-border-ring,
 .de-border-ring,
-.ais-border-ring {
+.ais-border-ring,
+.ps-border-ring {
   position: absolute;
   inset: 0;
   border-radius: 24px;
@@ -979,13 +1622,15 @@ nav a:hover::after {
 
 .dark .mis-border-ring,
 .dark .de-border-ring,
-.dark .ais-border-ring {
+.dark .ais-border-ring,
+.dark .ps-border-ring {
   background: rgba(111, 168, 220, 0.30);
 }
 
 .mis-border-ring::before,
 .de-border-ring::before,
-.ais-border-ring::before {
+.ais-border-ring::before,
+.ps-border-ring::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -1374,6 +2019,166 @@ nav a:hover::after {
 .dark .ais-card:hover {
   border-color: rgba(111, 168, 220, 0.45);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+}
+
+/* ── Ambient intelligence system ──────────────
+   Shared "the AI is still working" backdrop (AmbientIntelligence.jsx) —
+   the reusable ambient motion language for every AI Workforce section.
+   Reference call site: DataEntrySection's workflow chapter. White page →
+   breathing architectural glow → grid fragments → blueprint circuit with
+   occasional pulses (SMIL, in the component) → cards. Everything below the
+   opacity a visitor consciously notices; ponytail: bottom-aligned only —
+   add a top variant if a future page's geometry needs one. */
+.amb-intel-underlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.amb-intel-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  width: 72%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.06), transparent 65%);
+  filter: blur(40px);
+  animation: psAmbientBreathe 9s ease-in-out infinite;
+}
+
+.dark .amb-intel-glow {
+  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.08), transparent 65%);
+}
+
+.amb-intel-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74, 127, 192, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 127, 192, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask: radial-gradient(70% 85% at 50% 100%, #000 15%, transparent 72%);
+  mask: radial-gradient(70% 85% at 50% 100%, #000 15%, transparent 72%);
+}
+
+.amb-intel-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Key Benefits system panel ────────────────
+   A whisper of glass around the dropdown block. Padding is offset by
+   negative margins (mt-9 = 36px − 16px pad = 20px), so the content sits
+   exactly where it did — only the surface materialises around it. */
+/* Faded wash of the same deep navy as the Try Live AI Operator button
+   (btn-glow's #17457c → #0b2a52 fill) — the panel reads as that button's
+   colour with the volume turned down, not the generic card glass. */
+.de-benefits-panel {
+  position: relative;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 20px -16px -16px;
+  background: linear-gradient(165deg, rgba(23, 69, 124, 0.09) 0%, rgba(11, 42, 82, 0.05) 100%);
+  border: 1px solid rgba(23, 69, 124, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 44px rgba(23, 69, 124, 0.04),
+    0 6px 22px rgba(23, 69, 124, 0.06);
+  overflow: hidden;
+}
+
+.dark .de-benefits-panel {
+  background: linear-gradient(165deg, rgba(23, 69, 124, 0.32) 0%, rgba(11, 42, 82, 0.24) 100%);
+  border-color: rgba(23, 69, 124, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 44px rgba(23, 69, 124, 0.12),
+    0 6px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Workflow → CTA connection ────────────────
+   A faint hairline standing in for the card's old top margin; the comet
+   descends it once per workflow cycle. */
+.de-cta-link {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+}
+
+.de-cta-link::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 3px;
+  bottom: 3px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(42, 91, 150, 0.26) 30%,
+    rgba(42, 91, 150, 0.26) 70%,
+    transparent
+  );
+}
+
+.dark .de-cta-link::before {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(111, 168, 220, 0.3) 30%,
+    rgba(111, 168, 220, 0.3) 70%,
+    transparent
+  );
+}
+
+.de-cta-comet {
+  position: absolute;
+  left: 22px;
+  top: 0;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent, var(--gold-bright));
+  box-shadow: 0 0 6px rgba(74, 127, 192, 0.55);
+  animation: deCtaDescend 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes deCtaDescend {
+  from { transform: translateY(-4px); opacity: 0; }
+  30%  { opacity: 0.9; }
+  to   { transform: translateY(22px); opacity: 0; }
+}
+
+/* The touched card lights softly, then returns to idle once its trigger
+   clears (transition-delay lets a travelling comet/pulse arrive first).
+   Shared cue: any premium card surface can opt in with a plain data-lit
+   attribute — not just the Data Entry CTA that defines it here first. */
+.de-card[data-lit],
+.mis-feature-card[data-lit],
+.ais-card[data-lit] {
+  border-color: rgba(74, 127, 192, 0.45);
+  box-shadow:
+    var(--shadow-card),
+    0 0 22px rgba(42, 91, 150, 0.14);
+  transition-delay: 450ms;
+}
+
+.dark .de-card[data-lit],
+.dark .mis-feature-card[data-lit],
+.dark .ais-card[data-lit] {
+  border-color: rgba(111, 168, 220, 0.5);
+  box-shadow:
+    var(--shadow-card),
+    0 0 24px rgba(111, 168, 220, 0.16);
 }
 
 /* Application-window frame around the screen recording — breathes the same
@@ -1838,6 +2643,768 @@ nav a:hover::after {
 
 @keyframes caIconShimmer {
   to { transform: translateX(110%); }
+}
+
+/* ─────────────────────────────────────────────
+   AI MODEL PHOTOSHOOT — hero interaction cues
+   (PhotoshootHeroSection). Classes prefixed `ps-`.
+   Border ring shares the mis-/de-/ais- travelling
+   light; overrides below adapt radius and tempo.
+───────────────────────────────────────────── */
+
+/* Slow ambient breathing glow inviting the click (idle phase only).
+   Lives on its own layer so it never fights the button's inline
+   hover shadows. */
+.ps-fabric-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  animation: psGlowBreathe 4.5s ease-in-out infinite;
+}
+
+@keyframes psGlowBreathe {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(143, 193, 238, 0.35), 0 0 30px rgba(74, 127, 192, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px rgba(143, 193, 238, 0.6), 0 0 60px rgba(74, 127, 192, 0.45);
+  }
+}
+
+/* Hero comparison cards are rounded-2xl (16px), not 24px frames;
+   brighter hairline than the showcase frames so the border reads
+   as luminous energy. */
+.ps-border-ring {
+  border-radius: 16px;
+  background: rgba(74, 127, 192, 0.5);
+}
+
+/* Very subtle concentric ripple breathing out from the fabric centre
+   (clipped by the card's rounded corners) */
+.ps-fabric-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 193, 238, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: psRipple 5s ease-out infinite;
+}
+
+@keyframes psRipple {
+  0%   { opacity: 0; transform: scale(0.4); }
+  12%  { opacity: 0.45; }
+  55%  { opacity: 0; transform: scale(4.5); }
+  100% { opacity: 0; transform: scale(4.5); }
+}
+
+/* Idle attention cues rest while the visitor is already engaging */
+.ps-fabric-wrap:hover .ps-fabric-glow,
+.ps-fabric-wrap:hover .ps-fabric-ripple,
+.ps-fabric-wrap:hover .ps-border-ring::before {
+  animation-play-state: paused;
+}
+
+/* Attention hand-off: the same glow/ring language re-enters softly on
+   the model card once generation completes */
+.ps-fabric-glow.ps-fade-in {
+  animation: psGlowBreathe 4.5s ease-in-out infinite, psRingIn 0.8s ease both;
+}
+
+.ps-border-ring.ps-fade-in {
+  animation: psRingIn 0.8s ease both;
+}
+
+/* Clockwise illumination of the model card while the AI works —
+   fades in once the energy line has crossed, then keeps orbiting
+   at working tempo until the reveal unmounts it. */
+.ps-model-trace {
+  animation: psRingIn 0.4s ease 0.3s both;
+}
+
+.ps-model-trace::before {
+  animation-duration: 1.1s;
+}
+
+@keyframes psRingIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Idle AI orb waiting in the empty model panel */
+.ps-ai-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 32%,
+    rgba(143, 193, 238, 0.9),
+    rgba(42, 91, 150, 0.55) 55%,
+    rgba(42, 91, 150, 0.15) 100%
+  );
+  animation: psOrbBreathe 3.6s ease-in-out infinite;
+}
+
+@keyframes psOrbBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(42, 91, 150, 0.18); }
+  50%      { transform: scale(1.08); box-shadow: 0 0 34px rgba(42, 91, 150, 0.34); }
+}
+
+/* Luminous ribbon between the cards — gradient stroke set on the SVG
+   itself. Brightens while generating (ps-flow-hot), settles back to a
+   quiet thread once the model is revealed (ps-flow-dim). */
+.ps-flow-base {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.7;
+  filter: drop-shadow(0 0 4px rgba(74, 127, 192, 0.8));
+  transition: stroke-opacity 600ms ease, filter 600ms ease;
+}
+
+.ps-flow-hot {
+  stroke-opacity: 0.95;
+  filter: drop-shadow(0 0 6px rgba(74, 127, 192, 0.9));
+}
+
+.ps-flow-dim {
+  stroke-opacity: 0.38;
+  filter: drop-shadow(0 0 2px rgba(74, 127, 192, 0.4));
+}
+
+/* Luminous comet flowing along the silk thread, fabric → model.
+   pathLength="1" on the path normalises dash units to fractions;
+   one full dash period (0.35 + 0.75) per loop keeps it seamless. */
+.ps-flow-comet {
+  stroke-dasharray: 0.35 0.75;
+  stroke-dashoffset: 1.1;
+  filter: drop-shadow(0 0 4px var(--gold-bright));
+  animation: psFlowTravel 0.9s linear infinite;
+}
+
+@keyframes psFlowTravel {
+  from { stroke-dashoffset: 1.1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Tiny sparkle beside the fabric instruction caption */
+.ps-caption-sparkle {
+  display: inline-block;
+  animation: psSparkle 2.8s ease-in-out infinite;
+}
+
+@keyframes psSparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+/* Resting filament — the thread is always present so the two panels are
+   never disconnected; it merely holds its breath until the click. */
+.ps-flow-idle {
+  stroke-opacity: 0.3;
+  filter: drop-shadow(0 0 2px rgba(74, 127, 192, 0.35));
+}
+
+/* ── Studio lighting composition ──────────────
+   Three lights, not a background: a key light entering top-left, an
+   ambient fill low-right, and one architectural beam crossing the set.
+   Opacities sit at the atmosphere-bible ceilings — almost invisible. */
+.ps-stage-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ps-stage-key {
+  position: absolute;
+  top: -14%;
+  left: -8%;
+  width: 58%;
+  height: 62%;
+  background: radial-gradient(ellipse at 30% 20%, var(--gold-bright) 0%, transparent 65%);
+  opacity: 0.055;
+  filter: blur(50px);
+  animation: psStageDrift 26s ease-in-out infinite;
+}
+
+.ps-stage-fill {
+  position: absolute;
+  bottom: -18%;
+  right: -10%;
+  width: 52%;
+  height: 58%;
+  background: radial-gradient(ellipse at 70% 80%, var(--gold) 0%, transparent 65%);
+  opacity: 0.04;
+  filter: blur(60px);
+  animation: psStageDrift 32s ease-in-out infinite reverse;
+}
+
+.ps-stage-beam {
+  position: absolute;
+  top: -20%;
+  left: 30%;
+  width: 26%;
+  height: 150%;
+  background: linear-gradient(115deg, transparent 0%, var(--gold-bright) 50%, transparent 100%);
+  opacity: 0.03;
+  filter: blur(44px);
+  transform: rotate(14deg);
+}
+
+.dark .ps-stage-key  { opacity: 0.07; }
+.dark .ps-stage-fill { opacity: 0.055; }
+.dark .ps-stage-beam { opacity: 0.04; }
+
+@keyframes psStageDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(26px, 14px) scale(1.05); }
+}
+
+/* ── Fabric sample material pass ──────────────
+   Glass top edge, soft settled base shadow, and a sheen that follows the
+   cursor across the weave (--mx/--my via trackCursor) — the card reads as
+   a textile sample on a designer's table, not an image in a box. */
+.ps-fabric-material {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 12px 28px rgba(255, 255, 255, 0.07),
+    inset 0 -30px 44px rgba(23, 43, 77, 0.16);
+}
+
+.ps-fabric-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 255, 255, 0.15),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.ps-fabric-wrap:hover .ps-fabric-sheen {
+  opacity: 1;
+}
+
+/* ── AI workspace panel ───────────────────────
+   Faint blueprint grid fading out radially + a breathing ambient pool of
+   light: the empty panel reads as an intelligent studio waiting to work. */
+.ps-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74, 127, 192, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 127, 192, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask: radial-gradient(120% 90% at 50% 45%, #000 25%, transparent 78%);
+  mask: radial-gradient(120% 90% at 50% 45%, #000 25%, transparent 78%);
+  opacity: 0.55;
+  transition: opacity 600ms ease;
+}
+
+.ps-blueprint-grid[data-hot] {
+  opacity: 1;
+}
+
+.ps-panel-ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    60% 50% at 50% 42%,
+    rgba(74, 127, 192, 0.10),
+    transparent 70%
+  );
+  animation: psAmbientBreathe 6s ease-in-out infinite;
+}
+
+@keyframes psAmbientBreathe {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* Breathing AI core — the orb plus a slow halo ring around it */
+.ps-ai-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ps-ai-ring {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 127, 192, 0.35);
+  animation: psRingBreathe 3.6s ease-in-out infinite;
+}
+
+@keyframes psRingBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+
+/* Core intensifies while the AI is working */
+.ps-core-hot .ps-ai-orb {
+  animation-duration: 1.4s;
+}
+
+.ps-core-hot .ps-ai-ring {
+  animation-duration: 1.4s;
+  border-color: rgba(143, 193, 238, 0.6);
+}
+
+/* Reveal complete — the hidden workspace stops paying animation cost */
+.ps-workspace-off *,
+.ps-workspace-off *::before,
+.ps-workspace-off *::after {
+  animation-play-state: paused;
+}
+
+/* Light particle gathering toward the forming model */
+.ps-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(143, 193, 238, 0.9);
+}
+
+/* ── Polished-glass title word ────────────────
+   Scoped override of the shared gold word: a vertical glass gradient —
+   light catching the top edge, deepening below — with a soft standing
+   bloom. The shimmer sweep (::after) rides on top unchanged.
+   Shared by the Photoshoot (ps-title) and MIS (mis-title) headings. */
+.ps-title .mis-hero-gold,
+.mis-title .mis-hero-gold {
+  background: linear-gradient(
+    180deg,
+    #7FB0E0 0%,
+    var(--gold-bright) 30%,
+    var(--gold) 64%,
+    #234E80 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.3))
+    drop-shadow(0 8px 22px rgba(42, 91, 150, 0.2));
+}
+
+.dark .ps-title .mis-hero-gold,
+.dark .mis-title .mis-hero-gold {
+  background: linear-gradient(
+    180deg,
+    #CDE4F8 0%,
+    var(--gold-bright) 42%,
+    var(--gold) 78%,
+    #4E86BC 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 8px 22px rgba(111, 168, 220, 0.22));
+}
+
+/* ── Story rail (right column) ────────────────
+   Problem → solution → experience → outcome down a single luminous
+   hairline, each step marked by a small point of light. */
+.ps-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-left: 26px;
+}
+
+.ps-story::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(42, 91, 150, 0.3) 12%,
+    rgba(42, 91, 150, 0.3) 88%,
+    transparent 100%
+  );
+}
+
+.dark .ps-story::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(111, 168, 220, 0.35) 12%,
+    rgba(111, 168, 220, 0.35) 88%,
+    transparent 100%
+  );
+}
+
+.ps-story-step {
+  position: relative;
+}
+
+.ps-story-step::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(74, 127, 192, 0.5);
+}
+
+.ps-story-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── Insight card (Why Businesses Love It) ────
+   An expandable glass panel, not a form control — quiet header, soft
+   hairline divider, gentle unfolding. */
+.ps-insight-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 340ms ease, box-shadow 340ms ease;
+}
+
+.ps-insight-card:hover {
+  border-color: rgba(42, 91, 150, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.dark .ps-insight-card:hover {
+  border-color: rgba(111, 168, 220, 0.4);
+}
+
+.ps-insight-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ps-insight-chip {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: var(--gold);
+  background: rgba(42, 91, 150, 0.08);
+  border: 1px solid rgba(42, 91, 150, 0.18);
+}
+
+.dark .ps-insight-chip {
+  background: rgba(111, 168, 220, 0.12);
+  border-color: rgba(111, 168, 220, 0.28);
+}
+
+.ps-insight-chevron {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: color 300ms ease, border-color 300ms ease;
+}
+
+.ps-insight-head:hover .ps-insight-chevron {
+  color: var(--gold);
+  border-color: rgba(42, 91, 150, 0.35);
+}
+
+.ps-insight-divider {
+  height: 1px;
+  margin: 0 18px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(42, 91, 150, 0.22) 20%,
+    rgba(42, 91, 150, 0.22) 80%,
+    transparent
+  );
+}
+
+.dark .ps-insight-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(111, 168, 220, 0.28) 20%,
+    rgba(111, 168, 220, 0.28) 80%,
+    transparent
+  );
+}
+
+/* ─────────────────────────────────────────────
+   EXPERIENCE-PAGE CTA — `btn-glow` on top of
+   btn-primary: deep navy surface, standing blue
+   glow, flowing energy ribbon (GlowWave), and a
+   cursor-following light (trackCursor sets
+   --mx/--my). Shared by every button that opens
+   an interactive experience.
+───────────────────────────────────────────── */
+.btn-glow {
+  background: linear-gradient(180deg, #17457c 0%, #0b2a52 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(111, 168, 220, 0.35),
+    0 10px 30px rgba(42, 91, 150, 0.35),
+    0 0 26px rgba(74, 127, 192, 0.28);
+}
+
+/* Once the model is generated the CTA carries a stronger standing
+   glow, nudging the visitor toward the studio (hover below wins). */
+.btn-glow[data-emphasis] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1.5px rgba(143, 193, 238, 0.55),
+    0 12px 34px rgba(42, 91, 150, 0.45),
+    0 0 40px rgba(74, 127, 192, 0.4);
+}
+
+.btn-glow:hover {
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 0 1px rgba(143, 193, 238, 0.6),
+    0 14px 36px rgba(42, 91, 150, 0.45),
+    0 0 44px rgba(74, 127, 192, 0.42);
+}
+
+/* Energy ribbon flowing left → right across the button, forever */
+.btn-glow-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.btn-glow-wave path {
+  fill: none;
+  stroke: rgba(143, 193, 238, 0.85);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.35 0.65;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 5px rgba(143, 193, 238, 0.9));
+  animation: btnGlowFlow 2.6s linear infinite;
+}
+
+@keyframes btnGlowFlow {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Soft glow following the cursor position (set via --mx/--my) */
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(143, 193, 238, 0.3),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.btn-glow:hover::before {
+  opacity: 1;
+}
+
+
+/* ─────────────────────────────────────────────
+   FOOTER — the closing chapter
+   Quiet link + social-row interactions: soft
+   underline, 2px drift, gentle blue glow.
+───────────────────────────────────────────── */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 260ms ease,
+              transform 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              text-shadow 260ms ease;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+  transform: translateX(2px);
+  text-shadow: 0 0 14px rgba(42, 91, 150, 0.25);
+}
+
+.dark .footer-link:hover {
+  text-shadow: 0 0 14px rgba(111, 168, 220, 0.3);
+}
+
+.footer-link:hover::after {
+  transform: scaleX(1);
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  padding: 4px 0;
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.footer-social-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.footer-social:hover {
+  transform: translateY(-2px);
+}
+
+.footer-social:hover .footer-social-icon {
+  color: var(--gold);
+  border-color: rgba(42, 91, 150, 0.35);
+  box-shadow: 0 4px 14px rgba(42, 91, 150, 0.14), 0 0 18px rgba(42, 91, 150, 0.1);
+}
+
+.dark .footer-social:hover .footer-social-icon {
+  border-color: rgba(111, 168, 220, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 18px rgba(111, 168, 220, 0.14);
+}
+
+/* ─────────────────────────────────────────────
+   SMART BUSINESS PLANNING — cinematic refinement
+   Reuses de-card, de-border-ring, misxFloat and
+   glass-reflection-sweep; sbp-* only fits them
+   to this section.
+───────────────────────────────────────────── */
+/* Laser edge on the feature cards — the same travelling border light as the
+   demo window frames, fitted to the card radius and de-synced per card. */
+.sbp-ring {
+  border-radius: 16px;
+}
+
+.sbp-ring::before {
+  animation-delay: var(--ring-delay, 0s);
+}
+
+/* Circular glass icon container emitting a surrounding blue light,
+   not a drop shadow. Brightens gently while the card is hovered. */
+.sbp-icon-orb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: var(--gold);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 22px rgba(42, 91, 150, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: box-shadow 340ms ease, filter 340ms ease;
+}
+
+.dark .sbp-icon-orb {
+  box-shadow: 0 0 22px rgba(111, 168, 220, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.de-card:hover .sbp-icon-orb {
+  filter: brightness(1.12);
+  box-shadow: 0 0 32px rgba(42, 91, 150, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.dark .de-card:hover .sbp-icon-orb {
+  box-shadow: 0 0 32px rgba(111, 168, 220, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Occasional scanning beam crossing the technology canvas — a soft vertical
+   band of light that sweeps once, then rests for most of the cycle. */
+.sbp-scanline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 9%;
+  background: linear-gradient(90deg, transparent, rgba(143, 193, 238, 0.10), transparent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sbpScan 16s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes sbpScan {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  4%   { opacity: 1; }
+  22%  { opacity: 1; }
+  26%  { transform: translateX(1150%); opacity: 0; }
+  100% { transform: translateX(1150%); opacity: 0; }
 }
 
 /* ─────────────────────────────────────────────

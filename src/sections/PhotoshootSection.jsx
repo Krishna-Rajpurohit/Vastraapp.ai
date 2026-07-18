@@ -162,9 +162,14 @@ export default function PhotoshootSection() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10">
         <PhotoshootIntro />
 
-        {/* Stage grid — dims behind the console during Consoling */}
-        <div style={stageDimStyle}>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14 xl:gap-16 items-start">
+        {/* AI Studio workspace — fabric rail, stage, camera controls, and CTA
+            share one glass surface + shadow so they read as a single tool.
+            Also dims behind the console during Consoling. */}
+        <div
+          className="glass rounded-3xl p-6 sm:p-8 lg:p-10"
+          style={{ ...stageDimStyle, boxShadow: 'var(--shadow-md)' }}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 xl:gap-12 items-start">
             <div className="lg:col-span-1">
               <FabricRail
                 activeFabricId={activeFabricId}

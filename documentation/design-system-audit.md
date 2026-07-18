@@ -7,7 +7,7 @@ This document is the site-wide umbrella. Where a deeper, section-specific author
 - [ui-design-bible.md](./ui-design-bible.md) — the original extraction of this system from Hero, written to spec the Photoshoot build. Still accurate; this document broadens its scope to every section and adds what it didn't cover (Grid & Layout, Data Visualization, Logo, Imagery, Brand Identity).
 - [motion-design-bible.md](./motion-design-bible.md) — authoritative for every easing curve, spring, duration, and stagger token. Motion is intentionally out of this document's scope.
 - [photo-direction-guide.md](./photo-direction-guide.md) / [asset-production-bible.md](./asset-production-bible.md) — authoritative for photographic/generated-image creative direction and technical specs.
-- [content-guidelines.md](./content-guidelines.md) — owns brand *voice*, tone, and copy. Still an empty template as of this writing; Brand Identity below covers only the *visual* expression of identity, not verbal tone.
+- `content-guidelines.md` — would own brand *voice*, tone, and copy; never authored (empty skeleton removed 2026-07-17); Brand Identity below covers only the *visual* expression of identity, not verbal tone.
 
 ---
 
@@ -15,7 +15,7 @@ This document is the site-wide umbrella. Where a deeper, section-specific author
 
 VastraApp.ai presents itself as an **AI Workforce** — not a dashboard of tools, but a set of named AI employees (Photoshoot, MIS Assistant, Data Entry Operator, Image Search, Sam the Calling Agent), each demoed as a living, self-running scene rather than a static feature list. The product visually argues that AI-driven back-office work can look as considered as a luxury fashion brand, not as a utilitarian SaaS tool.
 
-`project-charter.md`'s "Target Audience" section is undocumented, but the product surface itself (garment photoshoot generation, textile ERP data entry, apparel sales dashboards, ₹-denominated lakh/crore reporting) points toward Indian textile and garment manufacturers/wholesalers as the intended buyer — a B2B trade audience, not end consumers. This should inform tone as premium and trustworthy rather than playful.
+The target audience was never formally documented (the empty `project-charter.md` skeleton was removed 2026-07-17), but the product surface itself (garment photoshoot generation, textile ERP data entry, apparel sales dashboards, ₹-denominated lakh/crore reporting) points toward Indian textile and garment manufacturers/wholesalers as the intended buyer — a B2B trade audience, not end consumers. This should inform tone as premium and trustworthy rather than playful.
 
 Four personality traits are already load-bearing in the shipped design, each backed by a concrete rule rather than an abstract adjective:
 
@@ -26,7 +26,7 @@ Four personality traits are already load-bearing in the shipped design, each bac
 | **Precision** | Type, spacing, radius, and shadow all come from small, closed, named scales (below) — nothing in the shipped UI reaches for an arbitrary one-off value. |
 | **Quiet intelligence** | The "AI thinking" moments (Console, MIS auto-typing, Sam's states) are the only places motion is allowed to take center stage — intelligence is dramatized, chrome is not. |
 
-This section documents visual identity only. Verbal brand voice, tone-by-context, and terminology remain [content-guidelines.md](./content-guidelines.md)'s responsibility and are not yet authored.
+This section documents visual identity only. Verbal brand voice, tone-by-context, and terminology remain unauthored — the empty `content-guidelines.md` skeleton was removed 2026-07-17; author it fresh if verbal voice needs documenting.
 
 ---
 
@@ -238,7 +238,7 @@ The site's imagery is almost entirely the AI Model Photoshoot's generated campai
 - **Environment follows fabric category**, not the reverse — six environment moods (Cotton, Silk, Wedding, Floral, Office, Casual), each locked to a lighting mood and backdrop, reused across every fabric in that category.
 - **Delivery:** WebP primary, AVIF next-gen tier via `<picture>`, responsive `srcset` at four tiers — no image ships as a single fixed size.
 
-**Gap:** there is no documented illustration or iconographic-imagery style beyond the Iconography section above — `visual-language.md`'s "Illustration Style" section is an empty template. If the product ever needs illustration (as opposed to photography or stroked icons), that direction doesn't exist yet and shouldn't be improvised per-component.
+**Gap:** there is no documented illustration or iconographic-imagery style beyond the Iconography section above — the `visual-language.md` skeleton (removed 2026-07-17) never defined an illustration style. If the product ever needs illustration (as opposed to photography or stroked icons), that direction doesn't exist yet and shouldn't be improvised per-component.
 
 ---
 

@@ -1,108 +1,65 @@
 # VastraApp.ai
 
-Premium production-grade repository for VastraApp.ai.
+Marketing site for VastraApp.ai — an AI workforce platform for Indian textile
+businesses. React 18 + Vite 5 + Tailwind 3 + Framer Motion SPA with scripted
+interactive demos of each AI "employee". No backend; the only conversion action
+is the Book-a-Demo phone CTA.
 
----
-
-## Repository Structure
+## Run it
 
 ```
-vastraapp.ai/
-├── documentation/        Design system, standards, and project governance docs
-├── assets/               Static assets that ship with the project
-│   ├── icons/            SVG and icon files
-│   ├── images/           Photography, illustrations, and raster images
-│   └── fonts/            Custom or self-hosted typeface files
-├── public/               Files served at the root URL (favicon, robots.txt, OG images)
-├── src/
-│   ├── components/       Reusable UI components (atoms, molecules, organisms)
-│   ├── animations/       Animation configs, keyframes, and motion utilities
-│   ├── sections/         Full page sections assembled from components
-│   └── utilities/        Helper functions, hooks, constants, and shared logic
-└── README.md
+npm install
+npm run dev        # dev server on :3000
+npm run build      # vite build + per-route HTML emitter (see below)
+npm run preview    # serve dist/ locally
 ```
 
----
+**`npm run build` is two steps** — `vite build`, then `scripts/generate-route-html.js`
+writes a real `dist/<route>/index.html` per route with that page's title/meta/OG/JSON-LD
+baked in (social scrapers don't run JS). Never deploy a plain `vite build` output.
+Deployment specifics: [documentation/deployment-guide.md](documentation/deployment-guide.md).
 
-## Folder Guide
+## Routes
 
-### `documentation/`
-The single source of truth for every decision made on this project — design, motion, copy, code, and process. Fill these documents before building anything.
+| URL | Page | What it is |
+|---|---|---|
+| `/` | `HomePage` | Continuous-scroll landing: Hero + 5 AI feature sections + Footer |
+| `/ai-model-photoshoot` | `PhotoshootPage` | Feature landing page (+ steps/FAQ) |
+| `/ai-model-photoshoot/studio` | `PhotoshootStudioPage` | Interactive photoshoot studio (new tab) |
+| `/ai-mis-assistant` | `MISAssistantPage` | Feature landing page (+ steps/FAQ) |
+| `/mis-assistant-demo` | `MISExperiencePage` | Full-screen interactive MIS demo |
+| `/ai-data-entry-demo` | `DataEntryExperiencePage` | Full-screen data-entry demo |
+| `/launch-assistant` | `LaunchAssistantPage` | Pre-launch placeholder (noindex) |
 
-**Documentation hierarchy.** Design documentation reads top-down in three levels — authority flows downward, never up:
+**Adding a route:** register it in `src/App.jsx` *and* `src/seo/seoConfig.js` —
+the build emits per-route HTML only for configured paths; a missing entry means
+the deep link 404s in production.
 
-- **Level 1 — Why:** [design-bible.md](documentation/design-bible.md) is the highest-level design authority. Brand identity, vision, values, and the philosophy behind every visual decision. No implementation detail lives here.
-- **Level 2 — What:** [visual-language.md](documentation/visual-language.md), [ui-design-bible.md](documentation/ui-design-bible.md), [motion-design-bible.md](documentation/motion-design-bible.md), [component-system.md](documentation/component-system.md), [ux-principles.md](documentation/ux-principles.md) — the concrete visual/interaction system that expresses Level 1's philosophy, shipped-code-verified where applicable.
-- **Level 3 — How:** [design-system-audit.md](documentation/design-system-audit.md), [technical-architecture.md](documentation/technical-architecture.md), [frontend-blueprint.md](documentation/frontend-blueprint.md), [coding-standards.md](documentation/coding-standards.md), [implementation-roadmap.md](documentation/implementation-roadmap.md) — engineering-facing reference: exact tokens, exact file/component mappings, build sequencing.
+## Repository map
 
-If a Level 3 document and a Level 1/2 document ever disagree, Level 3 wins on the *exact value* (it's verified against shipped code); Level 1/2 wins on the *reasoning* for whether that value should stay or change.
+```
+documentation/   The project's decision record — design bibles, frozen specs,
+                 QA reports, SEO audit + solution design, operational guides
+assets/          PNG masters + WebP derivatives (never served directly;
+                 see documentation/asset-pipeline.md — one manual copy step!)
+public/          Served verbatim: robots.txt, sitemap.xml, favicons, OG image,
+                 fonts/, 404.html, gallery WebPs (assets/images-webp/)
+scripts/         Sharp image-conversion scripts + generate-route-html.js
+src/
+  pages/         One thin component per route
+  sections/      Full-page sections composed on pages (Hero, Photoshoot, …)
+  components/    Feature component trees (hero/, photoshoot/, mis/, dataentry/,
+                 calling/, imagesearch/, navigation/) + shared pieces
+  seo/           seoConfig.js (single source of all metadata) + Seo.jsx
+  content/       contact.js — the Book-Demo phone number, one place
+  animations/    Named motion tokens + shared Framer variants
+  utilities/     Hooks and helpers (FSM, smooth scroll, scrollspy, themes)
+```
 
-| File | Purpose |
-|------|---------|
-| [project-charter.md](documentation/project-charter.md) | Project vision, goals, scope, stakeholders, and success metrics |
-| [design-bible.md](documentation/design-bible.md) | **Level 1.** Brand identity, vision, mission, values, voice, and the design philosophy every other document inherits from — no implementation detail |
-| [motion-design-bible.md](documentation/motion-design-bible.md) | **Level 2.** Animation philosophy, easing curves, duration scale, and motion vocabulary. (`motion-bible.md` is a still-empty earlier scaffold — this is the authored, in-use document; see naming note below.) |
-| [ux-principles.md](documentation/ux-principles.md) | **Level 2.** Interaction patterns, information architecture, and user mental models |
-| [component-system.md](documentation/component-system.md) | **Level 2.** Atomic design structure, component API standards, and state variants |
-| [visual-language.md](documentation/visual-language.md) | **Level 2.** Aesthetic direction, visual hierarchy, imagery, and white space philosophy |
-| [ui-design-bible.md](documentation/ui-design-bible.md) | **Level 2.** The shipped visual system (typography, color tokens, glass, shadow, radius) extracted from real Hero code — the concrete expression of design-bible.md's philosophy |
-| [design-system-audit.md](documentation/design-system-audit.md) | **Level 3.** Code-verified inventory of every shipped color, type, spacing, grid, and component value across every section — the engineering-facing counterpart to ui-design-bible.md. (Formerly `design-bible.md`; renamed when design-bible.md was reclaimed as the Level 1 philosophy document — see design-bible.md's own note.) |
-| [content-guidelines.md](documentation/content-guidelines.md) | Brand voice, tone, headline style, microcopy, and terminology |
-| [technical-architecture.md](documentation/technical-architecture.md) | **Level 3.** Tech stack, routing, state management, API layer, and deployment |
-| [frontend-blueprint.md](documentation/frontend-blueprint.md) | **Level 3.** Engineering specification translating locked UX/motion into component architecture |
-| [accessibility-standards.md](documentation/accessibility-standards.md) | WCAG compliance targets, keyboard nav, ARIA, and reduced motion |
-| [performance-guide.md](documentation/performance-guide.md) | Core Web Vitals targets, image optimization, and bundle budget |
-| [section-workflow.md](documentation/section-workflow.md) | Step-by-step lifecycle for designing and building each page section |
-| [coding-standards.md](documentation/coding-standards.md) | **Level 3.** File naming, component structure, commit conventions, and code style |
-| [review-checklist.md](documentation/review-checklist.md) | Pre-merge checklist covering design, copy, animation, a11y, and performance |
-| [section-blueprints.md](documentation/section-blueprints.md) | Layout, content, and animation specs for every section before it is built |
-| [implementation-roadmap.md](documentation/implementation-roadmap.md) | **Level 3.** Phased execution plan sequencing the documents above |
+## Key documentation
 
-**Naming note:** `motion-bible.md` exists as an empty earlier scaffold; `motion-design-bible.md` is the real, authored, actively-referenced motion document (cited throughout `frontend-blueprint.md`, `project-lock.md`, and shipped code). This mirrors the `design-bible.md` situation resolved above and is flagged here as the same class of naming debt, unresolved for now — not silently repointing the hierarchy at an empty file.
-
----
-
-### `assets/`
-Static files that are referenced by source code but do not belong inside `src/`.
-
-- `icons/` — SVG icon files, organized by category
-- `images/` — Photography, illustrations, and raster assets; originals and exports
-- `fonts/` — Self-hosted font files (woff2 preferred)
-
----
-
-### `public/`
-Files served verbatim from the root URL. Includes `favicon.ico`, `robots.txt`, `sitemap.xml`, and Open Graph images. Do not put reusable assets here.
-
----
-
-### `src/components/`
-All reusable UI building blocks. Organized by atomic design level (atoms → molecules → organisms). Each component lives in its own folder with its markup, styles, and any local logic.
-
----
-
-### `src/animations/`
-Animation definitions separated from component logic. Includes easing presets, keyframe definitions, scroll-trigger configs, and any shared motion utilities. Keeps animation authoring in one place for consistency with the Motion Bible.
-
----
-
-### `src/sections/`
-Full page sections assembled from components. Each section corresponds to a blueprint in `documentation/section-blueprints.md`. Sections are never reused across pages — they are page-specific compositions.
-
----
-
-### `src/utilities/`
-Shared helper functions, custom hooks, constants, type definitions, and any logic that does not belong to a specific component. Keep utilities pure and well-named — no UI concerns here.
-
----
-
-## Workflow
-
-1. Complete the documentation before writing any code.
-2. Define a section blueprint for every section before building it.
-3. Follow the section workflow in [section-workflow.md](documentation/section-workflow.md).
-4. Run through the [review-checklist.md](documentation/review-checklist.md) before every merge.
-
----
-
-*VastraApp.ai — Built with intention.*
+- [project-lock.md](documentation/project-lock.md) — **frozen** spec for the photoshoot experience (the architecture chain behind it: architecture, frontend blueprint, motion/ui bibles, asset bibles)
+- [design-system-audit.md](documentation/design-system-audit.md) — the living Design Bible: every shipped visual value, code-verified
+- [light-theme-atmosphere-bible.md](documentation/light-theme-atmosphere-bible.md) — the light theme's ambient design system
+- [seo-solution-design.md](documentation/seo-solution-design.md) — every SEO/perf decision on this repo, with rationale and status
+- [deployment-guide.md](documentation/deployment-guide.md) · [asset-pipeline.md](documentation/asset-pipeline.md) · [accessibility-standards.md](documentation/accessibility-standards.md) · [performance-guide.md](documentation/performance-guide.md)

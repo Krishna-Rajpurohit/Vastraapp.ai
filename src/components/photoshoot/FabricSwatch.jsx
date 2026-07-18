@@ -53,7 +53,9 @@ const FabricSwatch = memo(function FabricSwatch({ fabric, isActive, onSelect, di
           backdropFilter: 'blur(16px) saturate(150%)',
           WebkitBackdropFilter: 'blur(16px) saturate(150%)',
           border: '1px solid var(--border)',
-          boxShadow: isActive ? 'var(--shadow-md), 0 0 0 1px rgba(42, 91, 150,0.18)' : 'var(--shadow-card)',
+          // Active ring only — drop shadows belong to the AI Studio card, not
+          // the controls inside it.
+          boxShadow: isActive ? '0 0 0 1px rgba(42, 91, 150,0.18)' : 'none',
           transition: `border-color ${DURATION_QUICK}ms ${EASE_PREMIUM}, box-shadow ${DURATION_QUICK}ms ${EASE_PREMIUM}`,
           opacity: disabled && !isActive ? 0.5 : 1,
           cursor: disabled ? 'not-allowed' : 'pointer',

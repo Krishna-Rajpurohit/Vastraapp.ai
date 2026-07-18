@@ -74,7 +74,7 @@ const SILHOUETTES = {
 }
 
 // Tinted tile with either the real product WebP or its line-art silhouette.
-function GarmentArt({ slug, silhouette, tint, className = '' }) {
+function GarmentArt({ slug, silhouette, tint, alt = '', className = '' }) {
   const hex = COLOR_HEX[tint]
   const src = imageFor(slug)
   return (
@@ -83,7 +83,7 @@ function GarmentArt({ slug, silhouette, tint, className = '' }) {
       style={{ background: `linear-gradient(145deg, ${hex}30, ${hex}0d)` }}
     >
       {src ? (
-        <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
+        <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover" />
       ) : (
         <svg
           viewBox="0 0 48 48"
@@ -260,6 +260,7 @@ function ResultCard({ productId, match, index }) {
         slug={p.image}
         silhouette={p.silhouette}
         tint={p.tint}
+        alt={p.name}
         className="w-[64px] h-[74px] rounded-lg flex-shrink-0"
       />
 
@@ -323,7 +324,7 @@ function ResultCard({ productId, match, index }) {
 }
 
 /* ── The window ───────────────────────────────────────────────────────────*/
-export default function ImageSearchExperience() {
+export default function ImageSearchExperience({ onMetrics }) {
   const reduced = usePrefersReducedMotion()
   const frameRef = useRef(null)
   const counterRef = useRef(null)
@@ -369,6 +370,21 @@ export default function ImageSearchExperience() {
     )
     return () => clearInterval(t)
   }, [phase, running])
+
+  // Surface the current search's headline metrics so the tiles below the
+  // window reflect each garment's real result — search time and top-match
+  // vary per cycle in the data; products-searched varies believably too.
+  useEffect(() => {
+    if (!onMetrics) return
+    const active = reduced ? RESULTS : phase
+    if (active !== RESULTS) return
+    const cur = CYCLES[reduced ? 0 : cycle]
+    onMetrics({
+      time: cur.time,
+      matchPct: cur.results[0].match,
+      searched: CATALOG_SIZE - ((cycle * 47) % 190),
+    })
+  }, [phase, cycle, reduced, onMetrics])
 
   // Inventory counter — imperative (no re-render per frame).
   useEffect(() => {
@@ -482,6 +498,7 @@ export default function ImageSearchExperience() {
                   slug={q.image}
                   silhouette={q.silhouette}
                   tint={q.tint}
+                  alt={PRODUCTS[q.slug].name}
                   className="w-full h-full"
                 />
               </motion.div>

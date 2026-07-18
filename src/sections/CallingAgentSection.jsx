@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
-import SamStage, { Waveform } from '../components/calling/SamStage'
+import SamStage from '../components/calling/SamStage'
 import SamChatPanel from '../components/calling/SamChatPanel'
 import { FEATURES, SAM_AUDIO_SRC, SAM_INTRO } from '../components/calling/callingData'
+import { BOOK_DEMO_HREF } from '../content/contact'
 
 // Cumulative end-fraction of each transcript sentence, weighted by length —
 // sentence i is "current" while audio progress is below SENTENCE_ENDS[i].
@@ -19,8 +20,6 @@ const FALLBACK_SENTENCE_MS = 6200
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Matches the "book a demo" phone CTA already used across the site.
-const BOOK_DEMO_HREF = 'tel:+911234567890'
 
 const VIEWPORT = { once: true, margin: '-100px' }
 
@@ -42,19 +41,20 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.11 } },
 }
 
-const listStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
+// What Sam Handles dropdown — height-auto reveal with a staggered per-row
+// entrance (same progressive-disclosure pattern used elsewhere on the site).
+const handlesListVariants = {
+  collapsed: { height: 0, opacity: 0, transition: { duration: 0.35, ease: EASE } },
+  open: {
+    height: 'auto',
+    opacity: 1,
+    transition: { duration: 0.45, ease: EASE, staggerChildren: 0.06, delayChildren: 0.06 },
+  },
 }
 
-const rowPop = {
-  hidden: { opacity: 0, y: 14, filter: 'blur(4px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.55, ease: EASE },
-  },
+const handlesItemVariants = {
+  collapsed: { opacity: 0, y: -6 },
+  open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
 }
 
 const stageVariants = {
@@ -90,21 +90,6 @@ function CheckIcon({ size = 11, color = 'var(--gold)' }) {
   )
 }
 
-function LabelRule({ children }) {
-  return (
-    <div className="w-full flex items-center gap-4">
-      <h3 className="text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--gold)' }}>
-        {children}
-      </h3>
-      <div
-        className="flex-1 h-px"
-        aria-hidden="true"
-        style={{ background: 'linear-gradient(90deg, var(--border), transparent)' }}
-      />
-    </div>
-  )
-}
-
 export default function CallingAgentSection() {
   /* ── "Listen to Sam" narration ──────────────────────────────────────────
      Plays the real recording, highlights the transcript sentence by
@@ -115,6 +100,7 @@ export default function CallingAgentSection() {
   const fallbackTimer = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [sentenceIdx, setSentenceIdx] = useState(-1)
+  const [handlesOpen, setHandlesOpen] = useState(true)
 
   const stopNarration = useCallback(() => {
     const a = audioRef.current
@@ -181,7 +167,6 @@ export default function CallingAgentSection() {
       id="ai-calling-agent"
       ref={sectionRef}
       className="relative overflow-hidden"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       {/* Ambient backdrop — same language as the rest of the page */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -221,37 +206,85 @@ export default function CallingAgentSection() {
               </p>
             </motion.div>
 
-            {/* What Sam Handles */}
-            <motion.div variants={fadeUp} className="w-full mt-10 mb-5">
-              <LabelRule>What Sam Handles</LabelRule>
+            {/* What Sam Handles — collapsed dropdown so the whole section
+                fits one glance; the six capabilities reveal on demand. */}
+            <motion.div variants={fadeUp} className="w-full mt-7">
+              <button
+                type="button"
+                onClick={() => setHandlesOpen(o => !o)}
+                aria-expanded={handlesOpen}
+                aria-controls="what-sam-handles"
+                className="w-full flex items-center gap-4"
+              >
+                <span
+                  className="text-[13px] font-semibold tracking-[0.18em] uppercase"
+                  style={{ color: 'var(--gold)' }}
+                >
+                  What Sam Handles
+                </span>
+                <span
+                  className="flex-1 h-px"
+                  aria-hidden="true"
+                  style={{ background: 'linear-gradient(90deg, var(--border), transparent)' }}
+                />
+                <motion.svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--gold)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  animate={{ rotate: handlesOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3, ease: EASE }}
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </motion.svg>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {handlesOpen && (
+                  <motion.ul
+                    id="what-sam-handles"
+                    key="what-sam-handles"
+                    variants={handlesListVariants}
+                    initial="collapsed"
+                    animate="open"
+                    exit="collapsed"
+                    style={{ overflow: 'hidden' }}
+                    className="w-full flex flex-col gap-2.5 list-none p-0 m-0 pt-4"
+                  >
+                    {FEATURES.map(feature => (
+                      <motion.li
+                        key={feature}
+                        variants={handlesItemVariants}
+                        className="de-card ca-feature group flex items-center gap-3 rounded-xl px-4 py-3"
+                      >
+                        <span
+                          className="ca-feature-icon flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
+                          aria-hidden="true"
+                          style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                        >
+                          <CheckIcon size={10} />
+                        </span>
+                        <span
+                          className="text-[13.5px] font-medium transition-transform duration-300 group-hover:translate-x-[3px]"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
+                          {feature}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
             </motion.div>
 
-            <motion.ul variants={listStagger} className="w-full flex flex-col gap-2.5 list-none p-0 m-0">
-              {FEATURES.map(feature => (
-                <motion.li
-                  key={feature}
-                  variants={rowPop}
-                  className="de-card ca-feature group flex items-center gap-3 rounded-xl px-4 py-3"
-                >
-                  <span
-                    className="ca-feature-icon flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
-                    aria-hidden="true"
-                    style={{ background: 'rgba(42, 91, 150, 0.12)' }}
-                  >
-                    <CheckIcon size={10} />
-                  </span>
-                  <span
-                    className="text-[13.5px] font-medium transition-transform duration-300 group-hover:translate-x-[3px]"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {feature}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            {/* CTAs */}
-            <motion.div variants={fadeUp} className="w-full mt-8 flex flex-col sm:flex-row gap-3">
+            {/* Book Live Demo — the left column's primary action, directly
+                under the capabilities dropdown. */}
+            <motion.div variants={fadeUp} className="w-full mt-6">
               <a href={BOOK_DEMO_HREF} className="btn-primary justify-center">
                 Book Live Demo
                 <svg className="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -259,38 +292,6 @@ export default function CallingAgentSection() {
                   <path d="M16 2v4M8 2v4M3 10h18" />
                 </svg>
               </a>
-              <button
-                type="button"
-                onClick={startNarration}
-                aria-pressed={playing}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-all duration-300 hover:-translate-y-[2px] active:scale-[0.98]"
-                style={{
-                  color: 'var(--text-primary)',
-                  border: `1px solid ${playing ? 'rgba(42, 91, 150,0.45)' : 'var(--border)'}`,
-                  background: 'var(--bg-glass)',
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(42, 91, 150,0.45)')}
-                onMouseLeave={e => {
-                  if (!playing) e.currentTarget.style.borderColor = 'var(--border)'
-                }}
-              >
-                {playing ? (
-                  <>
-                    <Waveform bars={5} height={13} />
-                    Sam is speaking…
-                  </>
-                ) : (
-                  <>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 18v-6a9 9 0 0118 0v6" />
-                      <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
-                    </svg>
-                    Listen to Sam
-                  </>
-                )}
-              </button>
             </motion.div>
           </motion.div>
 
@@ -298,7 +299,7 @@ export default function CallingAgentSection() {
           <motion.div initial="hidden" whileInView="visible" viewport={VIEWPORT}>
             <motion.div
               variants={stageVariants}
-              className="relative rounded-3xl overflow-hidden px-4 sm:px-6 py-5 sm:py-6"
+              className="relative rounded-3xl overflow-hidden px-4 sm:px-6 py-4 sm:py-5"
               style={{
                 background: 'var(--bg-secondary)',
                 border: '1px solid var(--border-subtle)',
@@ -314,13 +315,13 @@ export default function CallingAgentSection() {
                 <div className="hero-vignette" />
               </div>
 
-              <div className="relative w-full max-w-[640px] mx-auto flex flex-col gap-4">
+              <div className="relative w-full max-w-[640px] mx-auto flex flex-col gap-3">
                 <motion.div variants={samVariants}>
                   <SamStage talking={playing} />
                 </motion.div>
 
                 <motion.div variants={panelVariants}>
-                  <SamChatPanel playing={playing} sentenceIdx={sentenceIdx} />
+                  <SamChatPanel playing={playing} onListen={startNarration} />
                 </motion.div>
               </div>
             </motion.div>

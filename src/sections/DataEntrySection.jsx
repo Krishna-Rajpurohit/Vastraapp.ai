@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { motion, useAnimationFrame } from 'framer-motion'
+import { AnimatePresence, motion, useAnimationFrame } from 'framer-motion'
 import { usePrefersReducedMotion } from '../utilities/usePrefersReducedMotion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
+import AmbientIntelligence from '../components/AmbientIntelligence'
+import GlowWave, { trackCursor } from '../components/GlowWave'
+import { BOOK_DEMO_HREF } from '../content/contact'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -10,9 +13,6 @@ const EASE = [0.16, 1, 0.3, 1]
 // workspace at DataEntryExperiencePage; it opens in a new tab so the
 // landing page stays open in the original one.
 const EXPERIENCE_HREF = '/ai-data-entry-demo'
-
-// Matches the "book a demo" phone CTA already used across the site.
-const BOOK_DEMO_HREF = 'tel:+911234567890'
 
 const VIEWPORT = { once: true, margin: '-100px' }
 
@@ -34,21 +34,6 @@ const fadeUp = {
 const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.11 } },
-}
-
-const gridStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
-}
-
-const cardPop = {
-  hidden: { opacity: 0, y: 14, filter: 'blur(4px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.55, ease: EASE },
-  },
 }
 
 const stageVariants = {
@@ -78,16 +63,19 @@ const ringVariants = {
 
 const ctaVariants = {
   hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 1.05, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.5, ease: EASE } },
 }
 
+// Chapters 2 and 3 each reveal on their own scroll, so the prompt and book
+// cards no longer wait behind a long left-column sequence — they settle in
+// as their chapter arrives.
 const promptCardVariants = {
   hidden: { opacity: 0, y: 20, filter: 'blur(4px)' },
   visible: {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.65, delay: 1.2, ease: EASE },
+    transition: { duration: 0.65, delay: 0.1, ease: EASE },
   },
 }
 
@@ -97,8 +85,25 @@ const bookCardVariants = {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.65, delay: 1.35, ease: EASE },
+    transition: { duration: 0.65, delay: 0.1, ease: EASE },
   },
+}
+
+// Key Benefits dropdown — mirrors the Photoshoot "Why Businesses Love It"
+// component (src/components/photoshoot/WhyBusinessesLoveIt.jsx): the list
+// itself animates height 0 → auto with a staggered per-item reveal.
+const benefitsListVariants = {
+  collapsed: { height: 0, opacity: 0, transition: { duration: 0.35, ease: EASE } },
+  open: {
+    height: 'auto',
+    opacity: 1,
+    transition: { duration: 0.45, ease: EASE, staggerChildren: 0.07, delayChildren: 0.08 },
+  },
+}
+
+const benefitsItemVariants = {
+  collapsed: { opacity: 0, y: -6 },
+  open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
 }
 
 /* ── Simulated screen recording ───────────────────────────────────────────
@@ -522,6 +527,22 @@ function WorkflowRail({ litCount, registerDot }) {
   )
 }
 
+// Viewport 1 — three scannable value points that balance the visual weight
+// of the left animation, plus a quiet trust strip beneath the description.
+const VALUE_POINTS = [
+  'Type or speak naturally',
+  'AI understands your intent',
+  'Complete ERP records created automatically',
+]
+
+const TRUST_ITEMS = [
+  'Sales Orders',
+  'Invoices',
+  'Job Slips',
+  'Customer Records',
+  'Delivery Entries',
+]
+
 const BENEFITS = [
   'Sales Orders',
   'Job Slips',
@@ -569,6 +590,7 @@ export default function DataEntrySection() {
   const [inView, setInView] = useState(false)
   const [litCount, setLitCount] = useState(0)
   const [pathD, setPathD] = useState('')
+  const [benefitsOpen, setBenefitsOpen] = useState(true)
 
   const registerDot = useCallback((i, el) => {
     dotEls.current[i] = el
@@ -664,6 +686,13 @@ export default function DataEntrySection() {
     }
   }, [flowReady, inView, reduced])
 
+  // Hygiene: when the workflow leaves the viewport the benefits dropdown
+  // resets to its default — open, per the 2026-07-16 request — so the page
+  // always returns to a clean state.
+  useEffect(() => {
+    if (!inView) setBenefitsOpen(true)
+  }, [inView])
+
   // Flow clock — drives the particle imperatively (no re-render per frame)
   // and updates litCount only when a node is crossed. Cycle: eased travel
   // along the whole path → hold fully lit → gentle dark pause → repeat.
@@ -704,11 +733,15 @@ export default function DataEntrySection() {
     }
   })
 
+  // The workflow's completion beat: while every rail node is lit (the hold
+  // window of each cycle) a pulse descends the connector to the closing CTA
+  // and its border softly illuminates, then everything returns to idle.
+  const ctaLit = litCount === FLOW_STAGES.length
+
   return (
     <section
       id="ai-data-entry-operator"
       className="relative overflow-hidden"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       {/* Ambient backdrop — same language as the rest of the page */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -716,293 +749,457 @@ export default function DataEntrySection() {
         <div className="hero-vignette" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-20 lg:pt-24 lg:pb-28">
-        <motion.div
-          ref={containerRef}
-          className="relative grid grid-cols-1 lg:grid-cols-[54fr_46fr] gap-14 xl:gap-16 items-start"
-          onViewportEnter={() => setEntered(true)}
-          viewport={VIEWPORT}
-        >
-          {/* LEFT COLUMN (~54%) — the full story in one panel: screen
-              recording → launch CTA → sample prompt → book a demo. */}
-          <motion.div
-            className="order-2 lg:order-1"
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-          >
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10">
+        {/* ═══ CHAPTER 1 — INTRODUCTION ═══════════════════════════════════
+            One dedicated viewport: "What is this AI and why should I care?"
+            LEFT the live animation + Try CTA, RIGHT the headline and value
+            proposition. The chapter ends just below the button, with room to
+            breathe before the workflow chapter begins. */}
+        <div className="min-h-screen flex items-center pt-28 pb-16 lg:pt-[76px] lg:pb-0">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-[54fr_46fr] gap-14 xl:gap-16 items-center">
+            {/* LEFT — screen recording + launch CTA only */}
             <motion.div
-              variants={stageVariants}
-              className="relative rounded-3xl overflow-hidden px-5 sm:px-6 xl:px-7 py-7 sm:py-8"
-              style={{
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-subtle)',
-              }}
+              className="order-2 lg:order-1"
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
             >
-              {/* Subtle ambient lighting around the window */}
-              <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                <div
-                  className="absolute inset-0 bg-glow-breathe"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse at 50% 35%, var(--studio-light) 0%, transparent 62%)',
-                  }}
-                />
-                <div className="glass-reflection-sweep" />
-                <div className="hero-vignette" />
-              </div>
+              <motion.div
+                variants={stageVariants}
+                className="relative rounded-3xl overflow-hidden px-5 sm:px-6 xl:px-7 py-7 sm:py-8"
+                style={{
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                {/* Subtle ambient lighting around the window */}
+                <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <div
+                    className="absolute inset-0 bg-glow-breathe"
+                    style={{
+                      background:
+                        'radial-gradient(ellipse at 50% 35%, var(--studio-light) 0%, transparent 62%)',
+                    }}
+                  />
+                  <div className="glass-reflection-sweep" />
+                  <div className="hero-vignette" />
+                </div>
 
-              <div className="relative w-full max-w-[720px] mx-auto flex flex-col gap-5">
-                <motion.div variants={frameVariants}>
-                  <ScreenDemo />
-                </motion.div>
+                <div className="relative w-full max-w-[720px] mx-auto flex flex-col gap-5">
+                  <motion.div variants={frameVariants}>
+                    <ScreenDemo />
+                  </motion.div>
 
-                {/* Opens the dedicated interactive experience in a new tab.
-                    Real anchor so middle-click, ctrl/cmd-click, and keyboard
-                    activation all work. rel="opener" is required: Chromium/
-                    Firefox default target="_blank" hyperlink clicks to
-                    noopener even with no rel attribute (window.open() isn't
-                    affected), and Home in that tab needs window.opener to
-                    get back here. */}
-                <motion.div variants={ctaVariants}>
-                  <a
-                    href={EXPERIENCE_HREF}
-                    target="_blank"
-                    rel="opener"
-                    className="btn-primary w-full justify-center"
-                  >
-                    <span aria-hidden="true">✨</span>
-                    Try Live AI Operator
-                    <svg
-                      className="btn-arrow"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {/* Opens the dedicated interactive experience in a new tab.
+                      Real anchor so middle-click, ctrl/cmd-click, and keyboard
+                      activation all work. rel="opener" is required: Chromium/
+                      Firefox default target="_blank" hyperlink clicks to
+                      noopener even with no rel attribute (window.open() isn't
+                      affected), and Home in that tab needs window.opener to
+                      get back here. */}
+                  <motion.div variants={ctaVariants}>
+                    <a
+                      href={EXPERIENCE_HREF}
+                      target="_blank"
+                      rel="opener"
+                      className="btn-primary btn-glow w-full justify-center"
+                      onMouseMove={trackCursor}
                     >
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                  <p
-                    className="text-center text-[11.5px] mt-2.5"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    Opens the full interactive experience in a new tab
-                  </p>
-                </motion.div>
+                      <GlowWave />
+                      <span aria-hidden="true">✨</span>
+                      Try Live AI Operator
+                      <svg
+                        className="btn-arrow"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                    <p
+                      className="text-center text-[11.5px] mt-2.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Opens the full interactive experience in a new tab
+                    </p>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </motion.div>
 
-                {/* Sample prompt — premium AI chat message. The golden flow
-                    path departs from this card toward the workflow. */}
-                <motion.div
-                  ref={promptRef}
-                  variants={promptCardVariants}
-                  className="de-card w-full rounded-2xl rounded-tl-md p-5 sm:p-6"
-                  style={{ borderLeft: '2px solid var(--gold)' }}
-                >
-                  <div className="flex items-center gap-2.5 mb-4">
+            {/* RIGHT — headline, description, value proposition */}
+            <motion.div
+              className="order-1 lg:order-2 flex flex-col items-start"
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
+            >
+              {/* The shared AI-employee product title system (replaces the
+                  former badge pill + marketing headline) */}
+              <AIEmployeeTitle as="h2" line1="AI Data Entry" gold="Operator" className="mb-5" />
+
+              {/* Emotional hook — the first line users read */}
+              <motion.p
+                variants={fadeUp}
+                className="text-[19px] sm:text-[22px] font-[600] tracking-[-0.015em] leading-snug mb-5 max-w-[560px]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Forget manual data entry{' '}
+                <span style={{ color: 'var(--gold)' }}>forever.</span>
+              </motion.p>
+
+              {/* Description */}
+              <motion.div
+                variants={fadeUp}
+                className="text-[15px] sm:text-[16px] leading-[1.7] max-w-[560px] flex flex-col gap-3.5"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <p>
+                  Simply type or speak your instructions in plain language, and
+                  Vastra AI automatically creates{' '}
+                  <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                    complete business records
+                  </span>{' '}
+                  inside your ERP system.
+                </p>
+                <p>
+                  Whether it's a Sales Order, Job Slip, Invoice, Customer Record
+                  or Delivery Entry, the AI understands your request and fills{' '}
+                  <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                    every required field accurately in seconds
+                  </span>
+                  .
+                </p>
+              </motion.div>
+
+              {/* Three premium value points — elegant, scannable */}
+              <motion.ul
+                variants={fadeUp}
+                className="mt-6 flex flex-col gap-3 list-none p-0 m-0"
+              >
+                {VALUE_POINTS.map(point => (
+                  <li
+                    key={point}
+                    className="flex items-center gap-3 text-[14.5px] sm:text-[15px] font-medium"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
                     <span
-                      className="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full"
+                      className="flex-shrink-0 flex items-center justify-center w-[22px] h-[22px] rounded-full"
                       aria-hidden="true"
                       style={{
                         background: 'rgba(42, 91, 150, 0.12)',
                         border: '1px solid var(--border)',
                       }}
                     >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" aria-hidden="true">
-                        <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
-                      </svg>
+                      <CheckIcon size={11} />
                     </span>
-                    <span
-                      className="text-[12px] font-semibold tracking-wide"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      You · to Vastra AI
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </motion.ul>
+
+              {/* Trust strip — understated metadata, quiet credibility */}
+              <motion.div
+                variants={fadeUp}
+                className="mt-7 pt-5 w-full max-w-[560px]"
+                style={{ borderTop: '1px solid var(--border-subtle)' }}
+              >
+                <p
+                  className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mb-2.5"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Works With
+                </p>
+                <p
+                  className="text-[12.5px] sm:text-[13px] leading-[1.9]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {TRUST_ITEMS.map((item, i) => (
+                    <span key={item}>
+                      {i > 0 && (
+                        <span
+                          className="mx-2"
+                          aria-hidden="true"
+                          style={{ color: 'var(--gold)', opacity: 0.45 }}
+                        >
+                          •
+                        </span>
+                      )}
+                      {item}
                     </span>
-                  </div>
-                  <p
-                    className="text-[15px] font-medium leading-relaxed mb-3"
-                    style={{ color: 'var(--text-primary)' }}
+                  ))}
+                </p>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* ═══ VIEWPORT 2 — THE WORKFLOW STORY ════════════════════════════
+            "How does it actually work?" One continuous, uninterrupted
+            narrative: the natural-language request flows through the golden
+            connection line into the workflow rail, then the Key Benefits
+            accordion and the earned final CTA unfold beneath it — all within
+            a single composition rather than three cropped pages.
+            The request card, Key Benefits dropdown and the compact closing CTA
+            all stack down the LEFT column; the "What Happens Next" timeline
+            (RIGHT) and the golden connection line between them are untouched. */}
+        <div className="relative min-h-screen flex items-center py-16 lg:py-24">
+          {/* Atmosphere under the workflow — the lower half stays whitespace,
+              but the shared ambient-intelligence backdrop keeps it alive.
+              This call site is the reference implementation; other AI
+              Workforce sections reuse the same component with their own
+              circuit geometry. */}
+          <AmbientIntelligence
+            circuits={[
+              { id: 'deFlowA', d: 'M140 84H470a10 10 0 0 1 10 10v132a10 10 0 0 0 10 10h480' },
+              { id: 'deFlowB', d: 'M220 302h410a10 10 0 0 0 10-10V184a10 10 0 0 1 10-10h400', opacity: 0.08 },
+            ]}
+            guides={[{ d: 'M80 236H1120' }]}
+            nodes={[[470, 84], [490, 236], [970, 236], [640, 302], [650, 174], [1050, 174]]}
+            marks={[[180, 160], [860, 110], [340, 260], [1080, 290]]}
+            pulses={[
+              { pathId: 'deFlowA', duration: 12, opacity: 0.7 },
+              { pathId: 'deFlowB', duration: 16, delay: 6, opacity: 0.6 },
+            ]}
+          />
+
+          <motion.div
+            ref={containerRef}
+            className="relative w-full grid grid-cols-1 lg:grid-cols-[54fr_46fr] gap-14 xl:gap-16 items-start"
+            onViewportEnter={() => setEntered(true)}
+            viewport={VIEWPORT}
+          >
+            {/* LEFT — the natural-language request, then the Key Benefits
+                dropdown and the compact closing CTA, stacked into one column.
+                The golden flow path departs from the request card toward the
+                workflow; everything below sits inside the same content width. */}
+            <motion.div
+              className="order-1 w-full max-w-[460px] flex flex-col"
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
+            >
+              {/* Request card — padding trimmed so it wraps its content
+                  naturally instead of floating in empty space. */}
+              <motion.div
+                ref={promptRef}
+                variants={promptCardVariants}
+                className="de-card w-full rounded-2xl rounded-tl-md p-5"
+                style={{ borderLeft: '2px solid var(--gold)' }}
+              >
+                <div className="flex items-center gap-2.5 mb-3.5">
+                  <span
+                    className="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full"
+                    aria-hidden="true"
+                    style={{
+                      background: 'rgba(42, 91, 150, 0.12)',
+                      border: '1px solid var(--border)',
+                    }}
                   >
-                    Create an order for Rahul Textiles.
-                  </p>
-                  <ul className="flex flex-col gap-2 list-none p-0 m-0">
-                    {['500 Kurtis', 'Blue Color', 'Sizes M & XL', 'Delivery Date: 15 December'].map(
-                      item => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-[14px] leading-snug"
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" aria-hidden="true">
+                      <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
+                    </svg>
+                  </span>
+                  <span
+                    className="text-[12px] font-semibold tracking-wide"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    You · to Vastra AI
+                  </span>
+                </div>
+                <p
+                  className="text-[15px] font-medium leading-relaxed mb-3"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  Create an order for Rahul Textiles.
+                </p>
+                <ul className="flex flex-col gap-2 list-none p-0 m-0">
+                  {['500 Kurtis', 'Blue Color', 'Sizes M & XL', 'Delivery Date: 15 December'].map(
+                    item => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-[14px] leading-snug"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <span
+                          className="flex-shrink-0 mt-[7px] w-1 h-1 rounded-full"
+                          aria-hidden="true"
+                          style={{ background: 'var(--gold)' }}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </motion.div>
+
+              {/* KEY BENEFITS — progressive disclosure, same dropdown pattern
+                  as the Photoshoot "Why Businesses Love It" component. The
+                  de-benefits-panel class materialises a whisper of glass
+                  around the block (negative margins offset its padding, so
+                  the content itself never moves). */}
+              <motion.div variants={fadeUp} className="de-benefits-panel">
+                <div className="glass-reflection-sweep" aria-hidden="true" />
+                <LabelRule>Key Benefits</LabelRule>
+
+                <button
+                  type="button"
+                  onClick={() => setBenefitsOpen(o => !o)}
+                  aria-expanded={benefitsOpen}
+                  aria-controls="key-benefits-list"
+                  className="btn-secondary mt-4"
+                >
+                  View Supported Business Records
+                  <motion.svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    animate={{ rotate: benefitsOpen ? 180 : 0 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </motion.svg>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {benefitsOpen && (
+                    <motion.ul
+                      id="key-benefits-list"
+                      key="key-benefits-list"
+                      variants={benefitsListVariants}
+                      initial="collapsed"
+                      animate="open"
+                      exit="collapsed"
+                      style={{ overflow: 'hidden' }}
+                      className="mt-5 flex flex-col gap-3 list-none p-0 m-0"
+                    >
+                      {BENEFITS.map(benefit => (
+                        <motion.li
+                          key={benefit}
+                          variants={benefitsItemVariants}
+                          className="flex items-center gap-2.5 text-[14.5px] leading-snug"
                           style={{ color: 'var(--text-secondary)' }}
                         >
                           <span
-                            className="flex-shrink-0 mt-[7px] w-1 h-1 rounded-full"
+                            className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
                             aria-hidden="true"
-                            style={{ background: 'var(--gold)' }}
-                          />
-                          <span>{item}</span>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </motion.div>
-
-                {/* Closing CTA */}
-                <motion.div variants={bookCardVariants}>
-                  <div
-                    className="de-card rounded-2xl p-6 sm:p-7"
-                    style={{ borderLeft: '2px solid var(--gold)' }}
-                  >
-                    <h3
-                      className="text-[20px] sm:text-[22px] font-[600] tracking-[-0.02em] mb-3"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      Ready to Eliminate{' '}
-                      <span style={{ color: 'var(--gold)' }}>Manual Data Entry</span>?
-                    </h3>
-                    <p
-                      className="text-[14.5px] sm:text-[15px] leading-[1.75] mb-5"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      Let Vastra AI handle repetitive paperwork while your team
-                      focuses on growing your business.
-                    </p>
-                    <a href={BOOK_DEMO_HREF} className="btn-secondary w-full justify-center">
-                      Book Live Demo
-                      <svg
-                        className="btn-arrow"
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <rect x="3" y="4" width="18" height="18" rx="2" />
-                        <path d="M16 2v4M8 2v4M3 10h18" />
-                      </svg>
-                    </a>
-                  </div>
-                </motion.div>
-              </div>
+                            style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                          >
+                            <CheckIcon size={10} />
+                          </span>
+                          <span>{benefit}</span>
+                        </motion.li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             </motion.div>
-          </motion.div>
 
-          {/* RIGHT COLUMN (~46%) — badge, headline, description, then the
-              workflow as the primary visual element, benefits below. */}
-          <motion.div
-            className="order-1 lg:order-2 flex flex-col items-start"
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-          >
-            {/* The shared AI-employee product title system (replaces the
-                former badge pill + marketing headline) */}
-            <AIEmployeeTitle as="h2" line1="AI Data Entry" gold="Operator" className="mb-6" />
-
-            {/* Description */}
+            {/* RIGHT — What Happens Next: the workflow rail the request
+                flows into, then the closing CTA directly beneath it — the
+                natural conclusion of that same rail, and what balances the
+                column against the left side's request + Key Benefits stack. */}
             <motion.div
-              variants={fadeUp}
-              className="text-[15px] sm:text-[16px] leading-[1.75] max-w-[560px] flex flex-col gap-4"
-              style={{ color: 'var(--text-secondary)' }}
+              className="order-2 flex flex-col items-start"
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
             >
-              <p>Forget manual data entry and repetitive form filling.</p>
-              <p>
-                Simply type or speak your instructions in plain language, and
-                Vastra AI automatically creates{' '}
-                <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  complete business records
-                </span>{' '}
-                inside your ERP system.
-              </p>
-              <p>
-                Whether it's a Sales Order, Job Slip, Invoice, Customer Record
-                or Delivery Entry, the AI understands your request and fills{' '}
-                <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  every required field accurately in seconds
-                </span>
-                .
-              </p>
-            </motion.div>
+              <motion.div variants={fadeUp} className="w-full mb-6">
+                <LabelRule>What Happens Next</LabelRule>
+              </motion.div>
 
-            {/* What happens next — the storytelling centrepiece */}
-            <motion.div variants={fadeUp} className="w-full mt-10 mb-6">
-              <LabelRule>What Happens Next</LabelRule>
-            </motion.div>
+              <motion.div variants={fadeUp} className="w-full">
+                <WorkflowRail litCount={litCount} registerDot={registerDot} />
+              </motion.div>
 
-            <motion.div variants={fadeUp} className="w-full">
-              <WorkflowRail litCount={litCount} registerDot={registerDot} />
-            </motion.div>
+              {/* Connector from the workflow into the closing CTA — a faint
+                  vertical hairline. Each time the workflow completes, a comet
+                  descends it (remounted per cycle so the animation replays)
+                  and the card border below illuminates, then settles. */}
+              <div className="de-cta-link" aria-hidden="true">
+                {ctaLit && !reduced && <span className="de-cta-comet" />}
+              </div>
 
-            {/* Key Benefits */}
-            <motion.div variants={fadeUp} className="w-full mt-10 mb-5">
-              <LabelRule>Key Benefits</LabelRule>
-            </motion.div>
-
-            <motion.ul
-              variants={gridStagger}
-              className="w-full grid grid-cols-2 gap-2.5 list-none p-0 m-0"
-            >
-              {BENEFITS.map((benefit, i) => (
-                <motion.li
-                  key={benefit}
-                  variants={cardPop}
-                  className={`de-card flex items-center gap-2.5 rounded-xl px-4 py-3 ${
-                    i === BENEFITS.length - 1 ? 'col-span-2' : ''
-                  }`}
+              {/* Compact closing CTA — the natural conclusion of the workflow.
+                  Small premium card; lights briefly when the flow reaches it. */}
+              <motion.div
+                variants={bookCardVariants}
+                className="de-card w-full rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3"
+                style={{ borderLeft: '2px solid var(--gold)' }}
+                data-lit={ctaLit || undefined}
+              >
+                <p
+                  className="text-[15px] sm:text-[16px] font-[600] tracking-[-0.01em]"
+                  style={{ color: 'var(--text-primary)' }}
                 >
-                  <span
-                    className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
-                    aria-hidden="true"
-                    style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                  Ready to automate your ERP?
+                </p>
+                <a href={BOOK_DEMO_HREF} className="btn-primary flex-shrink-0">
+                  Book Live Demo
+                  <svg
+                    className="btn-arrow"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
-                    <CheckIcon size={10} />
-                  </span>
-                  <span
-                    className="text-[13.5px] font-medium"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {benefit}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </motion.div>
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </a>
+              </motion.div>
+            </motion.div>
 
-          {/* Golden flow path overlay — the prompt visually travelling into
-              the AI. Draws itself once the columns settle, then the particle
-              loops: card → curve → node to node down the rail. */}
-          {!reduced && pathD && (
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              style={{ zIndex: 20 }}
-              aria-hidden="true"
-            >
-              <motion.path
-                ref={curveRef}
-                d={pathD}
-                fill="none"
-                stroke="var(--gold)"
-                strokeOpacity="0.45"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: flowReady ? 1 : 0 }}
-                transition={{ duration: FLOW_DRAW_MS / 1000, ease: EASE }}
-              />
-              <g ref={particleRef} opacity="0">
-                <circle r="10" fill="var(--gold)" opacity="0.14" />
-                <circle r="4.5" fill="var(--gold-bright)" opacity="0.4" />
-                <circle r="2.2" fill="#C0DBF5" />
-              </g>
-            </svg>
-          )}
-        </motion.div>
+            {/* Golden flow path overlay — the prompt visually travelling into
+                the AI. Draws itself once the columns settle, then the particle
+                loops: card → curve → node to node down the rail. */}
+            {!reduced && pathD && (
+              <svg
+                className="absolute inset-0 w-full h-full pointer-events-none"
+                style={{ zIndex: 20 }}
+                aria-hidden="true"
+              >
+                <motion.path
+                  ref={curveRef}
+                  d={pathD}
+                  fill="none"
+                  stroke="var(--gold)"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: flowReady ? 1 : 0 }}
+                  transition={{ duration: FLOW_DRAW_MS / 1000, ease: EASE }}
+                />
+                <g ref={particleRef} opacity="0">
+                  <circle r="10" fill="var(--gold)" opacity="0.14" />
+                  <circle r="4.5" fill="var(--gold-bright)" opacity="0.4" />
+                  <circle r="2.2" fill="#C0DBF5" />
+                </g>
+              </svg>
+            )}
+          </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -50,7 +50,9 @@ const StudioStage = memo(function StudioStage({
       <StageStatusLine label={statusLabel} />
 
       <div className="flex flex-col lg:flex-row gap-4 items-start">
-        <div className="w-full lg:flex-1 min-w-0">
+        {/* Width cap keeps the 3:4 viewport ≈ two fabric swatches tall so the
+            whole studio card fits one viewport. */}
+        <div className="w-full lg:flex-1 min-w-0 max-w-[500px]">
           <ModelViewport
             cameraCode={cameraCode}
             fabric={fabric}
