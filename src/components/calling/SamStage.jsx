@@ -336,14 +336,27 @@ export default function SamStage({ talking = false }) {
         )}
       </div>
 
-      {/* Sam — ~70% of the stage height, gently floating */}
+      {/* Sam — ~70% of the stage height, gently floating; settles almost
+          still while he's speaking so only his mouth and head move */}
       <motion.div
         className="absolute inset-x-0 top-[8%] flex justify-center"
-        animate={reduced ? undefined : { y: [0, -9, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        animate={reduced ? undefined : { y: talking ? [0, -2, 0] : [0, -6, 0] }}
+        transition={{ duration: talking ? 4 : 7, repeat: Infinity, ease: 'easeInOut' }}
       >
         <SamCharacter reduced={reduced} talking={talking} className="h-[280px] sm:h-[300px] w-auto" />
       </motion.div>
+
+      {/* A soft pulse travels from Sam toward the customer card while he
+          speaks — the card's response feels synchronized, not scripted. */}
+      {!reduced && p === TALK && !talking && (
+        <motion.span
+          key={`pulse-${scenarioIdx}`}
+          className="absolute left-1/2 w-[6px] h-[6px] rounded-full -translate-x-1/2 pointer-events-none z-10"
+          style={{ background: 'var(--gold-bright)', boxShadow: '0 0 8px 2px rgba(42, 91, 150,0.5)' }}
+          animate={{ top: ['46%', '90%'], opacity: [0, 0.9, 0] }}
+          transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      )}
 
       {/* The single rotating speech bubble */}
       <AnimatePresence mode="wait">

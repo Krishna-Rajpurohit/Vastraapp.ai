@@ -6,6 +6,7 @@ import Navbar from './components/navigation/Navbar'
 import AmbientCanvas from './components/AmbientCanvas'
 import HomePage from './pages/HomePage'
 import Seo from './seo/Seo'
+import BookingProvider from './components/booking/BookingProvider'
 
 // Route-level code splitting: only the landing page ships in the main chunk.
 // Each other page (and everything only it imports — the MIS experience +
@@ -71,32 +72,34 @@ export default function App() {
   const { theme, toggle } = useTheme()
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
-      <AmbientCanvas />
-      <ScrollManager />
-      <Seo />
-      <Navbar theme={theme} toggleTheme={toggle} />
-      <main id="main-content" tabIndex={-1}>
-        {/* Fallback is a plain page-colored void — route chunks resolve in
-            well under a second; a spinner would flash uglier than blankness. */}
-        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/ai-model-photoshoot" element={<PhotoshootPage />} />
-            <Route path="/ai-model-photoshoot/studio" element={<PhotoshootStudioPage />} />
-            <Route path="/ai-mis-assistant" element={<MISAssistantPage />} />
-            <Route path="/mis-assistant-demo" element={<MISExperiencePage />} />
-            <Route path="/launch-assistant" element={<LaunchAssistantPage />} />
-            <Route path="/ai-data-entry-demo" element={<DataEntryExperiencePage />} />
-            {/* New route? Register it in src/seo/seoConfig.js too — the build
-                emits per-route HTML only for configured paths. */}
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </main>
-    </div>
+    <BookingProvider>
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <AmbientCanvas />
+        <ScrollManager />
+        <Seo />
+        <Navbar theme={theme} toggleTheme={toggle} />
+        <main id="main-content" tabIndex={-1}>
+          {/* Fallback is a plain page-colored void — route chunks resolve in
+              well under a second; a spinner would flash uglier than blankness. */}
+          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/ai-model-photoshoot" element={<PhotoshootPage />} />
+              <Route path="/ai-model-photoshoot/studio" element={<PhotoshootStudioPage />} />
+              <Route path="/ai-mis-assistant" element={<MISAssistantPage />} />
+              <Route path="/mis-assistant-demo" element={<MISExperiencePage />} />
+              <Route path="/launch-assistant" element={<LaunchAssistantPage />} />
+              <Route path="/ai-data-entry-demo" element={<DataEntryExperiencePage />} />
+              {/* New route? Register it in src/seo/seoConfig.js too — the build
+                  emits per-route HTML only for configured paths. */}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+      </div>
+    </BookingProvider>
   )
 }

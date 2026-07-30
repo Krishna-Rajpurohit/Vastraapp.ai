@@ -229,14 +229,30 @@ function FabricVisual({ phase, onActivate }) {
             />
           )}
 
+          {/* "Click Here" badge — sits on the fabric itself so the image
+              reads as clickable at a glance; brightens on the same
+              ps-fabric-wrap:hover trigger as the sheen/glow above. */}
+          {idle && (
+            <span className="ps-click-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" fill="currentColor" stroke="none" />
+                <path d="M13 13l6 6" />
+              </svg>
+              Click Here
+            </span>
+          )}
+
           <div className="glass-reflection-sweep" />
         </motion.button>
 
         {/* Slow luminous light travelling the card border while idle */}
         {idle && <span className="ps-border-ring" aria-hidden="true" />}
       </div>
-      <Caption accent={idle} dimmed={!idle}>
-        Click the fabric to begin
+      {/* Invisible spacer — keeps this figure's height matching
+          ModelVisual's captioned figure so the two stay aligned now that
+          the caption text itself has moved onto the fabric image. */}
+      <Caption>
+        <span style={{ visibility: 'hidden' }} aria-hidden="true">Click the fabric to begin</span>
       </Caption>
     </motion.figure>
   )
@@ -476,7 +492,7 @@ const STORY = [
   },
   {
     label: 'The outcome',
-    text: 'Campaign-ready catalog images for your website, marketplace, and social media — in minutes.',
+    text: 'Create Studio-Quality Product Images Without Expensive Photoshoots',
     emphasis: true,
   },
 ]
@@ -582,7 +598,7 @@ export default function PhotoshootHeroSection({ titleAs = 'h2' }) {
               transition={{ duration: 0.6, delay: 0.55, ease: EASE }}
             >
               <GlowWave />
-              Style a Model
+              Try it Now
               <svg
                 width="16"
                 height="16"
@@ -608,9 +624,11 @@ export default function PhotoshootHeroSection({ titleAs = 'h2' }) {
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.7, delay: 0.28, ease: EASE }}
             >
-              Transform a simple garment into a premium fashion photoshoot in
-              minutes — without hiring models, booking studios, or learning
-              complex AI tools.
+              Convert ordinary product photos into premium catalogue-ready
+              visuals using AI. Generate professional model photoshoots, remove
+              or replace backgrounds, enhance image quality, create lifestyle
+              images, and produce marketing-ready content that helps your
+              products stand out across websites, catalogues, and social media.
             </motion.p>
 
             <div className="ps-story max-w-[540px]">

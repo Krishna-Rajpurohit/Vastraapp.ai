@@ -24,7 +24,6 @@ const NAV_LINKS = [
   { label: 'Home', home: true },
   { label: 'AI Workforce', scrollTo: 'ai-model-photoshoot', group: true },
   { label: 'Join Us', href: '#join' },
-  { label: 'Book Demo', href: '#demo' },
 ]
 
 // Routes that only ever exist inside their own new tab — opened via a real

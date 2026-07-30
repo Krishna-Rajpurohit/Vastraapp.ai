@@ -70,6 +70,12 @@
   --text-muted: #9E9890;
   --gold: #2A5B96;
   --gold-bright: #4A7FC0;
+  /* Raw triplets so inline/JSX styles can build theme-correct rgba() glows
+     (rgba(var(--gold-rgb), 0.4)) the same way CSS rules do via var(--gold) —
+     introduced for the Data Entry experience's per-field/per-state glows,
+     which previously hardcoded the dark theme's blue in every theme. */
+  --gold-rgb: 42, 91, 150;
+  --gold-bright-rgb: 74, 127, 192;
   --silver: #A8A29C;
   --border: rgba(42, 91, 150, 0.10);
   --border-subtle: rgba(23, 43, 77, 0.07);
@@ -109,6 +115,8 @@
   --text-muted: #6B6560;
   --gold: #6FA8DC;
   --gold-bright: #8FC1EE;
+  --gold-rgb: 111, 168, 220;
+  --gold-bright-rgb: 143, 193, 238;
   --silver: #B8B2AA;
   --border: rgba(111, 168, 220, 0.22);
   --border-subtle: rgba(255, 255, 255, 0.06);
@@ -2242,9 +2250,11 @@ nav a:hover::after {
 /* ─────────────────────────────────────────────
    DATA ENTRY EXPERIENCE — dedicated full-screen
    workspace at /ai-data-entry-demo (opened by the
-   showcase's "Try Live AI Operator"). Always
-   rendered in the dark token set (the page wraps
-   itself in `.dark`). Classes prefixed `dex-`.
+   showcase's "Try Live AI Operator"). Follows the
+   navbar's active theme like every other page — glows
+   use var(--gold-rgb)/var(--gold-bright-rgb) so they
+   resolve to the correct theme's premium blue instead
+   of a hardcoded hue. Classes prefixed `dex-`.
 ───────────────────────────────────────────── */
 .dex-panel {
   position: relative;
@@ -2271,7 +2281,7 @@ nav a:hover::after {
 }
 
 .dex-panel:hover {
-  border-color: rgba(111, 168, 220, 0.18);
+  border-color: rgba(var(--gold-rgb), 0.18);
 }
 
 .dex-panel:hover::after {
@@ -2285,7 +2295,8 @@ nav a:hover::after {
   width: 720px;
   height: 720px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(111, 168, 220, 0.07) 0%, transparent 65%);
+  background: radial-gradient(circle, var(--gold-bright) 0%, transparent 65%);
+  opacity: 0.07;
   top: -220px;
   left: 22%;
   filter: blur(80px);
@@ -2299,7 +2310,8 @@ nav a:hover::after {
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(184, 178, 170, 0.05) 0%, transparent 65%);
+  background: radial-gradient(circle, var(--silver) 0%, transparent 65%);
+  opacity: 0.05;
   bottom: -180px;
   right: 8%;
   filter: blur(72px);
@@ -2318,8 +2330,8 @@ nav a:hover::after {
   background:
     radial-gradient(circle at 34% 28%, #D4E6F8 0%, var(--gold-bright) 26%, var(--gold) 52%, rgba(46, 100, 154, 0.9) 100%);
   box-shadow:
-    0 0 40px rgba(111, 168, 220, 0.4),
-    0 0 110px rgba(111, 168, 220, 0.22),
+    0 0 40px rgba(var(--gold-rgb), 0.4),
+    0 0 110px rgba(var(--gold-rgb), 0.22),
     inset 0 0 24px rgba(255, 255, 255, 0.34),
     inset -10px -14px 30px rgba(20, 45, 70, 0.4);
   animation: dexOrbBreathe 6.5s ease-in-out infinite;
@@ -2376,11 +2388,11 @@ nav a:hover::after {
 }
 
 .dex-link-left {
-  background: linear-gradient(90deg, transparent, rgba(111, 168, 220, 0.4));
+  background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.4));
 }
 
 .dex-link-right {
-  background: linear-gradient(90deg, rgba(111, 168, 220, 0.4), transparent);
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.4), transparent);
 }
 
 @keyframes dexLinkBreathe {
@@ -2519,6 +2531,98 @@ nav a:hover::after {
   100% { opacity: 0.35; transform: translateY(2px) scale(0.97); filter: blur(0.5px); }
 }
 
+/* ── "Search" headline — AI vision scan (AIEmployeeTitle goldEffect="scan")
+   The gold word reads as the AI actively looking at its own product, not a
+   shimmer: a bright band crosses the letters left→right once every ~7.8s,
+   sharpening each in turn, trailed by a handful of blueprint recognition
+   points/connectors and two particles drifting toward the demo beside it.
+   One base delay (1s) keeps every piece phase-locked; per-element --i/--d
+   stagger the crossing (same inline-custom-property trick as the orbiting
+   particles elsewhere in this file). */
+.ais-scan-word {
+  position: relative;
+  display: inline-block;
+}
+
+.ais-scan-letter {
+  position: relative;
+  display: inline-block;
+}
+
+.ais-scan-letter::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #C0DBF5 0%, var(--gold-bright) 45%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  filter: drop-shadow(0 0 0 rgba(var(--gold-bright-rgb), 0)) contrast(1) brightness(1);
+  animation: aisLetterScan 7.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(1s + var(--i, 0) * 0.2s);
+  pointer-events: none;
+}
+
+@keyframes aisLetterScan {
+  0%   { opacity: 0; filter: drop-shadow(0 0 0 rgba(var(--gold-bright-rgb), 0)) contrast(1) brightness(1); }
+  2.5% { opacity: 1; filter: drop-shadow(0 0 6px rgba(var(--gold-bright-rgb), 0.6)) contrast(1.12) brightness(1.08); }
+  6%   { opacity: 0; filter: drop-shadow(0 0 0 rgba(var(--gold-bright-rgb), 0)) contrast(1) brightness(1); }
+  100% { opacity: 0; }
+}
+
+.ais-scan-blueprint {
+  position: absolute;
+  inset: -18% -6%;
+  width: 112%;
+  height: 136%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ais-scan-point,
+.ais-scan-line,
+.ais-scan-particle {
+  opacity: 0;
+  animation-duration: 7.8s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+  animation-delay: calc(1s + var(--d, 0s));
+}
+
+.ais-scan-point {
+  fill: var(--gold-bright);
+  animation-name: aisBlueprintFlash;
+}
+
+.ais-scan-line {
+  stroke: var(--gold-bright);
+  stroke-width: 1;
+  fill: none;
+  animation-name: aisBlueprintFlash;
+}
+
+@keyframes aisBlueprintFlash {
+  0%   { opacity: 0; }
+  2%   { opacity: 0.85; }
+  6%   { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Two particles detaching toward the Image Search demo beside the heading —
+   almost invisible, a whisper of connection rather than an effect. */
+.ais-scan-particle {
+  fill: var(--gold-bright);
+  animation-name: aisParticleDrift;
+}
+
+@keyframes aisParticleDrift {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  3%   { opacity: 0.35; }
+  30%  { opacity: 0; transform: translate(26px, 5px); }
+  100% { opacity: 0; transform: translate(26px, 5px); }
+}
+
 /* ─────────────────────────────────────────────
    AI CALLING AGENT (SAM)
    The living-character stage + communication
@@ -2639,6 +2743,91 @@ nav a:hover::after {
 
 .ca-feature:hover .ca-feature-icon::after {
   animation: caIconShimmer 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* "What Sam Handles" timeline — sequential node illumination + a flowing
+   connector, in the same visual language as the Data Entry workflow rail
+   but a lightweight one-shot version sized for a checklist. Purely additive
+   layers behind/around the untouched .ca-feature-icon chip. */
+.ca-node-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 193, 238, 0.55), transparent 70%);
+  box-shadow: 0 0 10px rgba(143, 193, 238, 0.45);
+  pointer-events: none;
+}
+
+/* Spans from this node's bottom edge to the next node's top edge:
+   li padding (py-3 = 12px) + list gap (gap-2.5 = 10px) + next li's
+   padding to its icon (12px) = 34px, for the current w-5 h-5 icon size. */
+.ca-node-connector {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 34px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ca-node-connector-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--gold), rgba(143, 193, 238, 0.6));
+}
+
+/* Floating AI Workforce Navigator — same rail/node/pulse visual language as
+   the timeline above, in a lighter always-on scrollspy shape. */
+.wfn-rail {
+  position: absolute;
+  left: 3px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.wfn-rail-lit {
+  position: absolute;
+  left: 3px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-bright));
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(42, 91, 150, 0.35);
+}
+
+.wfn-node {
+  position: relative;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+  transition: background-color 350ms ease, box-shadow 350ms ease, opacity 350ms ease;
+}
+
+.wfn-node[data-active] {
+  background: var(--gold-bright);
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(42, 91, 150, 0.18), 0 0 12px rgba(42, 91, 150, 0.5);
+}
+
+.wfn-pulse {
+  position: absolute;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 193, 238, 0.9), transparent 70%);
+  pointer-events: none;
 }
 
 @keyframes caIconShimmer {
@@ -2896,6 +3085,41 @@ nav a:hover::after {
 
 .ps-fabric-wrap:hover .ps-fabric-sheen {
   opacity: 1;
+}
+
+/* "Click Here" badge — rests on the fabric image itself so the card reads
+   as clickable without a caption underneath it. Visible but quiet at rest,
+   lifts slightly and brightens on the same hover trigger as the sheen. */
+.ps-click-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(23, 43, 77, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(23, 43, 77, 0.35);
+  opacity: 0.88;
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+.ps-fabric-wrap:hover .ps-click-badge {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 24px rgba(42, 91, 150, 0.4), 0 0 0 1px rgba(143, 193, 238, 0.35);
 }
 
 /* ── AI workspace panel ───────────────────────

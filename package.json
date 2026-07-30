@@ -10,7 +10,8 @@
     "optimize-images": "node scripts/optimize-images.js",
     "convert-showcase-images": "node scripts/convert-showcase-images.js",
     "convert-ai-search-images": "node scripts/convert-ai-search-images.js",
-    "convert-fabric-images": "node scripts/convert-fabric-images.js"
+    "convert-fabric-images": "node scripts/convert-fabric-images.js",
+    "convert-agent-icons": "node scripts/convert-agent-icons.js"
   },
   "dependencies": {
     "framer-motion": "^11.3.0",

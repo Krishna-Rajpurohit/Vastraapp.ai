@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
 import MISLiveDashboard from '../components/mis/MISLiveDashboard'
 import GlowWave, { trackCursor } from '../components/GlowWave'
-import { BOOK_DEMO_HREF } from '../content/contact'
+import BookDemoButton from '../components/booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -30,35 +30,50 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.12 } },
 }
 
-// Chapter 2 paces slower than the hero — ambient light, label, cards, and
-// the closing canvas arrive one deliberate beat apart.
-const staggerSlow = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.18 } },
+/* ── Key Capabilities dropdown ────────────────────────────────────────────
+   Everything below lives inside the expandable glass panel, so the entrance
+   states are keyed `collapsed`/`open` (the panel's own labels) rather than
+   the section's `hidden`/`visible`. Cards rise as one piece, then their
+   checklist items fade upward one after another (beforeChildren keeps the
+   card's own entrance ahead of the list stagger). */
+const capsPanelVariants = {
+  collapsed: { height: 0, opacity: 0, transition: { duration: 0.4, ease: EASE } },
+  open: {
+    height: 'auto',
+    opacity: 1,
+    transition: { duration: 0.55, ease: EASE, staggerChildren: 0.09, delayChildren: 0.1 },
+  },
 }
 
-// Capability cards rise as one piece, then their checklist items fade
-// upward one after another (beforeChildren keeps the card's own entrance
-// ahead of the list stagger).
 const cardVariants = {
-  hidden: { opacity: 0, y: 26, filter: 'blur(6px)' },
-  visible: {
+  collapsed: { opacity: 0, y: 14, filter: 'blur(5px)' },
+  open: {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
     transition: {
-      duration: 0.8,
+      duration: 0.6,
       ease: EASE,
       when: 'beforeChildren',
-      staggerChildren: 0.07,
-      delayChildren: 0.15,
+      staggerChildren: 0.05,
+      delayChildren: 0.1,
     },
   },
 }
 
 const listItemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+  collapsed: { opacity: 0, y: 8 },
+  open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+}
+
+const canvasVariants = {
+  collapsed: { opacity: 0, y: 14, filter: 'blur(5px)' },
+  open: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.6, ease: EASE },
+  },
 }
 
 // Right column scroll sequence: stage → video placeholder → animated
@@ -89,17 +104,7 @@ const ctaVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 1.0, ease: EASE } },
 }
 
-// Chapter 2 opener: the hairline under "Key Capabilities" draws itself out
-// from the left as the section is introduced.
-const lineVariants = {
-  hidden: { scaleX: 0, opacity: 0 },
-  visible: { scaleX: 1, opacity: 1, transition: { duration: 0.9, ease: EASE } },
-}
-
 const VIEWPORT = { once: true, margin: '-100px' }
-// Chapter 2 reveals later than a hero would — it must stay a genuine
-// discovery, so it only triggers once well inside the viewport.
-const VIEWPORT_LATE = { once: true, margin: '-140px' }
 
 const FEATURE_BLOCKS = [
   {
@@ -136,23 +141,32 @@ const FEATURE_BLOCKS = [
 // Both cards render at identical dimensions regardless of text length:
 // the grid stretches each motion wrapper, h-full + flex-col fills it, and
 // the outro pins to the bottom edge with mt-auto so the closing rhythm of
-// the two modules matches exactly.
-function FeatureBlock({ emoji, title, intro, items, outro }) {
+// the two modules matches exactly. Sized down from the original full-width
+// chapter so both modules and the conversation canvas fit inside the Key
+// Capabilities dropdown.
+function FeatureBlock({ emoji, title, intro, items, outro, widthClass, onHoverStart, onHoverEnd }) {
   return (
-    <motion.div variants={cardVariants} className="h-full">
+    <motion.div
+      variants={cardVariants}
+      layout
+      transition={{ layout: { duration: 0.5, ease: EASE } }}
+      onHoverStart={onHoverStart}
+      onHoverEnd={onHoverEnd}
+      className={`h-full ${widthClass}`}
+    >
       <div
-        className="mis-feature-card relative overflow-hidden rounded-2xl p-6 sm:p-7 h-full flex flex-col"
+        className="mis-feature-card relative overflow-hidden rounded-2xl p-4 h-full flex flex-col"
         onMouseMove={trackCursor}
       >
-        <div className="flex items-center gap-3.5 mb-4">
+        <div className="flex items-center gap-2.5 mb-3">
           <span
-            className="misx-icon-chip flex-shrink-0 flex items-center justify-center w-11 h-11 rounded-xl text-[20px]"
+            className="misx-icon-chip flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-lg text-[15px]"
             aria-hidden="true"
           >
             {emoji}
           </span>
           <h3
-            className="text-[17px] sm:text-[18px] font-semibold tracking-[-0.01em]"
+            className="text-[13.5px] font-semibold tracking-[-0.01em] leading-snug"
             style={{ color: 'var(--text-primary)' }}
           >
             {title}
@@ -160,21 +174,21 @@ function FeatureBlock({ emoji, title, intro, items, outro }) {
         </div>
 
         <p
-          className="text-[14.5px] leading-relaxed mb-5 whitespace-pre-line"
+          className="text-[12px] leading-relaxed mb-3 whitespace-pre-line"
           style={{ color: 'var(--text-secondary)' }}
         >
           {intro}
         </p>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-1">
+        <ul className="grid grid-cols-1 gap-y-1.5 mb-1">
           {items.map(item => (
             <motion.li
               key={item}
               variants={listItemVariants}
-              className="flex items-start gap-2.5 text-[14px] leading-snug"
+              className="flex items-start gap-2 text-[12px] leading-snug"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <span className="misx-bullet flex-shrink-0 mt-[6px]" aria-hidden="true" />
+              <span className="misx-bullet flex-shrink-0 mt-[5px]" aria-hidden="true" />
               <span>{item}</span>
             </motion.li>
           ))}
@@ -182,7 +196,7 @@ function FeatureBlock({ emoji, title, intro, items, outro }) {
 
         {outro && (
           <p
-            className="text-[14px] leading-relaxed mt-auto pt-4"
+            className="text-[11.5px] leading-relaxed mt-auto pt-3"
             style={{
               color: 'var(--text-muted)',
               borderTop: '1px solid var(--border-subtle)',
@@ -198,24 +212,24 @@ function FeatureBlock({ emoji, title, intro, items, outro }) {
   )
 }
 
-// The emotional close of Chapter 2 — a quiet AI conversation canvas rather
-// than another information block. Entrance choreography: the live signal is
-// already breathing, the card fades up, the word "Anything" receives one
-// shimmer sweep (armed via onAnimationComplete, same pattern as
-// AIEmployeeTitle), and a thin thinking line draws itself once, then
-// everything settles into an idle state.
+// The emotional close of the Key Capabilities panel — a quiet AI
+// conversation canvas rather than another information block. Entrance
+// choreography: the live signal is already breathing, the card fades up, the
+// word "Anything" receives one shimmer sweep (armed via onAnimationComplete,
+// same pattern as AIEmployeeTitle), and a thin thinking line draws itself
+// once, then everything settles into an idle state.
 function AskAnythingCard() {
   const [shimmerPlay, setShimmerPlay] = useState(false)
   return (
     <motion.div
-      variants={fadeUp}
+      variants={canvasVariants}
       className={shimmerPlay ? 'misx-anything-play' : ''}
       onAnimationComplete={definition => {
-        if (definition === 'visible') setShimmerPlay(true)
+        if (definition === 'open') setShimmerPlay(true)
       }}
     >
       <div
-        className="mis-feature-card relative overflow-hidden rounded-2xl p-6 sm:p-7"
+        className="mis-feature-card relative overflow-hidden rounded-2xl p-4"
         style={{ borderLeft: '2px solid var(--gold)' }}
         onMouseMove={trackCursor}
       >
@@ -224,10 +238,10 @@ function AskAnythingCard() {
         <div className="misx-inner-light" aria-hidden="true" />
         <div className="glass-reflection-sweep" aria-hidden="true" />
 
-        <div className="relative flex items-center gap-2.5 mb-4">
+        <div className="relative flex items-center gap-2.5 mb-2.5">
           <span className="misx-signal" aria-hidden="true" />
           <span
-            className="text-[10.5px] font-semibold tracking-[0.16em] uppercase"
+            className="text-[9.5px] font-semibold tracking-[0.16em] uppercase"
             style={{ color: 'var(--gold)' }}
           >
             AI Assistant · Listening
@@ -235,7 +249,7 @@ function AskAnythingCard() {
         </div>
 
         <h3
-          className="relative text-[20px] sm:text-[22px] font-[600] tracking-[-0.02em] mb-3"
+          className="relative text-[16px] font-[600] tracking-[-0.02em] mb-2.5"
           style={{ color: 'var(--text-primary)' }}
         >
           Ask Your Business{' '}
@@ -250,15 +264,15 @@ function AskAnythingCard() {
 
         {/* The AI's thinking line — draws itself once on entrance */}
         <motion.div
-          className="relative h-px origin-left mb-4"
+          className="relative h-px origin-left mb-3"
           aria-hidden="true"
           style={{
             background:
               'linear-gradient(90deg, rgba(42, 91, 150, 0.4), rgba(42, 91, 150, 0.12) 55%, transparent)',
           }}
           variants={{
-            hidden: { scaleX: 0, opacity: 0 },
-            visible: {
+            collapsed: { scaleX: 0, opacity: 0 },
+            open: {
               scaleX: 1,
               opacity: 1,
               transition: { duration: 1.1, delay: 0.4, ease: EASE },
@@ -267,17 +281,13 @@ function AskAnythingCard() {
         />
 
         <p
-          className="relative text-[15px] leading-[1.75] font-medium mb-4"
+          className="relative text-[12.5px] leading-[1.7] font-medium mb-2"
           style={{ color: 'var(--text-primary)' }}
         >
-          No filters.
-          <br />
-          No spreadsheets.
-          <br />
-          No complicated dashboards.
+          No filters. No spreadsheets. No complicated dashboards.
         </p>
         <p
-          className="relative text-[14.5px] sm:text-[15px] leading-[1.75]"
+          className="relative text-[12px] leading-[1.7]"
           style={{ color: 'var(--text-secondary)' }}
         >
           Simply ask your business question in Hindi or English and receive
@@ -291,9 +301,133 @@ function AskAnythingCard() {
   )
 }
 
+// The whole Key Capabilities chapter folded into one expandable glass panel
+// — same quiet-header / hairline-divider / soft-unfold language as the
+// Photoshoot "Why Businesses Love It" card. Inside: both capability modules
+// side by side, the intelligence core that links them, and the conversation
+// canvas beneath.
+function KeyCapabilities({ hoveredCard, setHoveredCard }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="ps-insight-card w-full">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="ps-insight-head"
+        aria-expanded={open}
+        aria-controls="mis-key-capabilities"
+      >
+        <span className="ps-insight-chip" aria-hidden="true">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+          </svg>
+        </span>
+        <span className="flex-1 min-w-0 text-left">
+          <span
+            className="block text-[15px] font-semibold tracking-[-0.01em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Key Capabilities
+          </span>
+          <span
+            className="block text-[12.5px] mt-0.5"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Reports, analytics, and answers to any business question
+          </span>
+        </span>
+        <motion.span
+          className="ps-insight-chevron"
+          aria-hidden="true"
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.4, ease: EASE }}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id="mis-key-capabilities"
+            key="mis-key-capabilities"
+            variants={capsPanelVariants}
+            initial="collapsed"
+            animate="open"
+            exit="collapsed"
+            style={{ overflow: 'hidden' }}
+          >
+            <div className="ps-insight-divider" aria-hidden="true" />
+            <div className="px-4 pt-4 pb-5">
+              <div className="flex flex-col lg:flex-row gap-3.5">
+                {FEATURE_BLOCKS.map((block, i) => (
+                  <FeatureBlock
+                    key={block.title}
+                    {...block}
+                    widthClass={
+                      hoveredCard === null
+                        ? 'lg:w-1/2'
+                        : hoveredCard === i
+                          ? 'lg:w-[58%]'
+                          : 'lg:w-[42%]'
+                    }
+                    onHoverStart={() => setHoveredCard(i)}
+                    onHoverEnd={() => setHoveredCard(null)}
+                  />
+                ))}
+              </div>
+
+              {/* AI intelligence core — a zero-height in-flow anchor at the
+                  exact seam where the two capability modules meet the
+                  conversation canvas. The tiny core breathes there; every
+                  cycle its light travels invisible paths toward the three
+                  cards, a soft segment flows once around each card frame
+                  (misx-trace-ring inside the cards, same 7s timeline), and
+                  the light returns home. Desktop only — the geometry has no
+                  meaning once the cards stack. */}
+              <div className="misx-core-anchor" aria-hidden="true">
+                <span className="misx-core" />
+                <span className="misx-beam misx-beam-l" />
+                <span className="misx-beam misx-beam-r" />
+                <span className="misx-beam misx-beam-d" />
+              </div>
+
+              <div className="mt-3.5">
+                <AskAnythingCard />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 // `titleAs` — heading level for the section title: 'h2' on the landing page
 // (Hero owns the h1 there), 'h1' when this section opens its dedicated page.
 export default function MISAssistantSection({ titleAs = 'h2' }) {
+  const [hoveredCard, setHoveredCard] = useState(null)
   return (
     <section
       id="ai-mis-assistant"
@@ -305,14 +439,14 @@ export default function MISAssistantSection({ titleAs = 'h2' }) {
         <div className="hero-vignette" />
       </div>
 
-      {/* ── CHAPTER 1 — Intro ───────────────────────────────────────────
-          One dedicated viewport: "What is the AI MIS Assistant and why
-          should I care?" The grid is vertically centred and holds only the
-          hero copy and the live-dashboard stage ending at the Launch CTA, so
-          nothing from the next chapter is visible on arrival. */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 min-h-screen flex items-center pt-28 pb-16 lg:pt-[76px] lg:pb-0">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-14 lg:gap-14 xl:gap-16 items-center">
-          {/* LEFT COLUMN (~55%) — hero heading + description only */}
+      {/* ── The section, in one composition ─────────────────────────────
+          "What is the AI MIS Assistant and why should I care?" on the left —
+          heading, description, and the Key Capabilities dropdown that now
+          holds the whole capability story; the live dashboard and both CTAs
+          on the right. No second scroll chapter. */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-28 pb-24 lg:pt-32 lg:pb-28">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-14 lg:gap-14 xl:gap-16 items-start">
+          {/* LEFT COLUMN (~55%) — heading, description, Key Capabilities */}
           <motion.div
             className="flex flex-col items-start"
             variants={stagger}
@@ -329,26 +463,31 @@ export default function MISAssistantSection({ titleAs = 'h2' }) {
               className="text-[15px] sm:text-[16px] leading-[1.75] max-w-[560px] flex flex-col gap-4"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <p>
-                Stop spending hours creating reports and searching through
-                spreadsheets.
+              <p className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                Get Instant Business Insights with AI
               </p>
               <p>
-                Vastra AI MIS Assistant transforms your business data into{' '}
+                Ask your business questions in simple language and let AI
+                instantly analyse your business data. From sales performance,
+                stock levels, production status, outstanding payments, and
+                customer analytics to profit reports, AI delivers{' '}
                 <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  clear insights, professional reports, and instant answers
+                  accurate insights and actionable recommendations
                 </span>
-                , helping you make smarter decisions in seconds.
+                —helping you make faster, smarter, and more confident business
+                decisions.
               </p>
-              <p>
-                Whether you want to review sales, monitor inventory, track
-                employee performance, or understand customer trends, simply ask
-                your question in{' '}
-                <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  Hindi or English
-                </span>{' '}
-                and let AI do the rest.
-              </p>
+            </motion.div>
+
+            {/* KEY CAPABILITIES — the whole chapter folded into one glass
+                dropdown (same pattern as the Photoshoot "Why Businesses Love
+                It" card): both capability modules, the conversation canvas,
+                and the intelligence core that links them all live inside. */}
+            <motion.div variants={fadeUp} className="w-full max-w-[640px] mt-8">
+              <KeyCapabilities
+                hoveredCard={hoveredCard}
+                setHoveredCard={setHoveredCard}
+              />
             </motion.div>
           </motion.div>
 
@@ -409,7 +548,7 @@ export default function MISAssistantSection({ titleAs = 'h2' }) {
                     onMouseMove={trackCursor}
                   >
                     <GlowWave />
-                    Launch Interactive Demo
+                    Try it Now
                     <svg
                       width="16"
                       height="16"
@@ -423,6 +562,10 @@ export default function MISAssistantSection({ titleAs = 'h2' }) {
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   </a>
+
+                  {/* Book a live demo — the second step, directly beneath the
+                      Try it Now button. */}
+                  <BookDemoButton className="btn-primary w-full justify-center mt-3" />
                 </motion.div>
               </div>
             </motion.div>
@@ -430,90 +573,6 @@ export default function MISAssistantSection({ titleAs = 'h2' }) {
         </div>
       </div>
 
-      {/* ── CHAPTER 2 — Key Capabilities ────────────────────────────────
-          A separate chapter, discovered only on scroll: "What capabilities
-          does it provide?" Heading line expands, cards stagger up, and the
-          "Ask Your Business Anything" card closes the story with the
-          secondary CTA. */}
-      <motion.div
-        className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-8 pb-24 lg:pt-12 lg:pb-32"
-        variants={staggerSlow}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT_LATE}
-      >
-        {/* Architectural daylight behind the capability modules — the first
-            beat of the chapter's entrance, then the label, cards, canvas */}
-        <motion.div
-          className="misx-cap-ambient"
-          aria-hidden="true"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1, transition: { duration: 1.8, ease: 'easeOut' } },
-          }}
-        />
-
-        <motion.div variants={fadeUp} className="flex items-center gap-4 mb-6 lg:mb-7">
-          <h2
-            className="text-[13px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap"
-            style={{ color: 'var(--gold)' }}
-          >
-            Key Capabilities
-          </h2>
-          <motion.div
-            variants={lineVariants}
-            className="flex-1 h-px origin-left"
-            aria-hidden="true"
-            style={{ background: 'linear-gradient(90deg, var(--border), transparent)' }}
-          />
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
-          {FEATURE_BLOCKS.map(block => (
-            <FeatureBlock key={block.title} {...block} />
-          ))}
-        </div>
-
-        {/* AI intelligence core — a zero-height in-flow anchor at the exact
-            seam where the two capability modules meet the conversation
-            canvas. The tiny core breathes there; every cycle its light
-            travels invisible paths toward the three cards, a soft segment
-            flows once around each card frame (misx-trace-ring inside the
-            cards, same 7s timeline), and the light returns home. Desktop
-            only — the geometry has no meaning once the cards stack. */}
-        <div className="misx-core-anchor" aria-hidden="true">
-          <span className="misx-core" />
-          <span className="misx-beam misx-beam-l" />
-          <span className="misx-beam misx-beam-r" />
-          <span className="misx-beam misx-beam-d" />
-        </div>
-
-        {/* Closing block — reinforces the promise and hands off to the demo */}
-        <motion.div
-          variants={fadeUp}
-          className="max-w-[720px] mx-auto mt-8 lg:mt-10 flex flex-col gap-5"
-        >
-          <AskAnythingCard />
-
-          <a href={BOOK_DEMO_HREF} className="btn-primary w-full justify-center">
-            Book a Live Demo
-            <svg
-              className="btn-arrow"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-          </a>
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

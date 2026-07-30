@@ -168,7 +168,7 @@ export default function DocumentCascade({ onDone }) {
                   className="w-px h-5 ml-[19px] origin-top"
                   style={{
                     background: 'linear-gradient(180deg, var(--gold), var(--gold-bright))',
-                    boxShadow: '0 0 8px rgba(111, 168, 220, 0.35)',
+                    boxShadow: '0 0 8px rgba(var(--gold-rgb), 0.35)',
                   }}
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: 1 }}
@@ -194,7 +194,7 @@ export default function DocumentCascade({ onDone }) {
                   className="flex-shrink-0 flex items-center justify-center w-[30px] h-[30px] rounded-lg"
                   aria-hidden="true"
                   style={{
-                    background: 'rgba(111, 168, 220, 0.09)',
+                    background: 'rgba(var(--gold-rgb), 0.09)',
                     border: '1px solid var(--border)',
                     color: 'var(--gold)',
                   }}

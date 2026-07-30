@@ -3,6 +3,7 @@ import { motion, AnimatePresence, animate } from 'framer-motion'
 import { DOCUMENT_CASCADE, TIME_SAVED_SECONDS } from './experienceScript'
 import { ICONS } from './DocumentCascade'
 import { usePrefersReducedMotion } from '../../utilities/usePrefersReducedMotion'
+import BookDemoButton from '../booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -45,12 +46,12 @@ function DocRow({ doc, index, expanded, onToggle }) {
         background: 'var(--bg-secondary)',
         border: `1px solid ${
           expanded
-            ? 'rgba(111, 168, 220, 0.35)'
+            ? 'rgba(var(--gold-rgb), 0.35)'
             : hovered
-              ? 'rgba(111, 168, 220, 0.28)'
+              ? 'rgba(var(--gold-rgb), 0.28)'
               : 'var(--border-subtle)'
         }`,
-        boxShadow: expanded ? '0 0 24px rgba(111, 168, 220, 0.08)' : 'none',
+        boxShadow: expanded ? '0 0 24px rgba(var(--gold-rgb), 0.08)' : 'none',
         transition: 'border-color 300ms ease, box-shadow 300ms ease',
       }}
       initial={{ opacity: 0, y: -12, filter: 'blur(5px)' }}
@@ -62,7 +63,7 @@ function DocRow({ doc, index, expanded, onToggle }) {
         className="absolute inset-0 rounded-2xl pointer-events-none"
         style={{
           border: '1px solid var(--gold-bright)',
-          boxShadow: '0 0 20px rgba(111, 168, 220, 0.25)',
+          boxShadow: '0 0 20px rgba(var(--gold-rgb), 0.25)',
         }}
         initial={{ opacity: 0 }}
         animate={{ opacity: [0, 0.8, 0] }}
@@ -83,7 +84,7 @@ function DocRow({ doc, index, expanded, onToggle }) {
           className="flex-shrink-0 flex items-center justify-center w-[30px] h-[30px] rounded-lg"
           aria-hidden="true"
           style={{
-            background: 'rgba(111, 168, 220, 0.09)',
+            background: 'rgba(var(--gold-rgb), 0.09)',
             border: '1px solid var(--border)',
             color: 'var(--gold)',
           }}
@@ -277,7 +278,7 @@ export default function SuccessStack({ onInspect }) {
           </span>
           <span
             className="text-[24px] font-[650] tracking-[-0.02em] tabular-nums leading-none"
-            style={{ color: 'var(--gold)', textShadow: '0 0 24px rgba(111, 168, 220, 0.35)' }}
+            style={{ color: 'var(--gold)', textShadow: '0 0 24px rgba(var(--gold-rgb), 0.35)' }}
           >
             <TimeSaved />
           </span>
@@ -313,6 +314,22 @@ export default function SuccessStack({ onInspect }) {
           />
         ))}
       </div>
+
+      {/* Contextual conversion (Task 4) — the highest-intent instant: records
+          were just created on sample data. Invite them to see it on theirs. */}
+      <motion.div
+        className="mt-6 pt-5 flex flex-col items-center text-center gap-3"
+        style={{ borderTop: '1px solid var(--border-subtle)' }}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.6, ease: EASE }}
+      >
+        <p className="text-[13.5px] leading-[1.6] max-w-[360px]" style={{ color: 'var(--text-secondary)' }}>
+          That was a demonstration on sample data. See the AI create records
+          inside your own ERP.
+        </p>
+        <BookDemoButton className="btn-primary justify-center" />
+      </motion.div>
     </div>
   )
 }

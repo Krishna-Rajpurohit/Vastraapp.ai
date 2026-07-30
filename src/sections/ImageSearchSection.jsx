@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
 import ImageSearchExperience from '../components/imagesearch/ImageSearchExperience'
 import { CATALOG_SIZE } from '../components/imagesearch/imageSearchData'
-import { BOOK_DEMO_HREF } from '../content/contact'
+import BookDemoButton from '../components/booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -139,7 +139,13 @@ export default function ImageSearchSection() {
           >
             {/* The shared AI-employee product title system (replaces the
                 former badge pill + marketing headline) */}
-            <AIEmployeeTitle as="h2" line1="AI Image" gold="Search" className="mb-6" />
+            <AIEmployeeTitle
+              as="h2"
+              line1="AI Image"
+              gold="Search"
+              goldEffect="scan"
+              className="mb-6"
+            />
 
             {/* Description */}
             <motion.div
@@ -148,15 +154,17 @@ export default function ImageSearchSection() {
               style={{ color: 'var(--text-secondary)' }}
             >
               <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                Google Lens for your product catalog.
+                Find the Right Product Instantly
               </p>
               <p>
-                Upload any garment photo and Vastra AI instantly searches your
-                own VastraApp inventory to find{' '}
+                No more scrolling through thousands of designs. Simply upload an
+                image or describe the product you're looking for, and AI
+                instantly identifies{' '}
                 <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  visually similar products
-                </span>
-                .
+                  matching or visually similar products
+                </span>{' '}
+                from your catalogue. Share designs with customers in seconds and
+                close deals faster.
               </p>
             </motion.div>
 
@@ -184,15 +192,6 @@ export default function ImageSearchSection() {
                 designs, your inventory, your data.
               </p>
             </motion.div>
-
-            <motion.p
-              variants={fadeUp}
-              className="text-[15px] sm:text-[16px] leading-[1.75] max-w-[560px] mt-5"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              Perfect for manufacturers, wholesalers and sales teams that
-              manage hundreds or thousands of products.
-            </motion.p>
 
             {/* Key Benefits — collapsed dropdown; expands on demand. */}
             <motion.div variants={fadeUp} className="w-full mt-10">
@@ -271,23 +270,7 @@ export default function ImageSearchSection() {
 
             {/* CTA — directly under the Key Benefits dropdown */}
             <motion.div variants={fadeUp} className="w-full mt-6">
-              <a href={BOOK_DEMO_HREF} className="btn-primary w-full sm:w-auto justify-center">
-                Book Live Demo
-                <svg
-                  className="btn-arrow"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                </svg>
-              </a>
+              <BookDemoButton className="btn-primary w-full sm:w-auto justify-center" />
             </motion.div>
           </motion.div>
 

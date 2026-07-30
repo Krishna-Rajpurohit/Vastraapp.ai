@@ -61,50 +61,11 @@ export const FEATURES = [
   'Save every conversation',
 ]
 
-// "Listen to Sam" narration — the real recording at public/assets/audio/.
-// Sentences are highlighted in sync with playback, paced proportionally to
-// each sentence's length across the audio's actual duration.
-// ponytail: placeholder transcript — replace with the recording's real
-// sentences (same array shape); sync adapts automatically.
-export const SAM_AUDIO_SRC = '/assets/audio/sam_audio.mp3'
-
-export const SAM_INTRO = [
-  "Hey there! I'm Sam, your AI calling agent at VastraApp.",
-  'Think of me as the newest member of your sales team — one who never gets tired of making calls.',
-  'Every day, I reach out to your customers and wholesalers with a warm, professional voice.',
-  'I introduce your latest collections, share catalogues, and confirm orders.',
-  'When customers have questions, I answer them right away.',
-  'And while we talk, I carefully note every response — feedback, requests, and follow-ups.',
-  'Nothing ever gets lost. Every conversation is saved and organized for your team.',
-  'By the end of the day, your call summaries and follow-up lists are ready in your dashboard.',
-  'So your team can focus on growing the business, while I handle the repetitive calls.',
-  "Ready to hear how I can help? Book a live demo — let's talk.",
+// "Talk to Sam" panel — each question plays its own real recording from
+// public/assets/audio/ (file names are the question numbers).
+export const CALL_QUESTIONS = [
+  { q: 'How does VastraApp remind customers about pending payments?', src: '/assets/audio/1.mp3' },
+  { q: 'How does VastraApp confirm dispatch with customers?', src: '/assets/audio/2.mp3' },
+  { q: 'How does VastraApp inform customers about new collections?', src: '/assets/audio/3.mp3' },
+  { q: 'How does VastraApp remind karigars about pending job slips?', src: '/assets/audio/4.mp3' },
 ]
-
-// Text mode — suggestion chips and Sam's canned replies.
-export const TEXT_PROMPTS = [
-  {
-    prompt: 'Call all premium wholesalers',
-    reply:
-      "Starting now — 24 premium wholesalers are on today's list. You'll get a summary card for every conversation.",
-  },
-  {
-    prompt: "Follow up with yesterday's leads",
-    reply:
-      "Calling yesterday's 9 leads. Two already confirmed interest — I've flagged them for your sales team.",
-  },
-  {
-    prompt: 'Introduce our new saree collection',
-    reply:
-      "I'll walk each customer through the new saree collection and record who wants photos, prices or samples.",
-  },
-  {
-    prompt: "Generate today's call summary",
-    reply:
-      "Today: 26 calls, 19 answered. 12 interested in the festive range, 5 follow-ups booked, 2 orders confirmed. Full report is in your dashboard.",
-  },
-]
-
-// Fallback when the visitor types their own prompt.
-export const GENERIC_REPLY =
-  "Consider it done — I'll make those calls, keep every conversation organized, and hand you a clean summary when I'm finished."

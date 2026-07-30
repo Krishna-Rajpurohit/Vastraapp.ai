@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import AISparkle from './AISparkle'
+import BookDemoButton from '../booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 const WORD_DELAYS = [0.35, 0.7, 1.05, 1.4]
@@ -70,7 +71,7 @@ export default function HeroContent({ onWatchFeatures }) {
         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
         transition={{ duration: 0.7, delay: 1.9, ease: EASE }}
       >
-        Six AI Specialists. One Textile Business. Unlimited Scale.
+        Six AI Specialists. One Textile Business. Always Working.
       </motion.p>
 
       {/* Description */}
@@ -95,23 +96,7 @@ export default function HeroContent({ onWatchFeatures }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 2.5, ease: EASE }}
       >
-        <a href="#demo" className="btn-primary">
-          Book Live Demo
-          <svg
-            className="btn-arrow"
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
-        </a>
+        <BookDemoButton />
         <button type="button" onClick={onWatchFeatures} className="btn-secondary">
           <svg
             width="15"

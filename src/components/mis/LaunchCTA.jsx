@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
+import BookDemoButton from '../booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Placeholder route — will point at the real SaaS application when it ships.
-const LIVE_APP_HREF = '/launch-assistant'
-
-// Final beat — the invitation to the real product.
+// Final beat — the contextual conversion after the visitor has seen the
+// assistant work (Task 4). Honest framing (sample data → your data), then the
+// real next step: book a live demo. Replaces the earlier placeholder
+// "Launch Live AI Assistant" link (the product is pre-launch).
 export default function LaunchCTA({ onAskAnother }) {
   return (
     <motion.div
@@ -16,23 +17,10 @@ export default function LaunchCTA({ onAskAnother }) {
       transition={{ duration: 0.7, ease: EASE }}
     >
       <p className="text-[14.5px] mb-6 max-w-[440px]" style={{ color: 'var(--text-secondary)' }}>
-        This was a demonstration on sample data. Connect your own business and
-        the answers become yours.
+        This was a demonstration on sample data. See these answers on your own
+        business — book a live walkthrough.
       </p>
-      <a
-        href={LIVE_APP_HREF}
-        className="btn-primary justify-center text-[16px]"
-        style={{ padding: '17px 38px' }}
-      >
-        Launch Live AI Assistant
-        <svg
-          width="17" height="17" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </a>
+      <BookDemoButton className="btn-primary justify-center text-[16px]" />
       {onAskAnother && (
         <button type="button" onClick={onAskAnother} className="btn-secondary mt-4">
           Ask another question

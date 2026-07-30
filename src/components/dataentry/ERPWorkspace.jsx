@@ -145,7 +145,7 @@ function RecordCard({ title, Icon, fields }) {
           className="flex-shrink-0 flex items-center justify-center w-[30px] h-[30px] rounded-lg"
           aria-hidden="true"
           style={{
-            background: 'rgba(111, 168, 220, 0.09)',
+            background: 'rgba(var(--gold-rgb), 0.09)',
             border: '1px solid var(--border)',
             color: 'var(--gold)',
           }}
@@ -211,9 +211,9 @@ export default function ERPWorkspace({
   const chip = done
     ? { label: 'Updated', color: '#4ADE80', bg: 'rgba(74, 222, 128, 0.08)', border: 'rgba(74, 222, 128, 0.2)' }
     : filling
-      ? { label: 'AI Operating', color: 'var(--gold)', bg: 'rgba(111, 168, 220, 0.08)', border: 'var(--border)' }
+      ? { label: 'AI Operating', color: 'var(--gold)', bg: 'rgba(var(--gold-rgb), 0.08)', border: 'var(--border)' }
       : absorbing
-        ? { label: 'Receiving…', color: 'var(--gold)', bg: 'rgba(111, 168, 220, 0.08)', border: 'var(--border)' }
+        ? { label: 'Receiving…', color: 'var(--gold)', bg: 'rgba(var(--gold-rgb), 0.08)', border: 'var(--border)' }
         : { label: 'Standing By', color: 'var(--text-muted)', bg: 'transparent', border: 'var(--border-subtle)' }
 
   return (
@@ -228,9 +228,9 @@ export default function ERPWorkspace({
       <motion.div
         className="absolute inset-0 rounded-[24px] pointer-events-none"
         style={{
-          border: '1px solid rgba(111, 168, 220, 0.4)',
+          border: '1px solid rgba(var(--gold-rgb), 0.4)',
           boxShadow:
-            '0 0 44px rgba(111, 168, 220, 0.16), inset 0 0 30px rgba(111, 168, 220, 0.05)',
+            '0 0 44px rgba(var(--gold-rgb), 0.16), inset 0 0 30px rgba(var(--gold-rgb), 0.05)',
           zIndex: 1,
         }}
         initial={{ opacity: 0 }}

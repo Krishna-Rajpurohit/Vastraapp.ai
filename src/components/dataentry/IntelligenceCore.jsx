@@ -39,7 +39,7 @@ function RecognitionChip({ token, label, index }) {
           backdropFilter: 'blur(16px) saturate(150%)',
           WebkitBackdropFilter: 'blur(16px) saturate(150%)',
           border: '1px solid var(--border)',
-          boxShadow: '0 0 18px rgba(111, 168, 220, 0.10)',
+          boxShadow: '0 0 18px rgba(var(--gold-rgb), 0.10)',
         }}
         initial={{ opacity: 0, y: 16, scale: 0.94, filter: 'blur(8px)' }}
         animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
@@ -134,8 +134,8 @@ function MemoryChip({ token, index, rx, ry, target }) {
             background: 'var(--bg-glass)',
             backdropFilter: 'blur(16px) saturate(150%)',
             WebkitBackdropFilter: 'blur(16px) saturate(150%)',
-            border: '1px solid rgba(111, 168, 220, 0.35)',
-            boxShadow: '0 0 16px rgba(111, 168, 220, 0.14)',
+            border: '1px solid rgba(var(--gold-rgb), 0.35)',
+            boxShadow: '0 0 16px rgba(var(--gold-rgb), 0.14)',
             color: 'var(--text-primary)',
           }}
         >
@@ -161,9 +161,9 @@ function ReasoningNode({ label, state }) {
           background: done ? 'var(--gold)' : 'transparent',
           border: `1.5px solid ${done || active ? 'var(--gold)' : 'var(--border)'}`,
           boxShadow: active
-            ? '0 0 14px rgba(111, 168, 220, 0.5)'
+            ? '0 0 14px rgba(var(--gold-rgb), 0.5)'
             : done
-              ? '0 0 8px rgba(111, 168, 220, 0.25)'
+              ? '0 0 8px rgba(var(--gold-rgb), 0.25)'
               : 'none',
           transition:
             'background 400ms ease, border-color 400ms ease, box-shadow 400ms ease',
@@ -203,7 +203,7 @@ function ReasoningNode({ label, state }) {
               : 'var(--text-muted)',
           fontWeight: active ? 550 : 450,
           opacity: state === 'pending' ? 0.55 : 1,
-          textShadow: active ? '0 0 18px rgba(111, 168, 220, 0.35)' : 'none',
+          textShadow: active ? '0 0 18px rgba(var(--gold-rgb), 0.35)' : 'none',
           transition: 'color 400ms ease, opacity 400ms ease, text-shadow 400ms ease',
         }}
       >
@@ -363,7 +363,7 @@ export default function IntelligenceCore({
             className="absolute -inset-2 rounded-full pointer-events-none"
             style={{
               border: '1.5px solid var(--gold-bright)',
-              boxShadow: '0 0 40px rgba(143, 193, 238, 0.4)',
+              boxShadow: '0 0 40px rgba(var(--gold-bright-rgb), 0.4)',
             }}
             initial={{ opacity: 0.7, scale: 1 }}
             animate={{ opacity: 0, scale: 1.5 }}
@@ -378,7 +378,7 @@ export default function IntelligenceCore({
             className="absolute inset-0 rounded-full pointer-events-none"
             style={{
               border: '1.5px solid var(--gold-bright)',
-              boxShadow: '0 0 30px rgba(143, 193, 238, 0.35)',
+              boxShadow: '0 0 30px rgba(var(--gold-bright-rgb), 0.35)',
             }}
             initial={{ opacity: 0.7, scale: 1 }}
             animate={{ opacity: 0, scale: 1.28 }}

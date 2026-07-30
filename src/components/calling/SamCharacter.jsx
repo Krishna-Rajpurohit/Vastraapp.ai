@@ -2,10 +2,12 @@ import { motion } from 'framer-motion'
 
 /* ── Sam — the AI Calling Agent ───────────────────────────────────────────
    Golden line-art character (the site's silhouette illustration language,
-   photoshoot/image-search style) brought to life with layered idle motion:
-   breathing, natural blinking, a slow head tilt, and a recurring friendly
-   wave. Everything is driven by framer-motion transforms (GPU-friendly),
-   and `reduced` freezes Sam into a warm static portrait. */
+   photoshoot/image-search style): a calm, professional AI employee, not a
+   mascot. Idle motion is layered and almost invisible — breathing, natural
+   blinking, a slow head tilt, a softly breathing headset LED. While
+   `talking`, the body settles into a slightly raised, attentive posture and
+   only the mouth, a tiny head nod, and blinking keep moving; nothing waves,
+   bounces, or performs. `reduced` freezes Sam into a warm static portrait. */
 
 // ponytail: hand-tuned SVG instead of a 3D model — swap for a rendered
 // character asset if/when one lands in assets/.
@@ -13,6 +15,24 @@ import { motion } from 'framer-motion'
 // moving mouth while the audio plays.
 export default function SamCharacter({ reduced = false, talking = false, className = '' }) {
   const idle = anim => (reduced ? undefined : anim)
+
+  // Speaking settles the body into a raised, calm posture with minimal
+  // breathing; idle keeps the slower full breath.
+  const bodyAnimate = idle(
+    talking ? { y: [-3, -4.5, -3] } : { y: [0, -2.5, 0] }
+  )
+  const bodyTransition = talking
+    ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+    : { duration: 4.4, repeat: Infinity, ease: 'easeInOut' }
+
+  // Idle: a slow, occasional tilt. Speaking: a tiny, attentive nod — the
+  // only head motion the spec allows while Sam talks.
+  const headAnimate = idle(
+    talking ? { rotate: [0, -1.4, 0, 1.1, 0] } : { rotate: [0, -1.8, 0, 1.4, 0] }
+  )
+  const headTransition = talking
+    ? { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }
+    : { duration: 12, repeat: Infinity, ease: 'easeInOut' }
 
   return (
     <svg
@@ -33,11 +53,9 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
         </linearGradient>
       </defs>
 
-      {/* Breathing — the whole body rises and settles very slightly */}
-      <motion.g
-        animate={idle({ y: [0, -2.5, 0] })}
-        transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-      >
+      {/* Breathing — the whole body rises and settles very slightly;
+          raises into a calm, attentive posture while Sam is speaking */}
+      <motion.g animate={bodyAnimate} transition={bodyTransition}>
         {/* Torso */}
         <path
           d="M 66 252 C 66 198 90 162 130 162 C 170 162 194 198 194 252 Z"
@@ -68,11 +86,11 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
         {/* Neck */}
         <rect x="121" y="130" width="18" height="22" rx="7" fill="url(#caFace)" stroke="var(--gold)" strokeWidth="2" />
 
-        {/* Head — slow, occasional tilt around the neck */}
+        {/* Head — slow idle tilt, or a tiny attentive nod while speaking */}
         <motion.g
           style={{ transformBox: 'fill-box', transformOrigin: '50% 95%' }}
-          animate={idle({ rotate: [0, -2.2, 0, 1.8, 0] })}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+          animate={headAnimate}
+          transition={headTransition}
         >
           {/* Ears */}
           <circle cx="85" cy="95" r="7" fill="url(#caFace)" stroke="var(--gold)" strokeWidth="2" />
@@ -159,23 +177,13 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
             cy="129"
             r="4.5"
             fill="var(--gold-bright)"
-            animate={idle({ opacity: [0.55, 1, 0.55] })}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            animate={idle({ opacity: talking ? [0.75, 1, 0.75] : [0.55, 1, 0.55] })}
+            transition={{ duration: talking ? 1.1 : 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
         </motion.g>
 
-        {/* Waving arm — raised, waves warmly every few seconds */}
-        <motion.g
-          style={{ transformBox: 'fill-box', transformOrigin: '12% 88%' }}
-          animate={idle({ rotate: [0, 0, -14, 7, -12, 0, 0] })}
-          transition={{
-            duration: 2,
-            times: [0, 0.1, 0.3, 0.5, 0.7, 0.9, 1],
-            repeat: Infinity,
-            repeatDelay: 6.5,
-            ease: 'easeInOut',
-          }}
-        >
+        {/* Arm — a calm, static hand-near-headset gesture. No waving. */}
+        <g>
           <path
             d="M 186 198 C 204 190 214 172 217 152"
             stroke="rgba(42, 91, 150,0.3)"
@@ -193,7 +201,7 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
           <circle cx="218" cy="141" r="13" fill="url(#caFace)" stroke="var(--gold)" strokeWidth="2" />
           {/* Fingers */}
           <path d="M 212 130 L 211 123 M 218 128.5 L 218 121 M 224 130 L 226 123" stroke="var(--gold)" strokeWidth="2.4" strokeLinecap="round" />
-        </motion.g>
+        </g>
       </motion.g>
     </svg>
   )

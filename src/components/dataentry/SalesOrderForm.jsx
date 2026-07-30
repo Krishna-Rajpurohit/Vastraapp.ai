@@ -36,7 +36,7 @@ function ConfidenceRing({ percent, size = 18, stroke = 2 }) {
           initial={{ strokeDashoffset: c }}
           animate={{ strokeDashoffset: c * (1 - percent / 100) }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-          style={{ filter: 'drop-shadow(0 0 4px rgba(111, 168, 220, 0.45))' }}
+          style={{ filter: 'drop-shadow(0 0 4px rgba(var(--gold-rgb), 0.45))' }}
         />
       </g>
     </svg>
@@ -231,7 +231,7 @@ function AutoSelect({ field, state, onComplete }) {
                   className="px-3.5 py-2.5 text-[12px] font-medium"
                   style={{
                     color: lit ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    background: lit ? 'rgba(111, 168, 220, 0.13)' : 'transparent',
+                    background: lit ? 'rgba(var(--gold-rgb), 0.13)' : 'transparent',
                     borderLeft: `2px solid ${picked && isTarget ? 'var(--gold)' : 'transparent'}`,
                     transition: 'background 200ms ease, color 200ms ease, border-color 200ms ease',
                   }}
@@ -271,8 +271,8 @@ function AutoChecks({ field, state, onComplete }) {
             key={size}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg"
             style={{
-              border: `1px solid ${isOn ? 'rgba(111, 168, 220, 0.5)' : 'var(--border-subtle)'}`,
-              background: isOn ? 'rgba(111, 168, 220, 0.09)' : 'transparent',
+              border: `1px solid ${isOn ? 'rgba(var(--gold-rgb), 0.5)' : 'var(--border-subtle)'}`,
+              background: isOn ? 'rgba(var(--gold-rgb), 0.09)' : 'transparent',
               transition: 'border-color 300ms ease, background 300ms ease',
             }}
           >
@@ -416,7 +416,7 @@ function AutoDate({ field, state, onComplete }) {
                       color: lit ? 'var(--bg-primary)' : isTarget ? 'var(--gold)' : 'var(--text-secondary)',
                       background: lit ? 'var(--gold)' : 'transparent',
                       fontWeight: isTarget ? 650 : 400,
-                      boxShadow: lit ? '0 0 14px rgba(111, 168, 220, 0.5)' : 'none',
+                      boxShadow: lit ? '0 0 14px rgba(var(--gold-rgb), 0.5)' : 'none',
                       transition: 'background 250ms ease, color 250ms ease, box-shadow 250ms ease',
                     }}
                   >
@@ -517,7 +517,7 @@ export default function SalesOrderForm({ onAllDone }) {
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium"
           style={{
             border: `1px solid ${finished ? 'rgba(74, 222, 128, 0.25)' : 'var(--border)'}`,
-            background: finished ? 'rgba(74, 222, 128, 0.08)' : 'rgba(111, 168, 220, 0.08)',
+            background: finished ? 'rgba(74, 222, 128, 0.08)' : 'rgba(var(--gold-rgb), 0.08)',
             color: finished ? '#4ADE80' : 'var(--gold)',
           }}
         >
@@ -559,12 +559,12 @@ export default function SalesOrderForm({ onAllDone }) {
                   background: 'var(--bg-primary)',
                   border: `1px solid ${
                     state === 'engaged'
-                      ? 'rgba(111, 168, 220, 0.55)'
+                      ? 'rgba(var(--gold-rgb), 0.55)'
                       : state === 'done'
-                        ? 'rgba(111, 168, 220, 0.3)'
+                        ? 'rgba(var(--gold-rgb), 0.3)'
                         : 'var(--border-subtle)'
                   }`,
-                  boxShadow: state === 'engaged' ? '0 0 18px rgba(111, 168, 220, 0.18)' : 'none',
+                  boxShadow: state === 'engaged' ? '0 0 18px rgba(var(--gold-rgb), 0.18)' : 'none',
                   transition: 'border-color 300ms ease, box-shadow 300ms ease',
                 }}
               >
@@ -609,7 +609,7 @@ export default function SalesOrderForm({ onAllDone }) {
           <span
             className="absolute -inset-3 rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(111, 168, 220, 0.28) 0%, transparent 65%)',
+              background: 'radial-gradient(circle, rgba(var(--gold-rgb), 0.28) 0%, transparent 65%)',
               filter: 'blur(6px)',
             }}
           />
@@ -635,7 +635,7 @@ export default function SalesOrderForm({ onAllDone }) {
             height="17"
             viewBox="0 0 24 24"
             className="relative"
-            style={{ filter: 'drop-shadow(0 0 8px rgba(111, 168, 220, 0.6))' }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(var(--gold-rgb), 0.6))' }}
           >
             <path
               d="M5.5 3.2l12.8 7.4-5.6 1.4-3.2 5z"
@@ -650,7 +650,7 @@ export default function SalesOrderForm({ onAllDone }) {
             style={{
               background: 'var(--gold)',
               color: 'var(--bg-primary)',
-              boxShadow: '0 0 12px rgba(111, 168, 220, 0.4)',
+              boxShadow: '0 0 12px rgba(var(--gold-rgb), 0.4)',
             }}
           >
             AI Operator

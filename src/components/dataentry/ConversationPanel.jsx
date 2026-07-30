@@ -39,7 +39,7 @@ function SparkleAvatar() {
       className="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full"
       aria-hidden="true"
       style={{
-        background: 'rgba(111, 168, 220, 0.12)',
+        background: 'rgba(var(--gold-rgb), 0.12)',
         border: '1px solid var(--border)',
       }}
     >
@@ -131,7 +131,7 @@ export default function ConversationPanel({ onProgress, onPhase }) {
           <div
             className="rounded-2xl rounded-tl-md px-4 py-3.5 text-[13.5px] leading-relaxed"
             style={{
-              background: 'rgba(111, 168, 220, 0.07)',
+              background: 'rgba(var(--gold-rgb), 0.07)',
               border: '1px solid var(--border)',
               color: 'var(--text-secondary)',
             }}
@@ -208,8 +208,8 @@ export default function ConversationPanel({ onProgress, onPhase }) {
               background: 'var(--gold)',
               boxShadow:
                 phase === 'ready'
-                  ? '0 0 24px rgba(111, 168, 220, 0.65)'
-                  : '0 0 16px rgba(111, 168, 220, 0.35)',
+                  ? '0 0 24px rgba(var(--gold-rgb), 0.65)'
+                  : '0 0 16px rgba(var(--gold-rgb), 0.35)',
               transition: 'box-shadow 600ms ease',
             }}
           >

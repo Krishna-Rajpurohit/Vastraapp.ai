@@ -24,23 +24,6 @@ function AnimatedCounter({ target, delay, suffix = '' }) {
   return <span>{value.toLocaleString()}{suffix}</span>
 }
 
-function ProgressBar({ percent, delay }) {
-  return (
-    <div
-      className="w-full h-1 rounded-full overflow-hidden"
-      style={{ background: 'rgba(42, 91, 150,0.1)' }}
-    >
-      <motion.div
-        className="h-full rounded-full"
-        style={{ background: 'linear-gradient(90deg, var(--gold), #4A7FC0)' }}
-        initial={{ width: '0%' }}
-        animate={{ width: `${percent}%` }}
-        transition={{ duration: 1.5, delay, ease: EASE }}
-      />
-    </div>
-  )
-}
-
 function MiniSparkline({ delay }) {
   const points = '0,12 4,8 8,10 12,4 16,7 20,3 24,6 28,2 32,5'
   return (
@@ -102,7 +85,6 @@ function ActivityIndicator({ activity, onlineDelay }) {
     case 'progress':
       return (
         <div className="mt-2 space-y-1">
-          <ProgressBar percent={activity.percent} delay={d} />
           <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
             {activity.label}
           </span>
@@ -247,7 +229,7 @@ export default function AIAgentCard({ agent, index, onHoverStart, onHoverEnd, il
           color: 'var(--gold)',
         }}
       >
-        <agent.Icon />
+        <img src={agent.icon} alt="" className="w-5 h-5 object-contain" aria-hidden="true" />
       </div>
 
       {/* Title */}

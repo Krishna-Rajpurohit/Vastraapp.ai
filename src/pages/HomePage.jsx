@@ -5,11 +5,15 @@ import DataEntrySection from '../sections/DataEntrySection'
 import CallingAgentSection from '../sections/CallingAgentSection'
 import ImageSearchSection from '../sections/ImageSearchSection'
 import SmartBusinessPlanningSection from '../sections/SmartBusinessPlanningSection'
+import FinalConversionSection from '../sections/FinalConversionSection'
 import Footer from '../components/Footer'
+import WorkforceNavigator from '../components/navigation/WorkforceNavigator'
 
 // Continuous scrolling landing page — each AI feature appears as its own
 // section immediately after Hero, in the AI Workforce order the hero panel
-// scrolls to.
+// scrolls to. WorkforceNavigator is fixed-positioned chrome (not a section),
+// mounted here so it only ever appears on this page, where all six of its
+// section ids actually exist.
 export default function HomePage() {
   return (
     <>
@@ -20,7 +24,9 @@ export default function HomePage() {
       <CallingAgentSection />
       <ImageSearchSection />
       <SmartBusinessPlanningSection />
+      <FinalConversionSection />
       <Footer />
+      <WorkforceNavigator />
     </>
   )
 }

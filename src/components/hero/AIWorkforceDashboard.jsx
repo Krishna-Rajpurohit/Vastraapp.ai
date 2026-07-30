@@ -1,62 +1,21 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import AIAgentCard from './AIAgentCard'
+import misIcon from '../../../assets/icons_agents_first_page_webp/ai-mis-assistant.webp'
+import dataEntryIcon from '../../../assets/icons_agents_first_page_webp/ai-data-entry-operator.webp'
+import photoshootIcon from '../../../assets/icons_agents_first_page_webp/ai-photoshoot.webp'
+import callingIcon from '../../../assets/icons_agents_first_page_webp/ai-calling-agent.webp'
+import planningIcon from '../../../assets/icons_agents_first_page_webp/smart-buisness-planning.webp'
+import imageSearchIcon from '../../../assets/icons_agents_first_page_webp/ai-image-search.webp'
 
 const EASE = [0.16, 1, 0.3, 1]
-
-const MISIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="2.5" />
-    <polyline points="7,16 10.5,11.5 13.5,14.5 17.5,8.5" />
-  </svg>
-)
-
-const DataEntryIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="2.5" />
-    <line x1="3" y1="9" x2="21" y2="9" />
-    <line x1="3" y1="15" x2="21" y2="15" />
-    <line x1="9" y1="9" x2="9" y2="21" />
-  </svg>
-)
-
-const PhotoshootIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
-    <circle cx="12" cy="13" r="4" />
-  </svg>
-)
-
-const CallingIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.13 12.7a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-  </svg>
-)
-
-const PlanningIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="17 1 21 5 17 9" />
-    <path d="M3 11V9a4 4 0 014-4h14" />
-    <polyline points="7 23 3 19 7 15" />
-    <path d="M21 13v2a4 4 0 01-4 4H3" />
-  </svg>
-)
-
-const ImageSearchIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="14" height="14" rx="2" />
-    <path d="M2 10l3.5-3 3 3 2.5-2.5 3 3" />
-    <circle cx="19.5" cy="19.5" r="3" />
-    <line x1="22" y1="22" x2="20.5" y2="20.5" />
-  </svg>
-)
 
 const AGENTS = [
   {
     id: 'mis',
     title: 'AI MIS Assistant',
     description: 'Real-time business intelligence, on demand',
-    Icon: MISIcon,
+    icon: misIcon,
     activity: { type: 'sparkline', count: 1284, label: 'reports' },
     scrollTo: 'ai-mis-assistant',
   },
@@ -64,7 +23,7 @@ const AGENTS = [
     id: 'data-entry',
     title: 'AI Data Entry Operator',
     description: 'Automated cataloging and inventory sync',
-    Icon: DataEntryIcon,
+    icon: dataEntryIcon,
     activity: { type: 'progress', percent: 78, label: 'Processing 840 SKUs...' },
     scrollTo: 'ai-data-entry-operator',
   },
@@ -72,7 +31,7 @@ const AGENTS = [
     id: 'photoshoot',
     title: 'AI Photoshoot',
     description: 'Professional product imagery at scale',
-    Icon: PhotoshootIcon,
+    icon: photoshootIcon,
     activity: { type: 'progress', percent: 45, label: '12 / 28 images rendered' },
     scrollTo: 'ai-model-photoshoot',
   },
@@ -80,7 +39,7 @@ const AGENTS = [
     id: 'calling',
     title: 'AI Calling Agent',
     description: 'Intelligent outbound and follow-up calls',
-    Icon: CallingIcon,
+    icon: callingIcon,
     activity: { type: 'counter', count: 24, label: 'calls today' },
     scrollTo: 'ai-calling-agent',
   },
@@ -88,7 +47,7 @@ const AGENTS = [
     id: 'planning',
     title: 'Smart Business Planning',
     description: 'Repeat workflows regenerated in seconds',
-    Icon: PlanningIcon,
+    icon: planningIcon,
     activity: { type: 'sparkline', count: 147, label: 'workflows' },
     scrollTo: 'smart-business-planning',
   },
@@ -96,7 +55,7 @@ const AGENTS = [
     id: 'image-search',
     title: 'AI Image Search',
     description: 'Visual search across your entire catalogue',
-    Icon: ImageSearchIcon,
+    icon: imageSearchIcon,
     activity: { type: 'progress', percent: 92, label: 'Indexing 2,400 images' },
     scrollTo: 'ai-image-search',
   },
@@ -166,7 +125,7 @@ export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminate
               className="text-[14px] font-semibold"
               style={{ color: 'var(--text-primary)' }}
             >
-              6 Agents Deployed
+              Multiple Agents Deployed
             </h2>
           </div>
           <div

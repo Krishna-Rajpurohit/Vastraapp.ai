@@ -14,15 +14,17 @@ const VIEWPORT = { once: true, margin: '-100px' }
    1.95 the title materializes out of that energy
    2.2  supporting copy settles
    2.45 cards follow — then the whole system idles. */
+// Same choreography as before, just compressed to half the wait — the
+// section was firing its title/cards too late after scrolling into view.
 const T = {
   glow: 0,
-  grid: 0.3,
-  draw: 0.5,
-  nodes: 1.3,
-  converge: 1.7,
-  title: 1.95,
-  copy: 2.2,
-  cards: 2.45,
+  grid: 0.15,
+  draw: 0.25,
+  nodes: 0.65,
+  converge: 0.85,
+  title: 0.98,
+  copy: 1.1,
+  cards: 1.23,
 }
 
 const STROKE = {
@@ -360,17 +362,17 @@ export default function SmartBusinessPlanningSection() {
               }}
             >
               <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                Your Most Repetitive Work. Automated Forever.
+                Know Today's Priorities. Take the Right Actions. Grow Every Day.
               </p>
               <p>
-                Textile businesses run on repetition — the same orders, delivery
-                plans, job slips and product registrations, day after day. Teach
-                Vastra a workflow{' '}
+                Smart Business Planning acts as your{' '}
                 <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  once
+                  AI Business Manager
                 </span>
-                , and it generates the whole thing in seconds whenever you need
-                it again.
+                , analysing orders, inventory, production, and customer data to
+                generate daily priorities. It recommends what to manufacture,
+                dispatch, restock, and follow up on, helping you make faster
+                decisions and run your business more efficiently.
               </p>
             </motion.div>
           </div>

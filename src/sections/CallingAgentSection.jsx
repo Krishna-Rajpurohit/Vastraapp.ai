@@ -3,20 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
 import SamStage from '../components/calling/SamStage'
 import SamChatPanel from '../components/calling/SamChatPanel'
-import { FEATURES, SAM_AUDIO_SRC, SAM_INTRO } from '../components/calling/callingData'
-import { BOOK_DEMO_HREF } from '../content/contact'
-
-// Cumulative end-fraction of each transcript sentence, weighted by length —
-// sentence i is "current" while audio progress is below SENTENCE_ENDS[i].
-const totalChars = SAM_INTRO.reduce((n, s) => n + s.length, 0)
-const SENTENCE_ENDS = SAM_INTRO.reduce((acc, s) => {
-  acc.push((acc[acc.length - 1] || 0) + s.length / totalChars)
-  return acc
-}, [])
-
-// Fallback pacing if the audio can't play (file missing, autoplay blocked
-// mid-session, etc.) — the transcript still walks through at speech speed.
-const FALLBACK_SENTENCE_MS = 6200
+import { CALL_QUESTIONS, FEATURES } from '../components/calling/callingData'
+import BookDemoButton from '../components/booking/BookDemoButton'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -91,16 +79,15 @@ function CheckIcon({ size = 11, color = 'var(--gold)' }) {
 }
 
 export default function CallingAgentSection() {
-  /* ── "Listen to Sam" narration ──────────────────────────────────────────
-     Plays the real recording, highlights the transcript sentence by
-     sentence in the voice panel, and animates Sam's mouth. Leaving the
-     section (or clicking again) stops and fully resets everything. */
+  /* ── "Ask Sam" playback ─────────────────────────────────────────────────
+     Each question in the panel plays its own recording and animates Sam's
+     mouth. Clicking the playing question — or leaving the section — stops
+     and fully resets everything. */
   const sectionRef = useRef(null)
   const audioRef = useRef(null)
-  const fallbackTimer = useRef(null)
-  const [playing, setPlaying] = useState(false)
-  const [sentenceIdx, setSentenceIdx] = useState(-1)
+  const [playingIdx, setPlayingIdx] = useState(-1)
   const [handlesOpen, setHandlesOpen] = useState(true)
+  const playing = playingIdx >= 0
 
   const stopNarration = useCallback(() => {
     const a = audioRef.current
@@ -108,41 +95,25 @@ export default function CallingAgentSection() {
       a.pause()
       a.currentTime = 0
     }
-    clearInterval(fallbackTimer.current)
-    setPlaying(false)
-    setSentenceIdx(-1)
+    setPlayingIdx(-1)
   }, [])
 
-  const startNarration = () => {
-    if (playing) {
-      stopNarration()
-      return
-    }
+  const askSam = idx => {
+    const wasPlaying = playingIdx
+    stopNarration()
+    if (wasPlaying === idx) return
+
     let a = audioRef.current
     if (!a) {
-      a = new Audio(SAM_AUDIO_SRC)
+      a = new Audio()
       a.preload = 'auto'
-      a.addEventListener('timeupdate', () => {
-        if (!a.duration) return
-        const progress = a.currentTime / a.duration
-        setSentenceIdx(Math.max(0, SENTENCE_ENDS.findIndex(end => progress < end)))
-      })
       a.addEventListener('ended', stopNarration)
       audioRef.current = a
     }
-    a.currentTime = 0
-    setSentenceIdx(0)
-    setPlaying(true)
-    a.play().catch(() => {
-      // No audio — walk the transcript on a clock so the demo still works.
-      let i = 0
-      clearInterval(fallbackTimer.current)
-      fallbackTimer.current = setInterval(() => {
-        i += 1
-        if (i >= SAM_INTRO.length) stopNarration()
-        else setSentenceIdx(i)
-      }, FALLBACK_SENTENCE_MS)
-    })
+    a.src = CALL_QUESTIONS[idx].src
+    setPlayingIdx(idx)
+    // Autoplay is safe here — this runs inside the click handler.
+    a.play().catch(() => setPlayingIdx(-1))
   }
 
   // The audio must never keep playing once the visitor scrolls away.
@@ -193,16 +164,16 @@ export default function CallingAgentSection() {
               style={{ color: 'var(--text-secondary)' }}
             >
               <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                Meet Sam — your team's newest voice.
+                AI-Powered Customer Communication, Available 24×7
               </p>
               <p>
-                Your team doesn't have to spend hours making repetitive
-                business calls. Sam handles them{' '}
+                Engage customers automatically with intelligent AI voice calls.
+                From order confirmations, payment reminders, follow-ups, lead
+                qualification, customer feedback, and promotional campaigns,{' '}
                 <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                  professionally, in a warm human voice
-                </span>
-                , while keeping every conversation organized — feedback noted,
-                follow-ups scheduled, summaries ready.
+                  AI ensures every customer receives timely communication
+                </span>{' '}
+                without increasing your team's workload.
               </p>
             </motion.div>
 
@@ -256,18 +227,41 @@ export default function CallingAgentSection() {
                     style={{ overflow: 'hidden' }}
                     className="w-full flex flex-col gap-2.5 list-none p-0 m-0 pt-4"
                   >
-                    {FEATURES.map(feature => (
+                    {FEATURES.map((feature, i) => (
                       <motion.li
                         key={feature}
                         variants={handlesItemVariants}
                         className="de-card ca-feature group flex items-center gap-3 rounded-xl px-4 py-3"
                       >
-                        <span
-                          className="ca-feature-icon flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
-                          aria-hidden="true"
-                          style={{ background: 'rgba(42, 91, 150, 0.12)' }}
-                        >
-                          <CheckIcon size={10} />
+                        {/* Timeline node — the existing icon chip is untouched;
+                            a glow ring and a connector down to the next node are
+                            purely additive layers so the chip's own hover
+                            shimmer keeps working exactly as before. */}
+                        <span className="relative flex-shrink-0 w-5 h-5 flex items-center justify-center">
+                          <motion.span
+                            className="ca-node-glow"
+                            aria-hidden="true"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: handlesOpen ? 1 : 0 }}
+                            transition={{ duration: 0.5, delay: handlesOpen ? 0.15 + i * 0.1 : 0, ease: EASE }}
+                          />
+                          <span
+                            className="ca-feature-icon flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
+                            aria-hidden="true"
+                            style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                          >
+                            <CheckIcon size={10} />
+                          </span>
+                          {i < FEATURES.length - 1 && (
+                            <span className="ca-node-connector" aria-hidden="true">
+                              <motion.span
+                                className="ca-node-connector-fill"
+                                initial={{ scaleY: 0 }}
+                                animate={{ scaleY: handlesOpen ? 1 : 0 }}
+                                transition={{ duration: 0.35, delay: handlesOpen ? 0.22 + i * 0.1 : 0, ease: EASE }}
+                              />
+                            </span>
+                          )}
                         </span>
                         <span
                           className="text-[13.5px] font-medium transition-transform duration-300 group-hover:translate-x-[3px]"
@@ -285,13 +279,7 @@ export default function CallingAgentSection() {
             {/* Book Live Demo — the left column's primary action, directly
                 under the capabilities dropdown. */}
             <motion.div variants={fadeUp} className="w-full mt-6">
-              <a href={BOOK_DEMO_HREF} className="btn-primary justify-center">
-                Book Live Demo
-                <svg className="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                </svg>
-              </a>
+              <BookDemoButton className="btn-primary justify-center" />
             </motion.div>
           </motion.div>
 
@@ -321,7 +309,7 @@ export default function CallingAgentSection() {
                 </motion.div>
 
                 <motion.div variants={panelVariants}>
-                  <SamChatPanel playing={playing} onListen={startNarration} />
+                  <SamChatPanel playingIdx={playingIdx} onAsk={askSam} />
                 </motion.div>
               </div>
             </motion.div>
