@@ -239,15 +239,15 @@ function ScreenDemo() {
           <span
             className="ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-full flex-shrink-0"
             style={{
-              background: 'rgba(74, 222, 128, 0.08)',
-              border: '1px solid rgba(74, 222, 128, 0.2)',
+              background: 'rgba(18, 183, 120, 0.08)',
+              border: '1px solid rgba(18, 183, 120, 0.2)',
             }}
           >
             <span
               className="w-1.5 h-1.5 rounded-full active-dot"
-              style={{ background: '#4ADE80' }}
+              style={{ background: '#12B778' }}
             />
-            <span className="text-[10px] font-medium" style={{ color: '#4ADE80' }}>
+            <span className="text-[10px] font-medium" style={{ color: '#12B778' }}>
               AI Online
             </span>
           </span>
@@ -385,8 +385,8 @@ function ScreenDemo() {
               <motion.div
                 className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5"
                 style={{
-                  background: 'rgba(74, 222, 128, 0.08)',
-                  border: '1px solid rgba(74, 222, 128, 0.22)',
+                  background: 'rgba(18, 183, 120, 0.08)',
+                  border: '1px solid rgba(18, 183, 120, 0.22)',
                 }}
                 initial={reduced ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -394,12 +394,12 @@ function ScreenDemo() {
               >
                 <span
                   className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full"
-                  style={{ background: 'rgba(74, 222, 128, 0.14)' }}
+                  style={{ background: 'rgba(18, 183, 120, 0.14)' }}
                 >
-                  <CheckIcon size={12} color="#4ADE80" />
+                  <CheckIcon size={12} color="#12B778" />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold" style={{ color: '#4ADE80' }}>
+                  <span className="block text-[12px] font-semibold" style={{ color: '#12B778' }}>
                     All records created successfully
                   </span>
                   <span className="block text-[10.5px]" style={{ color: 'var(--text-muted)' }}>

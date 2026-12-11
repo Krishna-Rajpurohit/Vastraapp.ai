@@ -248,7 +248,7 @@ export default function CallingAgentSection() {
                           <span
                             className="ca-feature-icon flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full"
                             aria-hidden="true"
-                            style={{ background: 'rgba(42, 91, 150, 0.12)' }}
+                            style={{ background: 'rgba(21, 153, 206, 0.12)' }}
                           >
                             <CheckIcon size={10} />
                           </span>

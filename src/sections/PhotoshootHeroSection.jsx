@@ -164,7 +164,7 @@ function FabricVisual({ phase, onActivate }) {
             className="absolute inset-0 rounded-2xl pointer-events-none z-10"
             style={{
               border: '1.5px solid var(--gold)',
-              boxShadow: '0 0 34px rgba(42, 91, 150,0.35)',
+              boxShadow: '0 0 34px rgba(21, 153, 206,0.35)',
             }}
             initial={{ opacity: 0.65, scale: 1 }}
             animate={{ opacity: 0, scale: 1.12 }}
@@ -189,9 +189,9 @@ function FabricVisual({ phase, onActivate }) {
           onMouseMove={handleTilt}
           onMouseEnter={e => {
             if (!idle) return
-            e.currentTarget.style.borderColor = 'rgba(42, 91, 150,0.45)'
+            e.currentTarget.style.borderColor = 'rgba(21, 153, 206,0.45)'
             e.currentTarget.style.boxShadow =
-              'var(--shadow-lg), 0 0 0 1px rgba(42, 91, 150,0.16), 0 0 44px rgba(42, 91, 150,0.24)'
+              'var(--shadow-lg), 0 0 0 1px rgba(21, 153, 206,0.16), 0 0 44px rgba(21, 153, 206,0.24)'
           }}
           onMouseLeave={e => {
             resetTilt()
@@ -221,7 +221,7 @@ function FabricVisual({ phase, onActivate }) {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(42, 91, 150,0.28) 0%, transparent 65%)',
+                  'radial-gradient(circle, rgba(21, 153, 206,0.28) 0%, transparent 65%)',
               }}
               initial={{ opacity: 0, scale: 0.4 }}
               animate={{ opacity: [0, 1, 0], scale: 1.6 }}
@@ -262,7 +262,7 @@ function FabricVisual({ phase, onActivate }) {
 // from the breathing glow span in the wrapper (same language as the fabric
 // card's idle state), so the attention hands off left → right.
 const REVEAL_GLOW = {
-  borderColor: 'rgba(143, 193, 238, 0.6)',
+  borderColor: 'rgba(127, 204, 236, 0.6)',
 }
 
 // Blueprint construction lines drawn while the AI composes the shot —
@@ -310,9 +310,9 @@ function ModelVisual({ phase }) {
           transition={{ duration: 0.35, ease: EASE }}
           onMouseEnter={e => {
             if (!revealed) return
-            e.currentTarget.style.borderColor = 'rgba(143, 193, 238, 0.8)'
+            e.currentTarget.style.borderColor = 'rgba(127, 204, 236, 0.8)'
             e.currentTarget.style.boxShadow =
-              'var(--shadow-lg), 0 0 0 1.5px rgba(143, 193, 238, 0.6), 0 0 60px rgba(74, 127, 192, 0.5)'
+              'var(--shadow-lg), 0 0 0 1.5px rgba(127, 204, 236, 0.6), 0 0 60px rgba(21, 153, 206, 0.5)'
           }}
           onMouseLeave={e => {
             e.currentTarget.style.borderColor = revealed
@@ -371,7 +371,7 @@ function ModelVisual({ phase }) {
                 <motion.path
                   key={d}
                   d={d}
-                  stroke="rgba(74, 127, 192, 0.4)"
+                  stroke="rgba(21, 153, 206, 0.4)"
                   strokeWidth="1"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: [0, 0.75, 0.45] }}
@@ -422,7 +422,7 @@ function ModelVisual({ phase }) {
               className="absolute inset-x-0 h-24 pointer-events-none"
               style={{
                 background:
-                  'linear-gradient(180deg, transparent, rgba(42, 91, 150,0.18), transparent)',
+                  'linear-gradient(180deg, transparent, rgba(21, 153, 206,0.18), transparent)',
               }}
               initial={{ top: '-20%', opacity: 0 }}
               animate={{ top: '108%', opacity: [0, 1, 1, 0] }}

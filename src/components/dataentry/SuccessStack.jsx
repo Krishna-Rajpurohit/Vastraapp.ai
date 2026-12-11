@@ -114,11 +114,11 @@ function DocRow({ doc, index, expanded, onToggle }) {
           className="flex-shrink-0 flex items-center justify-center w-[18px] h-[18px] rounded-full"
           aria-hidden="true"
           style={{
-            background: 'rgba(74, 222, 128, 0.12)',
-            border: '1px solid rgba(74, 222, 128, 0.35)',
+            background: 'rgba(18, 183, 120, 0.12)',
+            border: '1px solid rgba(18, 183, 120, 0.35)',
           }}
         >
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#12B778" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </span>
@@ -204,8 +204,8 @@ export default function SuccessStack({ onInspect }) {
       <motion.div
         className="relative rounded-2xl p-5 mb-4 overflow-hidden"
         style={{
-          background: 'rgba(74, 222, 128, 0.07)',
-          border: '1px solid rgba(74, 222, 128, 0.25)',
+          background: 'rgba(18, 183, 120, 0.07)',
+          border: '1px solid rgba(18, 183, 120, 0.25)',
         }}
         initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -216,7 +216,7 @@ export default function SuccessStack({ onInspect }) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse at 50% 0%, rgba(74, 222, 128, 0.12) 0%, transparent 60%)',
+              'radial-gradient(ellipse at 50% 0%, rgba(18, 183, 120, 0.12) 0%, transparent 60%)',
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 1, 0.55] }}
@@ -228,12 +228,12 @@ export default function SuccessStack({ onInspect }) {
           <span
             className="relative flex-shrink-0 flex items-center justify-center w-[30px] h-[30px] rounded-full"
             style={{
-              background: 'rgba(74, 222, 128, 0.14)',
-              border: '1px solid rgba(74, 222, 128, 0.4)',
+              background: 'rgba(18, 183, 120, 0.14)',
+              border: '1px solid rgba(18, 183, 120, 0.4)',
             }}
             aria-hidden="true"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#12B778" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
               <motion.path
                 d="M20 6L9 17l-5-5"
                 initial={{ pathLength: 0 }}
@@ -243,7 +243,7 @@ export default function SuccessStack({ onInspect }) {
             </svg>
             <motion.span
               className="absolute -inset-1 rounded-full pointer-events-none"
-              style={{ border: '1.5px solid rgba(74, 222, 128, 0.6)' }}
+              style={{ border: '1.5px solid rgba(18, 183, 120, 0.6)' }}
               initial={{ opacity: 0.6, scale: 1 }}
               animate={{ opacity: 0, scale: 1.9 }}
               transition={{ duration: 0.9, delay: 0.55, ease: 'easeOut' }}
@@ -266,7 +266,7 @@ export default function SuccessStack({ onInspect }) {
         <div
           className="relative h-px my-4"
           aria-hidden="true"
-          style={{ background: 'rgba(74, 222, 128, 0.15)' }}
+          style={{ background: 'rgba(18, 183, 120, 0.15)' }}
         />
 
         <div className="relative flex items-end justify-between gap-3">

@@ -1,19 +1,13 @@
 import { motion } from 'framer-motion'
 import { useActiveSection } from '../../utilities/useActiveSection'
 import { smoothScrollToSection } from '../../utilities/smoothScroll'
+import { FEATURES } from '../../content/features'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Same six feature sections as the Hero's AI Workforce panel (see
+// Same seven feature sections as the Hero's AI Workforce panel (see
 // HeroSection's FEATURE_SECTION_IDS), in page order.
-const NAV_ITEMS = [
-  { id: 'ai-model-photoshoot', label: 'AI Photoshoot' },
-  { id: 'ai-mis-assistant', label: 'AI MIS Assistant' },
-  { id: 'ai-data-entry-operator', label: 'AI Data Entry Operator' },
-  { id: 'ai-calling-agent', label: 'AI Calling Agent' },
-  { id: 'ai-image-search', label: 'AI Image Search' },
-  { id: 'smart-business-planning', label: 'Smart Business Planning' },
-]
+const NAV_ITEMS = FEATURES.map(f => ({ id: f.sectionId, label: f.label }))
 
 const SECTION_IDS = NAV_ITEMS.map(item => item.id)
 
@@ -23,7 +17,7 @@ const SECTION_IDS = NAV_ITEMS.map(item => item.id)
 const ROW_HEIGHT = 36
 const NODE_CENTER = ROW_HEIGHT / 2
 
-// Floating scrollspy for the landing page's six AI Workforce sections —
+// Floating scrollspy for the landing page's seven AI Workforce sections —
 // mirrors HeroSection's useActiveSection usage so the highlighted item
 // always matches the section actually in view, and reuses the same
 // smoothScrollToSection utility as the Hero's agent cards for navigation.

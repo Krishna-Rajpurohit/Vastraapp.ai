@@ -219,7 +219,7 @@ const ConsoleStage = memo(function ConsoleStage({ stage, stageIndex, isActive, i
       {stage.isProgressStage && (
         <div
           className="w-full h-1 rounded-full overflow-hidden"
-          style={{ background: 'rgba(42, 91, 150,0.12)' }}
+          style={{ background: 'rgba(21, 153, 206,0.12)' }}
           role="progressbar"
           aria-valuenow={progress}
           aria-valuemin={0}

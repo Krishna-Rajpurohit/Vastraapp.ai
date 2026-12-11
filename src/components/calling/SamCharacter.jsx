@@ -44,12 +44,12 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
     >
       <defs>
         <linearGradient id="caBody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(42, 91, 150,0.22)" />
-          <stop offset="100%" stopColor="rgba(42, 91, 150,0.05)" />
+          <stop offset="0%" stopColor="rgba(21, 153, 206,0.22)" />
+          <stop offset="100%" stopColor="rgba(21, 153, 206,0.05)" />
         </linearGradient>
         <linearGradient id="caFace" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(42, 91, 150,0.14)" />
-          <stop offset="100%" stopColor="rgba(42, 91, 150,0.04)" />
+          <stop offset="0%" stopColor="rgba(21, 153, 206,0.14)" />
+          <stop offset="100%" stopColor="rgba(21, 153, 206,0.04)" />
         </linearGradient>
       </defs>
 
@@ -73,7 +73,7 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
           strokeLinejoin="round"
         />
         {/* Chest badge — tiny "on call" light */}
-        <circle cx="130" cy="207" r="7" stroke="var(--gold)" strokeWidth="1.5" fill="rgba(42, 91, 150,0.1)" />
+        <circle cx="130" cy="207" r="7" stroke="var(--gold)" strokeWidth="1.5" fill="rgba(21, 153, 206,0.1)" />
         <motion.circle
           cx="130"
           cy="207"
@@ -102,7 +102,7 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
           <path
             d="M 86 90 C 84 54 106 42 130 42 C 154 42 176 54 174 90
                C 172 74 164 65 157 63 C 148 77 112 77 103 63 C 96 65 88 74 86 90 Z"
-            fill="rgba(42, 91, 150,0.3)"
+            fill="rgba(21, 153, 206,0.3)"
             stroke="var(--gold)"
             strokeWidth="1.5"
             strokeLinejoin="round"
@@ -165,7 +165,7 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
             strokeWidth="4.5"
             strokeLinecap="round"
           />
-          <rect x="164" y="80" width="15" height="24" rx="7.5" fill="rgba(42, 91, 150,0.35)" stroke="var(--gold-bright)" strokeWidth="2" />
+          <rect x="164" y="80" width="15" height="24" rx="7.5" fill="rgba(21, 153, 206,0.35)" stroke="var(--gold-bright)" strokeWidth="2" />
           <path
             d="M 171 104 C 171 122 158 129 146 129"
             stroke="var(--gold-bright)"
@@ -186,7 +186,7 @@ export default function SamCharacter({ reduced = false, talking = false, classNa
         <g>
           <path
             d="M 186 198 C 204 190 214 172 217 152"
-            stroke="rgba(42, 91, 150,0.3)"
+            stroke="rgba(21, 153, 206,0.3)"
             strokeWidth="15"
             strokeLinecap="round"
           />

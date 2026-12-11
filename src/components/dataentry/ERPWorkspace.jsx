@@ -91,12 +91,12 @@ function NotificationTicker({ active }) {
             <span
               className="flex items-center justify-center w-[15px] h-[15px] rounded-full flex-shrink-0"
               style={{
-                background: 'rgba(74, 222, 128, 0.12)',
-                border: '1px solid rgba(74, 222, 128, 0.3)',
+                background: 'rgba(18, 183, 120, 0.12)',
+                border: '1px solid rgba(18, 183, 120, 0.3)',
               }}
               aria-hidden="true"
             >
-              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#12B778" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 6L9 17l-5-5" />
               </svg>
             </span>
@@ -209,7 +209,7 @@ export default function ERPWorkspace({
   onInspect,
 }) {
   const chip = done
-    ? { label: 'Updated', color: '#4ADE80', bg: 'rgba(74, 222, 128, 0.08)', border: 'rgba(74, 222, 128, 0.2)' }
+    ? { label: 'Updated', color: '#12B778', bg: 'rgba(18, 183, 120, 0.08)', border: 'rgba(18, 183, 120, 0.2)' }
     : filling
       ? { label: 'AI Operating', color: 'var(--gold)', bg: 'rgba(var(--gold-rgb), 0.08)', border: 'var(--border)' }
       : absorbing

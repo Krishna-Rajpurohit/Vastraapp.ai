@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import PhotoshootHeroSection from '../sections/PhotoshootHeroSection'
 import FeatureDetails from '../components/FeatureDetails'
+import Footer from '../components/Footer'
 import { PHOTOSHOOT_FAQ } from '../seo/seoConfig'
 
 // The dedicated AI Model Photoshoot landing page: the showcase section as its
@@ -37,6 +38,7 @@ export default function PhotoshootPage() {
         demo={{ href: '/ai-model-photoshoot/studio', label: 'Try the Live Studio' }}
         crossLink={{ to: '/ai-mis-assistant', label: 'Next: AI MIS Assistant' }}
       />
+      <Footer />
     </motion.div>
   )
 }

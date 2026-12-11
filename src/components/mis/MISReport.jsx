@@ -52,7 +52,7 @@ export default function MISReport({ onComplete }) {
           className="absolute -inset-10 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(42, 91, 150, 0.28) 0%, transparent 65%)',
+              'radial-gradient(ellipse at center, rgba(21, 153, 206, 0.28) 0%, transparent 65%)',
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: done ? [0, 1, 0.45] : 0 }}

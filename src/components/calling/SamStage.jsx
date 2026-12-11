@@ -110,7 +110,7 @@ function CallCard({ phase, scenario, seconds }) {
     >
       {/* Header row — who + status + timer */}
       <div className="flex items-center gap-2.5">
-        <span className="relative flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full" style={{ background: 'rgba(42, 91, 150,0.12)', color: 'var(--gold)' }}>
+        <span className="relative flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full" style={{ background: 'rgba(21, 153, 206,0.12)', color: 'var(--gold)' }}>
           <PhoneIcon size={13} />
           {phase === RING && (
             <>
@@ -123,7 +123,7 @@ function CallCard({ phase, scenario, seconds }) {
           <p className="text-[12px] font-semibold truncate m-0" style={{ color: 'var(--text-primary)' }}>
             {scenario.customer}
           </p>
-          <p className="text-[10px] m-0" style={{ color: phase === LOGGED ? '#4ADE80' : 'var(--text-muted)' }}>
+          <p className="text-[10px] m-0" style={{ color: phase === LOGGED ? '#12B778' : 'var(--text-muted)' }}>
             {phase === RING ? 'Calling…' : phase === LOGGED ? 'Call completed' : 'On call'}
           </p>
         </div>
@@ -138,12 +138,12 @@ function CallCard({ phase, scenario, seconds }) {
         {phase === LOGGED && (
           <motion.span
             className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full"
-            style={{ background: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.3)' }}
+            style={{ background: 'rgba(18, 183, 120,0.12)', border: '1px solid rgba(18, 183, 120,0.3)' }}
             initial={{ scale: 0.4, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            <CheckIcon size={11} color="#4ADE80" />
+            <CheckIcon size={11} color="#12B778" />
           </motion.span>
         )}
       </div>
@@ -172,7 +172,7 @@ function CallCard({ phase, scenario, seconds }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            <span className="px-2 py-[3px] rounded-full text-[10px] font-semibold" style={{ color: 'var(--gold)', background: 'rgba(42, 91, 150,0.09)', border: '1px solid var(--border)' }}>
+            <span className="px-2 py-[3px] rounded-full text-[10px] font-semibold" style={{ color: 'var(--gold)', background: 'rgba(21, 153, 206,0.09)', border: '1px solid var(--border)' }}>
               {scenario.outcome}
             </span>
             <span className="px-2 py-[3px] rounded-full text-[10px] font-medium" style={{ color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>
@@ -352,7 +352,7 @@ export default function SamStage({ talking = false }) {
         <motion.span
           key={`pulse-${scenarioIdx}`}
           className="absolute left-1/2 w-[6px] h-[6px] rounded-full -translate-x-1/2 pointer-events-none z-10"
-          style={{ background: 'var(--gold-bright)', boxShadow: '0 0 8px 2px rgba(42, 91, 150,0.5)' }}
+          style={{ background: 'var(--gold-bright)', boxShadow: '0 0 8px 2px rgba(21, 153, 206,0.5)' }}
           animate={{ top: ['46%', '90%'], opacity: [0, 0.9, 0] }}
           transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
         />

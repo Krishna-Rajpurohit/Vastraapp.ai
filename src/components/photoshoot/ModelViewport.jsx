@@ -32,7 +32,7 @@ function PlaceholderShot({ label }) {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(42, 91, 150,0.07) 0%, transparent 62%)',
+            'radial-gradient(ellipse at center, rgba(21, 153, 206,0.07) 0%, transparent 62%)',
         }}
         aria-hidden="true"
       />

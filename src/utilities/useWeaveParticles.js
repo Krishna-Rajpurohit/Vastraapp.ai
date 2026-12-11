@@ -31,8 +31,8 @@ export function useWeaveParticles(canvasRef, active, particleCount) {
     ctx.scale(dpr, dpr)
 
     const styles = getComputedStyle(canvas)
-    const gold = styles.getPropertyValue('--gold').trim() || '#2A5B96'
-    const silver = styles.getPropertyValue('--silver').trim() || '#A8A29C'
+    const gold = styles.getPropertyValue('--gold').trim() || '#1180B0'
+    const silver = styles.getPropertyValue('--silver').trim() || '#A3AEB6'
 
     const particles = Array.from({ length: particleCount }, () => spawnParticle(rect, gold, silver))
 

@@ -58,12 +58,12 @@ function VerifiedBadge() {
       <span
         className="flex items-center justify-center w-[18px] h-[18px] rounded-full"
         style={{
-          background: 'rgba(74, 222, 128, 0.12)',
-          border: '1px solid rgba(74, 222, 128, 0.35)',
+          background: 'rgba(18, 183, 120, 0.12)',
+          border: '1px solid rgba(18, 183, 120, 0.35)',
         }}
         aria-hidden="true"
       >
-        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#12B778" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
           <motion.path
             d="M20 6L9 17l-5-5"
             initial={{ pathLength: 0 }}
@@ -72,7 +72,7 @@ function VerifiedBadge() {
           />
         </svg>
       </span>
-      <span className="text-[10px] font-semibold" style={{ color: '#4ADE80' }}>
+      <span className="text-[10px] font-semibold" style={{ color: '#12B778' }}>
         Verified
       </span>
     </motion.span>
@@ -182,7 +182,7 @@ export default function DocumentCascade({ onDone }) {
                 style={{
                   background: 'var(--bg-secondary)',
                   border: `1px solid ${
-                    isVerified ? 'rgba(74, 222, 128, 0.22)' : 'var(--border-subtle)'
+                    isVerified ? 'rgba(18, 183, 120, 0.22)' : 'var(--border-subtle)'
                   }`,
                   transition: 'border-color 500ms ease',
                 }}

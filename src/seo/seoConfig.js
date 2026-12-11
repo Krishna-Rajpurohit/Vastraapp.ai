@@ -81,6 +81,21 @@ export const MIS_FAQ = [
   },
 ]
 
+export const MCP_FAQ = [
+  {
+    q: 'Which AI assistants does VastraApp MCP work with?',
+    a: 'ChatGPT and Claude. You connect your VastraApp account using MCP and then ask your questions inside the AI chat you already use.',
+  },
+  {
+    q: 'What can I ask about?',
+    a: 'Everyday business questions in simple language — sales orders, design stock availability, pieces in stock, and your top customers.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Call us on 80 87 21 22 23 or visit www.vastraapp.com and our team will help you connect your VastraApp account.',
+  },
+]
+
 const faqPage = faqs => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -105,6 +120,12 @@ export const SEO_CONFIG = {
         name: SITE_NAME,
         url: SITE_ORIGIN,
       },
+      // VastraApp MCP lives as a homepage section (#vastraapp-mcp).
+      service(
+        'VastraApp MCP',
+        'Connects a VastraApp account to ChatGPT or Claude via the Model Context Protocol for conversational textile business insights.'
+      ),
+      faqPage(MCP_FAQ),
     ],
   },
   '/ai-model-photoshoot': {

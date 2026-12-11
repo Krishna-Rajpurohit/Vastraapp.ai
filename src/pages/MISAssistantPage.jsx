@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import MISAssistantSection from '../sections/MISAssistantSection'
 import FeatureDetails from '../components/FeatureDetails'
+import Footer from '../components/Footer'
 import { MIS_FAQ } from '../seo/seoConfig'
 
 // The dedicated AI MIS Assistant landing page: the showcase section as its
@@ -36,6 +37,7 @@ export default function MISAssistantPage() {
         demo={{ href: '/mis-assistant-demo', label: 'Launch the Interactive Demo' }}
         crossLink={{ to: '/ai-model-photoshoot', label: 'Next: AI Model Photoshoot' }}
       />
+      <Footer />
     </motion.div>
   )
 }

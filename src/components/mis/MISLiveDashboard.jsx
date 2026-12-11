@@ -217,9 +217,9 @@ export default function MISLiveDashboard() {
         <div className="relative flex items-center justify-between mb-3.5" aria-hidden="true">
           <div className="flex items-center gap-2.5">
             <span className="flex gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(42, 91, 150,0.5)' }} />
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(42, 91, 150,0.3)' }} />
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(42, 91, 150,0.18)' }} />
+              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(21, 153, 206,0.5)' }} />
+              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(21, 153, 206,0.3)' }} />
+              <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(21, 153, 206,0.18)' }} />
             </span>
             <span className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: 'var(--text-muted)' }}>
               Vastra AI · MIS

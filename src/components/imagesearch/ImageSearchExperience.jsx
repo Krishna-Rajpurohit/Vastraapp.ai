@@ -149,7 +149,7 @@ function ScanOverlay() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(42, 91, 150,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(42, 91, 150,0.14) 1px, transparent 1px)',
+            'linear-gradient(rgba(21, 153, 206,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 153, 206,0.14) 1px, transparent 1px)',
           backgroundSize: '22px 22px',
         }}
       />
@@ -175,7 +175,7 @@ function ScanOverlay() {
             left: `${x}%`,
             top: `${y}%`,
             background: 'var(--gold-bright)',
-            boxShadow: '0 0 8px rgba(74, 127, 192,0.9)',
+            boxShadow: '0 0 8px rgba(21, 153, 206,0.9)',
           }}
           initial={{ opacity: 0, scale: 0.4 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -301,7 +301,7 @@ function ResultCard({ productId, match, index }) {
 
         <div className="flex items-center justify-between mt-2">
           <span className="flex items-center gap-1.5 text-[10.5px]" style={{ color: 'var(--text-secondary)' }}>
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#4ADE80' }} />
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#12B778' }} />
             {p.stock} in stock
           </span>
           <span
@@ -309,7 +309,7 @@ function ResultCard({ productId, match, index }) {
             style={{
               color: 'var(--gold)',
               border: '1px solid var(--border)',
-              background: 'rgba(42, 91, 150,0.07)',
+              background: 'rgba(21, 153, 206,0.07)',
             }}
           >
             View Product
@@ -439,7 +439,7 @@ export default function ImageSearchExperience({ onMetrics }) {
           <span
             className="ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-full flex-shrink-0"
             style={{
-              background: 'rgba(42, 91, 150,0.08)',
+              background: 'rgba(21, 153, 206,0.08)',
               border: '1px solid var(--border)',
             }}
           >
@@ -472,7 +472,7 @@ export default function ImageSearchExperience({ onMetrics }) {
               className="relative overflow-hidden rounded-xl h-64 sm:h-[400px]"
               style={{
                 background: 'var(--bg-primary)',
-                border: `1.5px dashed ${uploaded ? 'rgba(42, 91, 150,0.4)' : 'var(--border-subtle)'}`,
+                border: `1.5px dashed ${uploaded ? 'rgba(21, 153, 206,0.4)' : 'var(--border-subtle)'}`,
                 transition: 'border-color 500ms ease',
               }}
             >
@@ -512,7 +512,7 @@ export default function ImageSearchExperience({ onMetrics }) {
                 key={`file-${q.slug}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10.5px] font-medium max-w-full"
                 style={{
-                  background: 'rgba(42, 91, 150,0.08)',
+                  background: 'rgba(21, 153, 206,0.08)',
                   border: '1px solid var(--border)',
                   color: 'var(--text-secondary)',
                 }}
@@ -576,7 +576,7 @@ export default function ImageSearchExperience({ onMetrics }) {
                         ) : current ? (
                           <span
                             className="w-[8px] h-[8px] rounded-full active-dot"
-                            style={{ background: 'var(--gold-bright)', boxShadow: '0 0 8px rgba(74, 127, 192,0.8)' }}
+                            style={{ background: 'var(--gold-bright)', boxShadow: '0 0 8px rgba(21, 153, 206,0.8)' }}
                           />
                         ) : (
                           <span className="w-[6px] h-[6px] rounded-full" style={{ background: 'var(--border)' }} />
@@ -612,7 +612,7 @@ export default function ImageSearchExperience({ onMetrics }) {
                   </span>
                   <span
                     className="text-[10.5px] font-medium px-2.5 py-[4px] rounded-full tabular-nums"
-                    style={{ background: 'rgba(74,222,128,0.08)', border: '1px solid rgba(74,222,128,0.2)', color: '#4ADE80' }}
+                    style={{ background: 'rgba(18, 183, 120,0.08)', border: '1px solid rgba(18, 183, 120,0.2)', color: '#12B778' }}
                   >
                     {CATALOG_SIZE.toLocaleString()} searched · {q.time}
                   </span>
@@ -628,7 +628,7 @@ export default function ImageSearchExperience({ onMetrics }) {
                   <span className="text-[10px] font-semibold tracking-[0.14em] uppercase flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
                     AI Confidence
                   </span>
-                  <span className="flex-1 h-[5px] rounded-full overflow-hidden" style={{ background: 'rgba(42, 91, 150,0.12)' }}>
+                  <span className="flex-1 h-[5px] rounded-full overflow-hidden" style={{ background: 'rgba(21, 153, 206,0.12)' }}>
                     <motion.span
                       className="block h-full rounded-full"
                       style={{ background: 'linear-gradient(90deg, var(--gold), var(--gold-bright))' }}

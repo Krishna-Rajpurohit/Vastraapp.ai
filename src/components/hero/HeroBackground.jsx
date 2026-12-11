@@ -23,6 +23,7 @@ const SPOTLIGHT_POSITIONS = [
   { top: '2%',   right: '-6%' },
   { top: '6%',   right: '8%'  },
   { top: '16%',  right: '-6%' },
+  { top: '-2%',  right: '1%'  },
 ]
 
 export default function HeroBackground({ hoveredCard, parallax }) {
@@ -61,7 +62,7 @@ export default function HeroBackground({ hoveredCard, parallax }) {
         <div
           className="absolute inset-0 bg-glow-breathe"
           style={{
-            background: 'radial-gradient(ellipse 80% 60% at 60% 50%, rgba(42, 91, 150,0.05) 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse 80% 60% at 60% 50%, rgba(21, 153, 206,0.05) 0%, transparent 65%)',
           }}
         />
 

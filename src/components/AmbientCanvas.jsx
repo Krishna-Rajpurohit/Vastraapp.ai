@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 // Hue stays inside the 185°–235° daylight family; adjacent sections differ
 // by ≥ 12°; geometry alternates sides so no two rooms repeat.
 const SECTION_LIGHTS = [
-  { id: 'hero', h: 215, x: 70, y: 18 }, // cool blue, upper-right
+  { id: 'hero', h: 198, x: 70, y: 18 }, // cool blue, upper-right
   { id: 'ai-model-photoshoot', h: 232, x: 22, y: 28 }, // lavender softbox, upper-left
   { id: 'ai-mis-assistant', h: 210, x: 50, y: 12 }, // ice-blue skylight, high center
   { id: 'ai-data-entry-operator', h: 220, x: 25, y: 78 }, // silver-blue desk light, low-left

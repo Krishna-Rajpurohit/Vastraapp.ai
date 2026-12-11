@@ -7,8 +7,8 @@ const PhotoshootIntro = memo(function PhotoshootIntro() {
       <div
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium tracking-wide mb-5"
         style={{
-          background: 'rgba(42, 91, 150,0.1)',
-          border: '1px solid rgba(42, 91, 150,0.25)',
+          background: 'rgba(21, 153, 206,0.1)',
+          border: '1px solid rgba(21, 153, 206,0.25)',
           color: 'var(--gold)',
         }}
       >

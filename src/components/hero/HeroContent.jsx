@@ -31,8 +31,8 @@ export default function HeroContent({ onWatchFeatures }) {
         <div
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium tracking-wide"
           style={{
-            background: 'rgba(42, 91, 150,0.1)',
-            border: '1px solid rgba(42, 91, 150,0.25)',
+            background: 'rgba(21, 153, 206,0.1)',
+            border: '1px solid rgba(21, 153, 206,0.25)',
             color: 'var(--gold)',
           }}
         >
@@ -71,7 +71,7 @@ export default function HeroContent({ onWatchFeatures }) {
         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
         transition={{ duration: 0.7, delay: 1.9, ease: EASE }}
       >
-        Six AI Specialists. One Textile Business. Always Working.
+        Seven AI Specialists. One Textile Business. Always Working.
       </motion.p>
 
       {/* Description */}

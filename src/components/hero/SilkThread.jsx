@@ -43,15 +43,15 @@ export default function SilkThread({ parallax }) {
       >
         <defs>
           <linearGradient id="silk" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C8A96A" stopOpacity="0" />
-            <stop offset="8%" stopColor="#C8A96A" stopOpacity="0.7" />
-            <stop offset="50%" stopColor="#3786D4" />
-            <stop offset="92%" stopColor="#C8A96A" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#C8A96A" stopOpacity="0" />
+            <stop offset="0%" stopColor="#F39200" stopOpacity="0" />
+            <stop offset="8%" stopColor="#F39200" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#1599CE" />
+            <stop offset="92%" stopColor="#F39200" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#F39200" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="silk-branch" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#3786D4" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#C8A96A" stopOpacity="0.15" />
+            <stop offset="0%" stopColor="#1599CE" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#F39200" stopOpacity="0.15" />
           </linearGradient>
           <filter id="glow">
             <feGaussianBlur stdDeviation="6" result="b" />
@@ -140,7 +140,7 @@ export default function SilkThread({ parallax }) {
           <g key={i}>
             <motion.path
               d={b.d}
-              stroke="#C8A96A"
+              stroke="#F39200"
               strokeWidth="4"
               strokeLinecap="round"
               opacity={0.12}
@@ -166,7 +166,7 @@ export default function SilkThread({ parallax }) {
           <g key={`ep-${i}`}>
             <motion.circle
               cx={cx} cy={cy} r="8"
-              fill="#C8A96A"
+              fill="#F39200"
               filter="url(#dot-glow)"
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 0.3, scale: 1 }}
@@ -178,7 +178,7 @@ export default function SilkThread({ parallax }) {
             />
             <motion.circle
               cx={cx} cy={cy} r="3"
-              fill="#3786D4"
+              fill="#1599CE"
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 0.8, scale: 1 }}
               transition={{
@@ -195,7 +195,7 @@ export default function SilkThread({ parallax }) {
         {/* Hub node at branch origin */}
         <motion.circle
           cx="730" cy="370" r="4"
-          fill="#3786D4"
+          fill="#1599CE"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: [0, 1, 0.6], scale: [0, 1.5, 1] }}
           transition={{ duration: 0.8, delay: THREAD_DUR, ease: 'easeOut' }}
@@ -203,7 +203,7 @@ export default function SilkThread({ parallax }) {
         <motion.circle
           cx="730" cy="370" r="12"
           fill="none"
-          stroke="#C8A96A"
+          stroke="#F39200"
           strokeWidth="1"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: [0, 0.4, 0.15], scale: [0, 1.8, 2.2] }}

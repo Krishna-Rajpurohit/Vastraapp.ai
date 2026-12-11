@@ -137,7 +137,7 @@ const GalleryCard = memo(function GalleryCard({
       {/* Image well — fixed aspect ratio prevents layout shift (frontend-blueprint §6) */}
       <div
         className="relative flex items-center justify-center w-full aspect-[4/5] overflow-hidden"
-        style={{ background: 'rgba(42, 91, 150,0.06)' }}
+        style={{ background: 'rgba(21, 153, 206,0.06)' }}
       >
         {showImage ? (
           <img

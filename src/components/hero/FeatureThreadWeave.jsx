@@ -38,10 +38,10 @@ export default function FeatureThreadWeave({ active, origin, target, weaveId }) 
         >
           <defs>
             <linearGradient id="weaveThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#C8A96A" stopOpacity="0" />
-              <stop offset="14%" stopColor="#3786D4" stopOpacity="0.85" />
+              <stop offset="0%" stopColor="#F39200" stopOpacity="0" />
+              <stop offset="14%" stopColor="#1599CE" stopOpacity="0.85" />
               <stop offset="55%" stopColor="#F0DFA0" />
-              <stop offset="100%" stopColor="#4A7FC0" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#1599CE" stopOpacity="0.95" />
             </linearGradient>
             <filter id="weaveGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
               <feGaussianBlur stdDeviation="5" result="b" />
@@ -94,7 +94,7 @@ export default function FeatureThreadWeave({ active, origin, target, weaveId }) 
           {/* traveling glowing head — the thread "knows where it's going" */}
           <motion.circle
             r="4.5"
-            fill="#C0DBF5"
+            fill="#BFE4F4"
             filter="url(#weaveGlowFilter)"
             initial={{ opacity: 0 }}
             animate={{
@@ -110,7 +110,7 @@ export default function FeatureThreadWeave({ active, origin, target, weaveId }) 
             cx={target.x}
             cy={target.y}
             r="6"
-            fill="#3786D4"
+            fill="#1599CE"
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: [0, 0.7, 0], scale: [0, 2.2, 2.8] }}
             transition={{ duration: 0.5, delay: THREAD_DURATION, ease: 'easeOut' }}

@@ -7,20 +7,9 @@ import SilkThread from '../components/hero/SilkThread'
 import ScrollIndicator from '../components/hero/ScrollIndicator'
 import FeatureThreadWeave, { THREAD_DURATION } from '../components/hero/FeatureThreadWeave'
 import { useActiveSection } from '../utilities/useActiveSection'
+import { FEATURE_SECTION_IDS } from '../content/features'
 
 const SPRING = { stiffness: 40, damping: 22, mass: 0.6 }
-
-// Feature section ids the AI Workforce cards scroll to — one per agent, in
-// the intended page order. Ids without a section on the page yet are simply
-// never reported active (and their cards stay non-interactive).
-const FEATURE_SECTION_IDS = [
-  'ai-model-photoshoot',
-  'ai-mis-assistant',
-  'ai-data-entry-operator',
-  'ai-calling-agent',
-  'ai-image-search',
-  'smart-business-planning',
-]
 
 // Golden-thread weave timing (Task 2): thread travel, then a staggered
 // card-by-card illumination on the AI Workforce panel, then settle. Kept in

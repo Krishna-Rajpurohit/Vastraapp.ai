@@ -516,15 +516,15 @@ export default function SalesOrderForm({ onAllDone }) {
         <span
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium"
           style={{
-            border: `1px solid ${finished ? 'rgba(74, 222, 128, 0.25)' : 'var(--border)'}`,
-            background: finished ? 'rgba(74, 222, 128, 0.08)' : 'rgba(var(--gold-rgb), 0.08)',
-            color: finished ? '#4ADE80' : 'var(--gold)',
+            border: `1px solid ${finished ? 'rgba(18, 183, 120, 0.25)' : 'var(--border)'}`,
+            background: finished ? 'rgba(18, 183, 120, 0.08)' : 'rgba(var(--gold-rgb), 0.08)',
+            color: finished ? '#12B778' : 'var(--gold)',
           }}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full${finished ? '' : ' active-dot'}`}
             aria-hidden="true"
-            style={{ background: finished ? '#4ADE80' : 'var(--gold)' }}
+            style={{ background: finished ? '#12B778' : 'var(--gold)' }}
           />
           {finished ? 'Created' : 'AI filling…'}
         </span>

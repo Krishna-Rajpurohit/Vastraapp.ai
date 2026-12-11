@@ -55,7 +55,7 @@ const FabricSwatch = memo(function FabricSwatch({ fabric, isActive, onSelect, di
           border: '1px solid var(--border)',
           // Active ring only — drop shadows belong to the AI Studio card, not
           // the controls inside it.
-          boxShadow: isActive ? '0 0 0 1px rgba(42, 91, 150,0.18)' : 'none',
+          boxShadow: isActive ? '0 0 0 1px rgba(21, 153, 206,0.18)' : 'none',
           transition: `border-color ${DURATION_QUICK}ms ${EASE_PREMIUM}, box-shadow ${DURATION_QUICK}ms ${EASE_PREMIUM}`,
           opacity: disabled && !isActive ? 0.5 : 1,
           cursor: disabled ? 'not-allowed' : 'pointer',
@@ -65,7 +65,7 @@ const FabricSwatch = memo(function FabricSwatch({ fabric, isActive, onSelect, di
         disabled={disabled}
         onClick={disabled ? undefined : () => onSelect(fabric.id)}
         onMouseEnter={disabled ? undefined : e => {
-          e.currentTarget.style.borderColor = 'rgba(42, 91, 150,0.38)'
+          e.currentTarget.style.borderColor = 'rgba(21, 153, 206,0.38)'
         }}
         onMouseLeave={disabled ? undefined : e => {
           e.currentTarget.style.borderColor = 'var(--border)'
@@ -85,7 +85,7 @@ const FabricSwatch = memo(function FabricSwatch({ fabric, isActive, onSelect, di
         {/* soft border illumination ring, separate from the active selection ring */}
         <span
           className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ boxShadow: 'inset 0 0 0 1px rgba(42, 91, 150,0.45), 0 0 20px rgba(42, 91, 150,0.16)' }}
+          style={{ boxShadow: 'inset 0 0 0 1px rgba(21, 153, 206,0.45), 0 0 20px rgba(21, 153, 206,0.16)' }}
           aria-hidden="true"
         />
 
@@ -101,7 +101,7 @@ const FabricSwatch = memo(function FabricSwatch({ fabric, isActive, onSelect, di
 
         <span
           className="relative flex items-center justify-center w-full aspect-square rounded-xl overflow-hidden"
-          style={{ background: 'rgba(42, 91, 150,0.08)' }}
+          style={{ background: 'rgba(21, 153, 206,0.08)' }}
         >
           {showThumb ? (
             <img

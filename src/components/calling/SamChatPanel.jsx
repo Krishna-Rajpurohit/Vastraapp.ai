@@ -46,10 +46,10 @@ export default function SamChatPanel({ playingIdx = -1, onAsk }) {
                 className="group w-full flex items-center gap-3 text-left rounded-xl px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-[1px]"
                 style={{
                   background: 'var(--bg-primary)',
-                  border: `1px solid ${active ? 'rgba(42, 91, 150,0.45)' : 'var(--border-subtle)'}`,
+                  border: `1px solid ${active ? 'rgba(21, 153, 206,0.45)' : 'var(--border-subtle)'}`,
                   color: 'var(--text-primary)',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(42, 91, 150,0.45)')}
+                onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(21, 153, 206,0.45)')}
                 onMouseLeave={e => {
                   if (!active) e.currentTarget.style.borderColor = 'var(--border-subtle)'
                 }}
@@ -58,8 +58,8 @@ export default function SamChatPanel({ playingIdx = -1, onAsk }) {
                   className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-semibold"
                   aria-hidden="true"
                   style={{
-                    background: active ? 'var(--gold)' : 'rgba(42, 91, 150,0.12)',
-                    color: active ? '#141210' : 'var(--gold)',
+                    background: active ? 'var(--gold)' : 'rgba(21, 153, 206,0.12)',
+                    color: active ? '#111A22' : 'var(--gold)',
                   }}
                 >
                   {i + 1}

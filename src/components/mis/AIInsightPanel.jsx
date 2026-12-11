@@ -79,7 +79,7 @@ export default function AIInsightPanel({ insight }) {
           variants={block}
           className="misx-reco rounded-2xl p-5"
           style={{
-            background: 'rgba(42, 91, 150, 0.06)',
+            background: 'rgba(21, 153, 206, 0.06)',
             border: '1px solid var(--border)',
             borderLeft: '2px solid var(--gold)',
           }}

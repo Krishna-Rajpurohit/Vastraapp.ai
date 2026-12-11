@@ -163,7 +163,7 @@ function TechnologyCanvas() {
         className="absolute inset-0 bg-glow-breathe"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 42%, rgba(42, 91, 150, 0.11) 0%, rgba(42, 91, 150, 0.045) 45%, transparent 72%)',
+            'radial-gradient(ellipse at 50% 42%, rgba(21, 153, 206, 0.11) 0%, rgba(21, 153, 206, 0.045) 45%, transparent 72%)',
         }}
         variants={{
           hidden: { opacity: 0 },
@@ -277,9 +277,9 @@ function TechnologyCanvas() {
           style={{
             background:
               dir === -1
-                ? 'linear-gradient(90deg, transparent, rgba(143, 193, 238, 0.9))'
-                : 'linear-gradient(270deg, transparent, rgba(143, 193, 238, 0.9))',
-            boxShadow: '0 0 12px rgba(143, 193, 238, 0.55)',
+                ? 'linear-gradient(90deg, transparent, rgba(127, 204, 236, 0.9))'
+                : 'linear-gradient(270deg, transparent, rgba(127, 204, 236, 0.9))',
+            boxShadow: '0 0 12px rgba(127, 204, 236, 0.55)',
           }}
           variants={{
             hidden: { opacity: 0, x: dir * 380 - 75 },
@@ -295,7 +295,7 @@ function TechnologyCanvas() {
         className="absolute top-[24%] left-1/2 -translate-x-1/2 w-[440px] max-w-full h-[190px]"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(143, 193, 238, 0.28) 0%, transparent 65%)',
+            'radial-gradient(ellipse at center, rgba(127, 204, 236, 0.28) 0%, transparent 65%)',
         }}
         variants={{
           hidden: { opacity: 0 },

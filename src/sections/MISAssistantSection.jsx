@@ -268,7 +268,7 @@ function AskAnythingCard() {
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(90deg, rgba(42, 91, 150, 0.4), rgba(42, 91, 150, 0.12) 55%, transparent)',
+              'linear-gradient(90deg, rgba(21, 153, 206, 0.4), rgba(21, 153, 206, 0.12) 55%, transparent)',
           }}
           variants={{
             collapsed: { scaleX: 0, opacity: 0 },

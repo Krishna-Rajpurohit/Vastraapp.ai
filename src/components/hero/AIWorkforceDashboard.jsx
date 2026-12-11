@@ -7,62 +7,38 @@ import photoshootIcon from '../../../assets/icons_agents_first_page_webp/ai-phot
 import callingIcon from '../../../assets/icons_agents_first_page_webp/ai-calling-agent.webp'
 import planningIcon from '../../../assets/icons_agents_first_page_webp/smart-buisness-planning.webp'
 import imageSearchIcon from '../../../assets/icons_agents_first_page_webp/ai-image-search.webp'
+import mcpIcon from '../../../assets/icons_agents_first_page_webp/vastraapp-mcp.svg'
 
 const EASE = [0.16, 1, 0.3, 1]
 
+// Orbit order, clockwise from the top. VastraApp MCP (last) is the hub.
+// `short` is the label inside the round button; `title` stays the full name.
 const AGENTS = [
-  {
-    id: 'mis',
-    title: 'AI MIS Assistant',
-    description: 'Real-time business intelligence, on demand',
-    icon: misIcon,
-    activity: { type: 'sparkline', count: 1284, label: 'reports' },
-    scrollTo: 'ai-mis-assistant',
-  },
-  {
-    id: 'data-entry',
-    title: 'AI Data Entry Operator',
-    description: 'Automated cataloging and inventory sync',
-    icon: dataEntryIcon,
-    activity: { type: 'progress', percent: 78, label: 'Processing 840 SKUs...' },
-    scrollTo: 'ai-data-entry-operator',
-  },
-  {
-    id: 'photoshoot',
-    title: 'AI Photoshoot',
-    description: 'Professional product imagery at scale',
-    icon: photoshootIcon,
-    activity: { type: 'progress', percent: 45, label: '12 / 28 images rendered' },
-    scrollTo: 'ai-model-photoshoot',
-  },
-  {
-    id: 'calling',
-    title: 'AI Calling Agent',
-    description: 'Intelligent outbound and follow-up calls',
-    icon: callingIcon,
-    activity: { type: 'counter', count: 24, label: 'calls today' },
-    scrollTo: 'ai-calling-agent',
-  },
-  {
-    id: 'planning',
-    title: 'Smart Business Planning',
-    description: 'Repeat workflows regenerated in seconds',
-    icon: planningIcon,
-    activity: { type: 'sparkline', count: 147, label: 'workflows' },
-    scrollTo: 'smart-business-planning',
-  },
-  {
-    id: 'image-search',
-    title: 'AI Image Search',
-    description: 'Visual search across your entire catalogue',
-    icon: imageSearchIcon,
-    activity: { type: 'progress', percent: 92, label: 'Indexing 2,400 images' },
-    scrollTo: 'ai-image-search',
-  },
+  { id: 'photoshoot', title: 'AI Model Photoshoot', short: 'Model Photoshoot', description: 'Professional product imagery at scale', icon: photoshootIcon, scrollTo: 'ai-model-photoshoot' },
+  { id: 'mis', title: 'AI MIS Assistant', short: 'MIS Assistant', description: 'Real-time business intelligence, on demand', icon: misIcon, scrollTo: 'ai-mis-assistant' },
+  { id: 'data-entry', title: 'AI Data Entry Operator', short: 'Data Entry Operator', description: 'Automated cataloging and inventory sync', icon: dataEntryIcon, scrollTo: 'ai-data-entry-operator' },
+  { id: 'calling', title: 'AI Calling Agent', short: 'Calling Agent', description: 'Intelligent outbound and follow-up calls', icon: callingIcon, scrollTo: 'ai-calling-agent' },
+  { id: 'image-search', title: 'AI Image Search', short: 'Image Search', description: 'Visual search across your entire catalogue', icon: imageSearchIcon, scrollTo: 'ai-image-search' },
+  { id: 'planning', title: 'Smart Business Planning', short: 'Business Planning', description: 'Repeat workflows regenerated in seconds', icon: planningIcon, scrollTo: 'smart-business-planning' },
+  { id: 'mcp', title: 'VastraApp MCP', short: 'VastraApp MCP', description: 'Business insights inside ChatGPT and Claude', icon: mcpIcon, scrollTo: 'vastraapp-mcp' },
 ]
+
+// Orbit geometry, in % of the square orbit box: six buttons 60° apart on a
+// circle of radius R around the centre. At sm+ the chord between neighbours
+// (= R) is ~185px against a 112px button, so nothing overlaps.
+const R = 36
+const POS = AGENTS.map((_, i) => {
+  if (i === 6) return [50, 50]
+  const a = ((-90 + i * 60) * Math.PI) / 180
+  return [50 + R * Math.cos(a), 50 + R * Math.sin(a)]
+})
+// Below sm the orbit becomes a 3 · 1 · 3 grid: MCP alone in the middle row.
+const DOM_ORDER = [0, 1, 2, 6, 3, 4, 5]
+const MOBILE_SLOT = { 6: 'col-start-2', 3: 'col-start-1' }
 
 export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminateSignal, activeSection }) {
   const [onlineCount, setOnlineCount] = useState(0)
+  const [hovered, setHovered] = useState(null)
 
   useEffect(() => {
     const timers = AGENTS.map((_, i) => {
@@ -101,7 +77,7 @@ export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminate
             key={`panel-glow-${illuminateSignal}`}
             className="absolute -inset-px rounded-3xl pointer-events-none"
             style={{
-              boxShadow: '0 0 0 1px rgba(42, 91, 150,0.45), 0 0 46px rgba(42, 91, 150,0.28)',
+              boxShadow: '0 0 0 1px rgba(21, 153, 206,0.45), 0 0 46px rgba(21, 153, 206,0.28)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 0] }}
@@ -132,10 +108,10 @@ export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminate
             className="flex items-center gap-2 px-3 py-1.5 rounded-full"
             style={{
               background: onlineCount > 0
-                ? 'rgba(74,222,128,0.08)'
-                : 'rgba(42, 91, 150,0.08)',
+                ? 'rgba(18, 183, 120,0.08)'
+                : 'rgba(21, 153, 206,0.08)',
               border: onlineCount > 0
-                ? '1px solid rgba(74,222,128,0.2)'
+                ? '1px solid rgba(18, 183, 120,0.2)'
                 : '1px solid var(--border)',
               transition: 'all 400ms ease',
             }}
@@ -143,33 +119,72 @@ export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminate
             <span
               className="w-1.5 h-1.5 rounded-full"
               style={{
-                background: onlineCount > 0 ? '#4ADE80' : 'var(--text-muted)',
+                background: onlineCount > 0 ? '#12B778' : 'var(--text-muted)',
                 animation: onlineCount > 0 ? 'dotPulse 2.5s ease-in-out infinite' : 'none',
               }}
             />
             <span
               className="text-[11px] font-medium"
-              style={{ color: onlineCount > 0 ? '#4ADE80' : 'var(--text-muted)' }}
+              style={{ color: onlineCount > 0 ? '#0E8A5A' : 'var(--text-muted)' }}
             >
               {onlineCount} Online
             </span>
           </div>
         </div>
 
-        {/* Cards grid — 3-up rows; the top row reads slightly more prominent */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {AGENTS.map((agent, i) => (
-            <AIAgentCard
-              key={agent.id}
-              agent={agent}
-              index={i}
-              prominent={i < 3}
-              active={Boolean(agent.scrollTo) && agent.scrollTo === activeSection}
-              illuminateSignal={illuminateSignal}
-              onHoverStart={() => onCardHover?.(i)}
-              onHoverEnd={() => onCardHover?.(null)}
-            />
-          ))}
+        {/* Orbit — six specialists around VastraApp MCP. Buttons stay fixed;
+            only the orbit ring, spokes and particles animate. */}
+        <div className="relative grid grid-cols-3 gap-x-2 gap-y-4 justify-items-center py-2 sm:block sm:aspect-square sm:py-0">
+          <svg
+            className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="orbit-hub-glow">
+                <stop offset="0%" stopColor="#1599CE" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#1599CE" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <circle className="orbit-hub-glow" cx="50" cy="50" r="22" fill="url(#orbit-hub-glow)" />
+            <circle className="eco-line" cx="50" cy="50" r={R} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <circle className="orbit-ring" cx="50" cy="50" r={R} pathLength="100" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            {POS.slice(0, 6).map(([x, y], i) => (
+              <line
+                key={i}
+                className="eco-spoke"
+                x1={x} y1={y} x2="50" y2="50"
+                strokeWidth="1.2"
+                vectorEffect="non-scaling-stroke"
+                data-active={hovered === i || AGENTS[i].scrollTo === activeSection || undefined}
+              />
+            ))}
+            <g className="orbit-particles">
+              <circle cx="50" cy={50 - R} r="0.9" fill="#1599CE" />
+              <circle cx={50 + R} cy="50" r="0.7" fill="#12B778" />
+              <circle cx="50" cy={50 + R} r="0.9" fill="#1599CE" />
+              <circle cx={50 - R} cy="50" r="0.7" fill="#F39200" />
+            </g>
+          </svg>
+          {DOM_ORDER.map(i => {
+            const agent = AGENTS[i]
+            return (
+              <div
+                key={agent.id}
+                className={`${MOBILE_SLOT[i] ?? ''} sm:absolute sm:left-[var(--ox)] sm:top-[var(--oy)] sm:-translate-x-1/2 sm:-translate-y-1/2`}
+                style={{ '--ox': `${POS[i][0]}%`, '--oy': `${POS[i][1]}%` }}
+              >
+                <AIAgentCard
+                  agent={agent}
+                  index={i}
+                  active={agent.scrollTo === activeSection}
+                  illuminateSignal={illuminateSignal}
+                  onHoverStart={() => { setHovered(i); onCardHover?.(i) }}
+                  onHoverEnd={() => { setHovered(null); onCardHover?.(null) }}
+                />
+              </div>
+            )
+          })}
         </div>
       </div>
 
@@ -178,7 +193,7 @@ export default function AIWorkforceDashboard({ onCardHover, panelRef, illuminate
         className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-12 pointer-events-none dashboard-glow-breathe"
         style={{
           background:
-            'radial-gradient(ellipse, rgba(42, 91, 150,0.12) 0%, transparent 70%)',
+            'radial-gradient(ellipse, rgba(21, 153, 206,0.12) 0%, transparent 70%)',
           filter: 'blur(8px)',
         }}
       />

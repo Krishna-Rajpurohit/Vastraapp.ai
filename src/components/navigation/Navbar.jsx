@@ -4,17 +4,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { smoothScrollToSection } from '../../utilities/smoothScroll'
 import { useActiveSection } from '../../utilities/useActiveSection'
 import { BOOK_DEMO_HREF, BOOK_DEMO_PHONE_DISPLAY } from '../../content/contact'
-
-// Every AI Workforce section on the landing page, in page order — drives
-// the scrollspy highlight for the workforce nav items.
-const WORKFORCE_SECTION_IDS = [
-  'ai-model-photoshoot',
-  'ai-mis-assistant',
-  'ai-data-entry-operator',
-  'ai-calling-agent',
-  'ai-image-search',
-  'smart-business-planning',
-]
+// Every AI Workforce section on the landing page (all seven, incl. VastraApp
+// MCP), in page order — drives the "AI Workforce" scrollspy highlight.
+import { FEATURE_SECTION_IDS as WORKFORCE_SECTION_IDS } from '../../content/features'
 
 // Home is a router link: from any other page (including the demo tab) it
 // lands on the landing page; when already there it smooth-scrolls to the top.

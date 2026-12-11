@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { FEATURES } from '../content/features'
 import AIEmployeeTitle from '../components/AIEmployeeTitle'
 import BookDemoButton from '../components/booking/BookDemoButton'
 import { BOOK_DEMO_HREF, BOOK_DEMO_PHONE_DISPLAY } from '../content/contact'
@@ -6,16 +7,7 @@ import { BOOK_DEMO_HREF, BOOK_DEMO_PHONE_DISPLAY } from '../content/contact'
 const EASE = [0.16, 1, 0.3, 1]
 const VIEWPORT = { once: true, margin: '-100px' }
 
-// The six specialists, in the page's own scroll order. One believable,
-// specific line each — no superlatives (Task 6).
-const TEAM = [
-  { name: 'AI Model Photoshoot', gain: 'Catalog-ready model shots from a fabric photo' },
-  { name: 'AI MIS Assistant', gain: 'Plain-language answers from your business data' },
-  { name: 'AI Data Entry Operator', gain: 'Spoken orders become complete ERP records' },
-  { name: 'AI Calling Agent', gain: 'Routine business calls, handled and logged' },
-  { name: 'AI Image Search', gain: 'Find lookalikes inside your own catalog' },
-  { name: 'Smart Business Planning', gain: 'Repeat workflows, generated on demand' },
-]
+// The seven specialists, in the page's own scroll order (src/content/features.js).
 
 const container = {
   hidden: {},
@@ -52,7 +44,7 @@ export default function FinalConversionSection() {
 
         <AIEmployeeTitle
           standalone
-          line1="Six specialists."
+          line1="Seven specialists."
           gold="One team."
           className="mb-6"
         />
@@ -67,18 +59,18 @@ export default function FinalConversionSection() {
           hours. See it run on your own catalog and workflows.
         </motion.p>
 
-        {/* The six, gathered */}
+        {/* The seven, gathered — the last card centres under the 2/3-col grids */}
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-14">
-          {TEAM.map(member => (
+          {FEATURES.map((member, i) => (
             <motion.div
-              key={member.name}
+              key={member.label}
               variants={fadeUp}
-              className="mis-feature-card relative overflow-hidden rounded-2xl p-5 text-left flex flex-col gap-1.5"
+              className={`${i === FEATURES.length - 1 ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-7px)] lg:col-span-1 lg:col-start-2 lg:w-auto ' : ''}mis-feature-card relative overflow-hidden rounded-2xl p-5 text-left flex flex-col gap-1.5`}
             >
               <div className="flex items-center gap-2.5">
                 <span className="misx-bullet" aria-hidden="true" />
                 <span className="text-[14.5px] font-semibold tracking-[-0.01em]" style={{ color: 'var(--text-primary)' }}>
-                  {member.name}
+                  {member.label}
                 </span>
               </div>
               <p className="text-[13px] leading-[1.6] pl-[15px]" style={{ color: 'var(--text-secondary)' }}>

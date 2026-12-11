@@ -217,16 +217,16 @@ export default function DataEntryExperience() {
         <span
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-full flex-shrink-0"
           style={{
-            background: 'rgba(74, 222, 128, 0.08)',
-            border: '1px solid rgba(74, 222, 128, 0.2)',
+            background: 'rgba(18, 183, 120, 0.08)',
+            border: '1px solid rgba(18, 183, 120, 0.2)',
           }}
         >
           <span
             className="w-1.5 h-1.5 rounded-full active-dot"
             aria-hidden="true"
-            style={{ background: '#4ADE80' }}
+            style={{ background: '#12B778' }}
           />
-          <span className="text-[10px] font-medium" style={{ color: '#4ADE80' }}>
+          <span className="text-[10px] font-medium" style={{ color: '#12B778' }}>
             AI Online
           </span>
         </span>

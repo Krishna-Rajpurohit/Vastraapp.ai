@@ -33,7 +33,7 @@ export default function AISparkle({ children, startDelay = 4 }) {
             >
               <path
                 d="M12 0L13.8 8.2L20 4L15.8 10.2L24 12L15.8 13.8L20 20L13.8 15.8L12 24L10.2 15.8L4 20L8.2 13.8L0 12L8.2 10.2L4 4L10.2 8.2Z"
-                fill="#3786D4"
+                fill="#1599CE"
                 opacity="0.85"
               />
             </motion.svg>

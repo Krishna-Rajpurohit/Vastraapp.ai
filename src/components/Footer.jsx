@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { smoothScrollToSection } from '../utilities/smoothScroll'
+import { FEATURES, linkFor } from '../content/features'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -19,17 +20,10 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.1 } },
 }
 
-// In-page smooth-scroll links to the shipped AI Workforce sections.
-// `href` (when a dedicated page exists) makes the link crawlable — search
-// engines follow the page URL while a click still smooth-scrolls in place.
-const WORKFORCE_LINKS = [
-  { label: 'AI Photoshoot', id: 'ai-model-photoshoot', href: '/ai-model-photoshoot' },
-  { label: 'AI MIS Assistant', id: 'ai-mis-assistant', href: '/ai-mis-assistant' },
-  { label: 'AI Data Entry Operator', id: 'ai-data-entry-operator' },
-  { label: 'AI Calling Agent', id: 'ai-calling-agent' },
-  { label: 'AI Image Search', id: 'ai-image-search' },
-  { label: 'Smart Business Planning', id: 'smart-business-planning' },
-]
+// AI Workforce links come from src/content/features.js. The href is the
+// dedicated page when one exists (crawlable), else /#section. On the landing
+// page a click still smooth-scrolls in place; on any other page (the footer
+// is only rendered on the landing page, but stays safe elsewhere) it navigates and ScrollManager glides to the hash.
 
 // The full-screen interactive experiences — real route links so the demo
 // pages are reachable (for visitors and crawlers) without a section CTA.
@@ -213,7 +207,7 @@ function OrbitRing({ size, duration, reverse = false, dotSize = 7, className = '
             top: -dotSize / 2,
             width: dotSize,
             height: dotSize,
-            background: '#5B9BE6',
+            background: '#1599CE',
             boxShadow: '0 0 10px rgba(91, 155, 230, 0.9)',
           }}
         />
@@ -245,10 +239,10 @@ function SaturnLogo() {
         style={{
           // ponytail: same paint as .btn-glow (Try Live AI Operator button)
           background:
-            'radial-gradient(circle at 32% 28%, rgba(143, 193, 238, 0.25) 0%, transparent 45%), linear-gradient(180deg, #17457c 0%, #0b2a52 100%)',
-          border: '1px solid rgba(111, 168, 220, 0.35)',
+            'radial-gradient(circle at 32% 28%, rgba(127, 204, 236, 0.25) 0%, transparent 45%), linear-gradient(180deg, #17649B 0%, #0F3F63 100%)',
+          border: '1px solid rgba(77, 182, 226, 0.35)',
           boxShadow:
-            '0 10px 30px rgba(42, 91, 150, 0.35), 0 0 26px rgba(74, 127, 192, 0.28), 0 0 60px rgba(74, 127, 192, 0.15), inset 0 0 34px rgba(143, 193, 238, 0.12)',
+            '0 10px 30px rgba(21, 153, 206, 0.35), 0 0 26px rgba(21, 153, 206, 0.28), 0 0 60px rgba(21, 153, 206, 0.15), inset 0 0 34px rgba(127, 204, 236, 0.12)',
         }}
       >
         <motion.img
@@ -271,6 +265,7 @@ function SaturnLogo() {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation()
   return (
     <footer className="relative overflow-hidden" aria-label="Site footer">
       {/* Ambient backdrop — the page's lighting language, dimmed for a
@@ -293,7 +288,7 @@ export default function Footer() {
         aria-hidden="true"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, var(--border) 18%, rgba(42, 91, 150, 0.28) 50%, var(--border) 82%, transparent 100%)',
+            'linear-gradient(90deg, transparent 0%, var(--border) 18%, rgba(21, 153, 206, 0.28) 50%, var(--border) 82%, transparent 100%)',
         }}
       />
 
@@ -345,18 +340,19 @@ export default function Footer() {
           >
             <ColumnTitle>AI Workforce</ColumnTitle>
             <ul className="list-none p-0 m-0 flex flex-col gap-3.5">
-              {WORKFORCE_LINKS.map(link => (
-                <li key={link.id}>
-                  <a
-                    href={link.href ?? `#${link.id}`}
+              {FEATURES.map(feature => (
+                <li key={feature.sectionId}>
+                  <Link
+                    to={linkFor(feature)}
                     className="footer-link text-[14px]"
                     onClick={e => {
+                      if (pathname !== '/') return
                       e.preventDefault()
-                      smoothScrollToSection(link.id)
+                      smoothScrollToSection(feature.sectionId)
                     }}
                   >
-                    {link.label}
-                  </a>
+                    {feature.label}
+                  </Link>
                 </li>
               ))}
             </ul>

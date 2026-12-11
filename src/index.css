@@ -58,73 +58,82 @@
 :root {
   /* Light theme = "paper white under soft daylight" (direction changed
      2026-07-16, atmosphere bible Part III) — surfaces are neutral-cool
-     cinematic paper, never pure white; blue arrives as light: shadows,
+     cinematic paper with white cards (VastraApp brand palette); blue arrives as light: shadows,
      borders, ambient canvas. Recipes and ceilings live in
      documentation/light-theme-atmosphere-bible.md. */
-  --bg-primary: #F6F7F9;
-  --bg-secondary: #F0F2F5;
-  --bg-glass: rgba(252, 253, 255, 0.66);
-  --bg-elevated: #FCFDFE;
-  --text-primary: #0A0908;
-  --text-secondary: #706B63;
-  --text-muted: #9E9890;
-  --gold: #2A5B96;
-  --gold-bright: #4A7FC0;
+  --bg-primary: #F1F6F9;
+  --bg-secondary: #E9F4FA;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-elevated: #FFFFFF;
+  --text-primary: #172B3D;
+  --text-secondary: #5E6E79;
+  --text-muted: #7A8893;
+  /* VastraApp brand palette (vastraapp.com). --gold keeps its historical
+     name as the site-wide accent token: brand blue #1599CE deepened to
+     #1180B0 so it holds 4.4:1 as text on white. --gold-bright is the exact
+     brand blue for light, glows and gradients. */
+  --brand-blue: #1599CE;
+  --brand-deep: #17649B;
+  --brand-orange: #F39200;
+  --brand-green: #12B778;
+  --brand-surface: #E4F3FA;
+  --gold: #1180B0;
+  --gold-bright: #1599CE;
   /* Raw triplets so inline/JSX styles can build theme-correct rgba() glows
      (rgba(var(--gold-rgb), 0.4)) the same way CSS rules do via var(--gold) —
      introduced for the Data Entry experience's per-field/per-state glows,
      which previously hardcoded the dark theme's blue in every theme. */
-  --gold-rgb: 42, 91, 150;
-  --gold-bright-rgb: 74, 127, 192;
-  --silver: #A8A29C;
-  --border: rgba(42, 91, 150, 0.10);
-  --border-subtle: rgba(23, 43, 77, 0.07);
+  --gold-rgb: 17, 128, 176;
+  --gold-bright-rgb: 21, 153, 206;
+  --silver: #A3AEB6;
+  --border: rgba(21, 153, 206, 0.10);
+  --border-subtle: rgba(23, 43, 61, 0.07);
   /* Shadow = skylight keyline + tight contact + cool ambient occlusion.
      Blue-tinted shade reads as air; black reads as dirt. */
   --shadow-sm:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 1px 2px rgba(23, 43, 77, 0.05),
-    0 4px 12px rgba(42, 91, 150, 0.06);
+    0 1px 2px rgba(23, 43, 61, 0.05),
+    0 4px 12px rgba(21, 153, 206, 0.06);
   --shadow-md:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(23, 43, 77, 0.05),
-    0 8px 28px rgba(42, 91, 150, 0.08),
-    0 20px 44px rgba(42, 91, 150, 0.05);
+    0 1px 2px rgba(23, 43, 61, 0.05),
+    0 8px 28px rgba(21, 153, 206, 0.08),
+    0 20px 44px rgba(21, 153, 206, 0.05);
   --shadow-lg:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 2px 4px rgba(23, 43, 77, 0.05),
-    0 16px 44px rgba(42, 91, 150, 0.09),
-    0 36px 80px rgba(42, 91, 150, 0.055);
+    0 2px 4px rgba(23, 43, 61, 0.05),
+    0 16px 44px rgba(21, 153, 206, 0.09),
+    0 36px 80px rgba(21, 153, 206, 0.055);
   --shadow-card:
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 1px 2px rgba(23, 43, 77, 0.05),
-    0 8px 24px rgba(42, 91, 150, 0.07),
-    0 24px 48px rgba(42, 91, 150, 0.045);
+    0 1px 2px rgba(23, 43, 61, 0.05),
+    0 8px 24px rgba(21, 153, 206, 0.07),
+    0 24px 48px rgba(21, 153, 206, 0.045);
   /* Photoshoot studio light — default warm; overridden per environment
      (architecture §7 / ui-design-bible §3) */
-  --studio-light: rgba(42, 91, 150, 0.075);
+  --studio-light: rgba(21, 153, 206, 0.075);
 }
 
 .dark {
-  --bg-primary: #0F0E0C;
-  --bg-secondary: #1C1A17;
-  --bg-glass: rgba(20, 18, 15, 0.78);
-  --bg-elevated: #201E1A;
-  --text-primary: #F5F2EC;
-  --text-secondary: #9E9890;
-  --text-muted: #6B6560;
-  --gold: #6FA8DC;
-  --gold-bright: #8FC1EE;
-  --gold-rgb: 111, 168, 220;
-  --gold-bright-rgb: 143, 193, 238;
-  --silver: #B8B2AA;
-  --border: rgba(111, 168, 220, 0.22);
+  --bg-primary: #0D141B;
+  --bg-secondary: #16212B;
+  --bg-glass: rgba(16, 24, 32, 0.78);
+  --bg-elevated: #1A2631;
+  --text-primary: #EEF4F8;
+  --text-secondary: #9DAAB4;
+  --text-muted: #6E7D88;
+  --gold: #4DB6E2;
+  --gold-bright: #7FCCEC;
+  --gold-rgb: 77, 182, 226;
+  --gold-bright-rgb: 127, 204, 236;
+  --silver: #B3BEC6;
+  --border: rgba(77, 182, 226, 0.22);
   --border-subtle: rgba(255, 255, 255, 0.06);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --studio-light: rgba(111, 168, 220, 0.085);
+  --studio-light: rgba(77, 182, 226, 0.085);
 }
 
 /* ─────────────────────────────────────────────
@@ -167,7 +176,7 @@ body {
     transparent 15%,
     var(--silver) 35%,
     var(--gold) 50%,
-    #C0DBF5 56%,
+    #BFE4F4 56%,
     var(--gold) 62%,
     var(--silver) 72%,
     transparent 82%,
@@ -196,7 +205,7 @@ body {
 }
 
 .logo-wrapper:hover .logo-part {
-  filter: drop-shadow(0 0 6px rgba(42, 91, 150, 0.28));
+  filter: drop-shadow(0 0 6px rgba(21, 153, 206, 0.28));
 }
 
 /* ─────────────────────────────────────────────
@@ -293,7 +302,7 @@ body {
    film-grain dither. Ceilings, hues and rules live in
    documentation/light-theme-atmosphere-bible.md §4/§9/§II·4.
 ───────────────────────────────────────────── */
-@property --amb-h { syntax: '<number>'; inherits: true; initial-value: 215; }
+@property --amb-h { syntax: '<number>'; inherits: true; initial-value: 198; }
 @property --amb-x { syntax: '<number>'; inherits: true; initial-value: 70; }
 @property --amb-y { syntax: '<number>'; inherits: true; initial-value: 18; }
 
@@ -302,7 +311,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  --amb-h: 215;
+  --amb-h: 198;
   --amb-x: 70;
   --amb-y: 18;
 }
@@ -410,9 +419,9 @@ body {
   background: linear-gradient(
     100deg,
     transparent 32%,
-    rgba(111, 168, 220, 0.05) 47%,
-    rgba(143, 193, 238, 0.075) 50%,
-    rgba(111, 168, 220, 0.05) 53%,
+    rgba(77, 182, 226, 0.05) 47%,
+    rgba(127, 204, 236, 0.075) 50%,
+    rgba(77, 182, 226, 0.05) 53%,
     transparent 68%
   );
 }
@@ -442,14 +451,14 @@ body {
   position: absolute;
   width: 55%;
   height: 65%;
-  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.07) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(21, 153, 206, 0.07) 0%, transparent 62%);
   pointer-events: none;
   transition: top 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
               right 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .dark .hero-spotlight {
-  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.09) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(77, 182, 226, 0.09) 0%, transparent 62%);
 }
 
 /* ─────────────────────────────────────────────
@@ -656,8 +665,8 @@ body {
   align-items: center;
   gap: 8px;
   padding: 14px 28px;
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: linear-gradient(135deg, #1388BB 0%, var(--brand-deep) 100%);
+  color: #FFFFFF;
   border: none;
   border-radius: 10px;
   font-size: 15px;
@@ -680,9 +689,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(42, 91, 150, 0.15) 45%,
-    rgba(42, 91, 150, 0.3) 50%,
-    rgba(42, 91, 150, 0.15) 55%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.12) 55%,
     transparent 100%
   );
   transform: translateX(-100%);
@@ -695,7 +704,7 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 0 0 1px var(--gold), 0 12px 32px rgba(42, 91, 150, 0.22);
+  box-shadow: 0 0 0 1px var(--brand-blue), 0 12px 32px rgba(21, 153, 206, 0.28);
 }
 
 .btn-primary:active {
@@ -822,7 +831,7 @@ nav a:hover::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 48%, rgba(10, 9, 8, 0.05) 100%);
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(23, 43, 61, 0.05) 100%);
 }
 
 .dark .photoshoot-vignette {
@@ -852,9 +861,9 @@ nav a:hover::after {
   background: linear-gradient(
     168deg,
     transparent 28%,
-    rgba(111, 168, 220, 0.042) 43%,
-    rgba(143, 193, 238, 0.060) 50%,
-    rgba(111, 168, 220, 0.042) 57%,
+    rgba(77, 182, 226, 0.042) 43%,
+    rgba(127, 204, 236, 0.060) 50%,
+    rgba(77, 182, 226, 0.042) 57%,
     transparent 72%
   );
 }
@@ -895,7 +904,7 @@ nav a:hover::after {
 .photoshoot-mesh-3 {
   position: absolute;
   width: 240px; height: 240px;
-  background: radial-gradient(circle, rgba(42, 91, 150, 0.04) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(21, 153, 206, 0.04) 0%, transparent 68%);
   border-radius: 50%;
   filter: blur(60px);
   pointer-events: none;
@@ -905,7 +914,7 @@ nav a:hover::after {
 }
 
 .dark .photoshoot-mesh-3 {
-  background: radial-gradient(circle, rgba(111, 168, 220, 0.05) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(77, 182, 226, 0.05) 0%, transparent 68%);
 }
 
 /* Reveal bloom — opacity controlled inline (0 → 1 when Revealing/Reviewing)
@@ -937,7 +946,7 @@ nav a:hover::after {
 }
 
 .mis-hero-heading:hover {
-  filter: drop-shadow(0 0 18px rgba(42, 91, 150, 0.28));
+  filter: drop-shadow(0 0 18px rgba(21, 153, 206, 0.28));
 }
 
 .mis-hero-gold {
@@ -955,7 +964,7 @@ nav a:hover::after {
     transparent 15%,
     var(--silver) 35%,
     var(--gold) 50%,
-    #C0DBF5 56%,
+    #BFE4F4 56%,
     var(--gold) 62%,
     var(--silver) 72%,
     transparent 82%,
@@ -997,8 +1006,8 @@ nav a:hover::after {
 
 .mis-feature-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(42, 91, 150, 0.42);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+  border-color: rgba(21, 153, 206, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(21, 153, 206, 0.12);
 }
 
 /* Cursor-following ambient light inside the card (--mx/--my via
@@ -1009,7 +1018,7 @@ nav a:hover::after {
   inset: 0;
   background: radial-gradient(
     220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(74, 127, 192, 0.09),
+    rgba(21, 153, 206, 0.09),
     transparent 70%
   );
   opacity: 0;
@@ -1048,7 +1057,7 @@ nav a:hover::after {
 .dark .mis-feature-card::after {
   background: radial-gradient(
     220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(111, 168, 220, 0.10),
+    rgba(77, 182, 226, 0.10),
     transparent 70%
   );
 }
@@ -1062,15 +1071,15 @@ nav a:hover::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(46% 34% at 30% 12%, rgba(74, 127, 192, 0.05), transparent 70%),
-    radial-gradient(40% 32% at 78% 72%, rgba(42, 91, 150, 0.04), transparent 70%);
+    radial-gradient(46% 34% at 30% 12%, rgba(21, 153, 206, 0.05), transparent 70%),
+    radial-gradient(40% 32% at 78% 72%, rgba(21, 153, 206, 0.04), transparent 70%);
   filter: blur(30px);
 }
 
 .dark .misx-cap-ambient {
   background:
-    radial-gradient(46% 34% at 30% 12%, rgba(111, 168, 220, 0.06), transparent 70%),
-    radial-gradient(40% 32% at 78% 72%, rgba(111, 168, 220, 0.045), transparent 70%);
+    radial-gradient(46% 34% at 30% 12%, rgba(77, 182, 226, 0.06), transparent 70%),
+    radial-gradient(40% 32% at 78% 72%, rgba(77, 182, 226, 0.045), transparent 70%);
 }
 
 /* Icon in a refined glass container — soft blue glow, inner reflection,
@@ -1078,40 +1087,40 @@ nav a:hover::after {
 .misx-icon-chip {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08)),
-    rgba(42, 91, 150, 0.08);
-  border: 1px solid rgba(42, 91, 150, 0.18);
+    rgba(21, 153, 206, 0.08);
+  border: 1px solid rgba(21, 153, 206, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 2px 8px rgba(42, 91, 150, 0.10),
-    0 0 14px rgba(74, 127, 192, 0.10);
+    0 2px 8px rgba(21, 153, 206, 0.10),
+    0 0 14px rgba(21, 153, 206, 0.10);
   transition: border-color 400ms ease, box-shadow 400ms ease;
 }
 
 .mis-feature-card:hover .misx-icon-chip {
-  border-color: rgba(42, 91, 150, 0.32);
+  border-color: rgba(21, 153, 206, 0.32);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 2px 10px rgba(42, 91, 150, 0.14),
-    0 0 22px rgba(74, 127, 192, 0.22);
+    0 2px 10px rgba(21, 153, 206, 0.14),
+    0 0 22px rgba(21, 153, 206, 0.22);
 }
 
 .dark .misx-icon-chip {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    rgba(111, 168, 220, 0.10);
-  border-color: rgba(111, 168, 220, 0.26);
+    rgba(77, 182, 226, 0.10);
+  border-color: rgba(77, 182, 226, 0.26);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.10),
     0 2px 8px rgba(0, 0, 0, 0.3),
-    0 0 14px rgba(111, 168, 220, 0.12);
+    0 0 14px rgba(77, 182, 226, 0.12);
 }
 
 .dark .mis-feature-card:hover .misx-icon-chip {
-  border-color: rgba(111, 168, 220, 0.45);
+  border-color: rgba(77, 182, 226, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 2px 10px rgba(0, 0, 0, 0.3),
-    0 0 22px rgba(111, 168, 220, 0.24);
+    0 0 22px rgba(77, 182, 226, 0.24);
 }
 
 /* Checklist marker — a small point of light rather than a flat dot */
@@ -1120,7 +1129,7 @@ nav a:hover::after {
   height: 5px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 6px rgba(74, 127, 192, 0.55);
+  box-shadow: 0 0 6px rgba(21, 153, 206, 0.55);
 }
 
 /* ── The intelligence core ────────────────────
@@ -1159,22 +1168,22 @@ nav a:hover::after {
   0% {
     transform: scale(1);
     opacity: 0.9;
-    box-shadow: 0 0 12px rgba(74, 127, 192, 0.6), 0 0 26px rgba(74, 127, 192, 0.28);
+    box-shadow: 0 0 12px rgba(21, 153, 206, 0.6), 0 0 26px rgba(21, 153, 206, 0.28);
   }
   10%, 86% {
     transform: scale(0.82);
     opacity: 0.55;
-    box-shadow: 0 0 6px rgba(74, 127, 192, 0.35), 0 0 14px rgba(74, 127, 192, 0.14);
+    box-shadow: 0 0 6px rgba(21, 153, 206, 0.35), 0 0 14px rgba(21, 153, 206, 0.14);
   }
   94% {
     transform: scale(1.12);
     opacity: 1;
-    box-shadow: 0 0 14px rgba(74, 127, 192, 0.7), 0 0 30px rgba(74, 127, 192, 0.32);
+    box-shadow: 0 0 14px rgba(21, 153, 206, 0.7), 0 0 30px rgba(21, 153, 206, 0.32);
   }
   100% {
     transform: scale(1);
     opacity: 0.9;
-    box-shadow: 0 0 12px rgba(74, 127, 192, 0.6), 0 0 26px rgba(74, 127, 192, 0.28);
+    box-shadow: 0 0 12px rgba(21, 153, 206, 0.6), 0 0 26px rgba(21, 153, 206, 0.28);
   }
 }
 
@@ -1202,7 +1211,7 @@ nav a:hover::after {
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--gold-bright));
-  box-shadow: 0 0 8px rgba(74, 127, 192, 0.55);
+  box-shadow: 0 0 8px rgba(21, 153, 206, 0.55);
   opacity: 0;
   animation: misxBeamTravel 7s ease-in-out infinite;
 }
@@ -1260,9 +1269,9 @@ nav a:hover::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(74, 127, 192, 0.5) 26deg,
+    rgba(21, 153, 206, 0.5) 26deg,
     rgba(192, 219, 245, 0.85) 36deg,
-    rgba(74, 127, 192, 0.5) 46deg,
+    rgba(21, 153, 206, 0.5) 46deg,
     transparent 72deg,
     transparent 360deg
   );
@@ -1291,7 +1300,7 @@ nav a:hover::after {
 
 @keyframes misxIconPower {
   0%, 24%   { filter: none; }
-  40%, 55%  { filter: brightness(1.06) drop-shadow(0 0 10px rgba(74, 127, 192, 0.3)); }
+  40%, 55%  { filter: brightness(1.06) drop-shadow(0 0 10px rgba(21, 153, 206, 0.3)); }
   72%, 100% { filter: none; }
 }
 
@@ -1305,17 +1314,17 @@ nav a:hover::after {
 }
 
 .misx-ask-bar[data-active] {
-  border-color: rgba(42, 91, 150, 0.32);
+  border-color: rgba(21, 153, 206, 0.32);
   box-shadow:
-    0 0 0 3px rgba(42, 91, 150, 0.06),
-    0 0 18px rgba(42, 91, 150, 0.10);
+    0 0 0 3px rgba(21, 153, 206, 0.06),
+    0 0 18px rgba(21, 153, 206, 0.10);
 }
 
 .dark .misx-ask-bar[data-active] {
-  border-color: rgba(111, 168, 220, 0.42);
+  border-color: rgba(77, 182, 226, 0.42);
   box-shadow:
-    0 0 0 3px rgba(111, 168, 220, 0.08),
-    0 0 18px rgba(111, 168, 220, 0.14);
+    0 0 0 3px rgba(77, 182, 226, 0.08),
+    0 0 18px rgba(77, 182, 226, 0.14);
 }
 
 /* Soft blue light travelling across the bar while the AI thinks */
@@ -1326,9 +1335,9 @@ nav a:hover::after {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(74, 127, 192, 0.10) 42%,
-    rgba(143, 193, 238, 0.18) 50%,
-    rgba(74, 127, 192, 0.10) 58%,
+    rgba(21, 153, 206, 0.10) 42%,
+    rgba(127, 204, 236, 0.18) 50%,
+    rgba(21, 153, 206, 0.10) 58%,
     transparent 100%
   );
   transform: translateX(-100%);
@@ -1348,24 +1357,24 @@ nav a:hover::after {
   pointer-events: none;
   background: radial-gradient(
     75% 55% at 50% 0%,
-    rgba(74, 127, 192, 0.07),
+    rgba(21, 153, 206, 0.07),
     transparent 70%
   );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 60px rgba(42, 91, 150, 0.05);
+    inset 0 0 60px rgba(21, 153, 206, 0.05);
   animation: psAmbientBreathe 7s ease-in-out infinite;
 }
 
 .dark .misx-inner-light {
   background: radial-gradient(
     75% 55% at 50% 0%,
-    rgba(111, 168, 220, 0.09),
+    rgba(77, 182, 226, 0.09),
     transparent 70%
   );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 0 60px rgba(111, 168, 220, 0.07);
+    inset 0 0 60px rgba(77, 182, 226, 0.07);
 }
 
 /* ── "Ask Your Business Anything" canvas ──────
@@ -1378,14 +1387,14 @@ nav a:hover::after {
   height: 9px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 12px rgba(74, 127, 192, 0.6);
+  box-shadow: 0 0 12px rgba(21, 153, 206, 0.6);
   animation: misxSignalBreathe 3.4s ease-in-out infinite;
 }
 
 /* Quietly listening, never recording — a slow breath, not a blink */
 @keyframes misxSignalBreathe {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(74, 127, 192, 0.4); }
-  50%      { transform: scale(1.15); box-shadow: 0 0 16px rgba(74, 127, 192, 0.7); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(21, 153, 206, 0.4); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 16px rgba(21, 153, 206, 0.7); }
 }
 
 .misx-signal::before {
@@ -1393,12 +1402,12 @@ nav a:hover::after {
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(74, 127, 192, 0.45);
+  border: 1px solid rgba(21, 153, 206, 0.45);
   animation: misxSignalRing 2.6s ease-out infinite;
 }
 
 .dark .misx-signal::before {
-  border-color: rgba(111, 168, 220, 0.5);
+  border-color: rgba(77, 182, 226, 0.5);
 }
 
 @keyframes misxSignalRing {
@@ -1448,7 +1457,7 @@ nav a:hover::after {
     transparent 15%,
     var(--silver) 35%,
     var(--gold) 50%,
-    #C0DBF5 56%,
+    #BFE4F4 56%,
     var(--gold) 62%,
     var(--silver) 72%,
     transparent 82%,
@@ -1469,8 +1478,8 @@ nav a:hover::after {
 }
 
 .dark .mis-feature-card:hover {
-  border-color: rgba(111, 168, 220, 0.45);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+  border-color: rgba(77, 182, 226, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(77, 182, 226, 0.14);
 }
 
 /* Elegant overhead spotlight falling onto the video frame — sways almost
@@ -1482,14 +1491,14 @@ nav a:hover::after {
   transform: translateX(-50%);
   width: 86%;
   height: 64%;
-  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.09) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(21, 153, 206, 0.09) 0%, transparent 62%);
   pointer-events: none;
   will-change: transform;
   animation: misSpotlightSway 32s ease-in-out infinite alternate;
 }
 
 .dark .mis-spotlight {
-  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.12) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(77, 182, 226, 0.12) 0%, transparent 62%);
 }
 
 @keyframes misSpotlightSway {
@@ -1504,7 +1513,7 @@ nav a:hover::after {
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(42, 91, 150, 0.05) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(21, 153, 206, 0.05) 0%, transparent 68%);
   filter: blur(70px);
   top: 8%;
   left: -60px;
@@ -1514,7 +1523,7 @@ nav a:hover::after {
 }
 
 .dark .mis-float-light-1 {
-  background: radial-gradient(circle, rgba(111, 168, 220, 0.06) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(77, 182, 226, 0.06) 0%, transparent 68%);
 }
 
 .mis-float-light-2 {
@@ -1522,7 +1531,7 @@ nav a:hover::after {
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(143, 193, 238, 0.04) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(127, 204, 236, 0.04) 0%, transparent 68%);
   filter: blur(64px);
   bottom: -40px;
   right: -50px;
@@ -1532,7 +1541,7 @@ nav a:hover::after {
 }
 
 .dark .mis-float-light-2 {
-  background: radial-gradient(circle, rgba(143, 193, 238, 0.05) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(127, 204, 236, 0.05) 0%, transparent 68%);
 }
 
 /* Slow drifting light gradient across the stage — calmer sibling of the
@@ -1558,9 +1567,9 @@ nav a:hover::after {
   background: linear-gradient(
     115deg,
     transparent 34%,
-    rgba(111, 168, 220, 0.055) 47%,
-    rgba(143, 193, 238, 0.08) 50%,
-    rgba(111, 168, 220, 0.055) 53%,
+    rgba(77, 182, 226, 0.055) 47%,
+    rgba(127, 204, 236, 0.08) 50%,
+    rgba(77, 182, 226, 0.055) 53%,
     transparent 66%
   );
 }
@@ -1620,7 +1629,7 @@ nav a:hover::after {
   border-radius: 24px;
   padding: 1.5px;
   overflow: hidden;
-  background: rgba(42, 91, 150, 0.28);
+  background: rgba(21, 153, 206, 0.28);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -1632,7 +1641,7 @@ nav a:hover::after {
 .dark .de-border-ring,
 .dark .ais-border-ring,
 .dark .ps-border-ring {
-  background: rgba(111, 168, 220, 0.30);
+  background: rgba(77, 182, 226, 0.30);
 }
 
 .mis-border-ring::before,
@@ -1648,9 +1657,9 @@ nav a:hover::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(42, 91, 150, 0.5) 52deg,
+    rgba(21, 153, 206, 0.5) 52deg,
     rgba(192, 219, 245, 0.95) 70deg,
-    rgba(42, 91, 150, 0.5) 88deg,
+    rgba(21, 153, 206, 0.5) 88deg,
     transparent 140deg,
     transparent 360deg
   );
@@ -1666,8 +1675,8 @@ nav a:hover::after {
 
 /* Soft gold glow breathing around the frame */
 @keyframes misFrameBreathe {
-  0%, 100% { box-shadow: 0 16px 44px rgba(0, 0, 0, 0.10), 0 0 30px rgba(42, 91, 150, 0.10); }
-  50%      { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 54px rgba(42, 91, 150, 0.20); }
+  0%, 100% { box-shadow: 0 16px 44px rgba(0, 0, 0, 0.10), 0 0 30px rgba(21, 153, 206, 0.10); }
+  50%      { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 54px rgba(21, 153, 206, 0.20); }
 }
 
 /* ─────────────────────────────────────────────
@@ -1677,23 +1686,23 @@ nav a:hover::after {
 ───────────────────────────────────────────── */
 
 /* Chart color roles — categorical slots validated with the dataviz six
-   checks against both surfaces (light #FAFAF8 / dark #1C1A17): lightness
+   checks against both surfaces (light #FAFAF8 / dark #16212B): lightness
    band, chroma floor, CVD ΔE ≥ 12, ≥3:1 mark contrast. Slot 1 is the
    brand's sapphire family stepped dark enough to work as a data mark; the
-   brand blue itself (#2A5B96) stays reserved for chrome, never data. Slot 3
+   brand blue itself (#1180B0) stays reserved for chrome, never data. Slot 3
    reuses the former brand-gold hue (now unreserved, since gold is no longer
    the site accent) rather than sitting on a second blue that would compete
    with the new brand color. */
 :root {
-  --misx-s1: #0F5CA8;
-  --misx-s2: #00836A;
-  --misx-s3: #A8760F;
+  --misx-s1: #1180B0;
+  --misx-s2: #0E9A64;
+  --misx-s3: #C97A00;
   --misx-s4: #BA4A2E;
-  --misx-good: #1E7B34;
+  --misx-good: #0E8A5A;
   --misx-bad: #B3402F;
-  --misx-warn: #8A6116;
-  --misx-grid: rgba(10, 9, 8, 0.06);
-  --misx-axis: rgba(10, 9, 8, 0.16);
+  --misx-warn: #B86E00;
+  --misx-grid: rgba(23, 43, 61, 0.06);
+  --misx-axis: rgba(23, 43, 61, 0.16);
   /* Sequential sapphire ramp, low → high magnitude (heatmaps) */
   --misx-seq-1: #C8DDF1;
   --misx-seq-2: #A0C2E3;
@@ -1706,13 +1715,13 @@ nav a:hover::after {
 }
 
 .dark {
-  --misx-s1: #3379BE;
-  --misx-s2: #25A38C;
-  --misx-s3: #BE8A33;
+  --misx-s1: #4DB6E2;
+  --misx-s2: #12B778;
+  --misx-s3: #F39200;
   --misx-s4: #CC6B47;
-  --misx-good: #53B96E;
+  --misx-good: #12B778;
   --misx-bad: #E0785C;
-  --misx-warn: #D9A94E;
+  --misx-warn: #F3A73A;
   --misx-grid: rgba(255, 255, 255, 0.06);
   --misx-axis: rgba(255, 255, 255, 0.16);
   /* Dark ramp flips its anchor — low magnitude recedes toward the surface */
@@ -1765,13 +1774,13 @@ nav a:hover::after {
 .misx-chip:hover {
   transform: translateY(-2px);
   color: var(--text-primary);
-  border-color: rgba(42, 91, 150, 0.45);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07), 0 0 20px rgba(42, 91, 150, 0.12);
+  border-color: rgba(21, 153, 206, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07), 0 0 20px rgba(21, 153, 206, 0.12);
 }
 
 .dark .misx-chip:hover {
-  border-color: rgba(111, 168, 220, 0.5);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 24px rgba(111, 168, 220, 0.14);
+  border-color: rgba(77, 182, 226, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 24px rgba(77, 182, 226, 0.14);
 }
 
 .misx-chip:hover::after {
@@ -1791,8 +1800,8 @@ nav a:hover::after {
   background:
     radial-gradient(circle at 34% 28%, #D4E6F8 0%, var(--gold-bright) 26%, var(--gold) 52%, rgba(46, 100, 154, 0.9) 100%);
   box-shadow:
-    0 0 44px rgba(42, 91, 150, 0.5),
-    0 0 130px rgba(42, 91, 150, 0.28),
+    0 0 44px rgba(21, 153, 206, 0.5),
+    0 0 130px rgba(21, 153, 206, 0.28),
     inset 0 0 26px rgba(255, 255, 255, 0.38),
     inset -10px -14px 34px rgba(28, 59, 90, 0.35);
   animation: misxOrbPulse 1.5s ease-in-out infinite;
@@ -1800,8 +1809,8 @@ nav a:hover::after {
 
 .dark .misx-orb {
   box-shadow:
-    0 0 54px rgba(111, 168, 220, 0.55),
-    0 0 150px rgba(111, 168, 220, 0.3),
+    0 0 54px rgba(77, 182, 226, 0.55),
+    0 0 150px rgba(77, 182, 226, 0.3),
     inset 0 0 26px rgba(255, 255, 255, 0.3),
     inset -10px -14px 34px rgba(14, 32, 50, 0.55);
 }
@@ -1819,9 +1828,9 @@ nav a:hover::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(42, 91, 150, 0.22) 80deg,
+    rgba(21, 153, 206, 0.22) 80deg,
     rgba(192, 219, 245, 0.4) 120deg,
-    rgba(42, 91, 150, 0.22) 160deg,
+    rgba(21, 153, 206, 0.22) 160deg,
     transparent 240deg,
     transparent 360deg
   );
@@ -1846,7 +1855,7 @@ nav a:hover::after {
   margin: -2.5px 0 0 -2.5px;
   border-radius: 50%;
   background: var(--gold-bright);
-  box-shadow: 0 0 8px rgba(74, 127, 192, 0.9);
+  box-shadow: 0 0 8px rgba(21, 153, 206, 0.9);
   animation: misxParticleOrbit var(--d, 2.4s) linear infinite;
   animation-delay: var(--delay, 0s);
   pointer-events: none;
@@ -1881,24 +1890,24 @@ nav a:hover::after {
 
 .misx-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(42, 91, 150, 0.42);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+  border-color: rgba(21, 153, 206, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(21, 153, 206, 0.12);
 }
 
 .dark .misx-card:hover {
-  border-color: rgba(111, 168, 220, 0.45);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+  border-color: rgba(77, 182, 226, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(77, 182, 226, 0.14);
 }
 
 /* Applied to a chart card while its linked KPI is hovered */
 .misx-card-linked {
-  border-color: rgba(42, 91, 150, 0.55);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 34px rgba(42, 91, 150, 0.2);
+  border-color: rgba(21, 153, 206, 0.55);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 34px rgba(21, 153, 206, 0.2);
 }
 
 .dark .misx-card-linked {
-  border-color: rgba(111, 168, 220, 0.6);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 38px rgba(111, 168, 220, 0.24);
+  border-color: rgba(77, 182, 226, 0.6);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 38px rgba(77, 182, 226, 0.24);
 }
 
 /* Recommendation rows glow softly on hover (Scene 4 microinteraction) */
@@ -1907,8 +1916,8 @@ nav a:hover::after {
 }
 
 .misx-reco:hover {
-  border-color: rgba(42, 91, 150, 0.45);
-  box-shadow: 0 0 26px rgba(42, 91, 150, 0.16);
+  border-color: rgba(21, 153, 206, 0.45);
+  box-shadow: 0 0 26px rgba(21, 153, 206, 0.16);
 }
 
 /* Subtle perpetual float for the outcome summary card */
@@ -1947,7 +1956,7 @@ nav a:hover::after {
   position: relative;
   overflow: hidden;
   border-radius: 8px;
-  background: rgba(10, 9, 8, 0.05);
+  background: rgba(23, 43, 61, 0.05);
 }
 
 .dark .misx-skel {
@@ -1961,7 +1970,7 @@ nav a:hover::after {
   background: linear-gradient(
     100deg,
     transparent 32%,
-    rgba(42, 91, 150, 0.14) 50%,
+    rgba(21, 153, 206, 0.14) 50%,
     transparent 68%
   );
   transform: translateX(-100%);
@@ -2019,14 +2028,14 @@ nav a:hover::after {
 .de-card:hover,
 .ais-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(42, 91, 150, 0.42);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(42, 91, 150, 0.12);
+  border-color: rgba(21, 153, 206, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09), 0 0 24px rgba(21, 153, 206, 0.12);
 }
 
 .dark .de-card:hover,
 .dark .ais-card:hover {
-  border-color: rgba(111, 168, 220, 0.45);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(111, 168, 220, 0.14);
+  border-color: rgba(77, 182, 226, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(77, 182, 226, 0.14);
 }
 
 /* ── Ambient intelligence system ──────────────
@@ -2054,21 +2063,21 @@ nav a:hover::after {
   width: 72%;
   height: 58%;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(42, 91, 150, 0.06), transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(21, 153, 206, 0.06), transparent 65%);
   filter: blur(40px);
   animation: psAmbientBreathe 9s ease-in-out infinite;
 }
 
 .dark .amb-intel-glow {
-  background: radial-gradient(ellipse at center, rgba(111, 168, 220, 0.08), transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(77, 182, 226, 0.08), transparent 65%);
 }
 
 .amb-intel-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(74, 127, 192, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 127, 192, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(21, 153, 206, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 153, 206, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
   -webkit-mask: radial-gradient(70% 85% at 50% 100%, #000 15%, transparent 72%);
   mask: radial-gradient(70% 85% at 50% 100%, #000 15%, transparent 72%);
@@ -2088,7 +2097,7 @@ nav a:hover::after {
    negative margins (mt-9 = 36px − 16px pad = 20px), so the content sits
    exactly where it did — only the surface materialises around it. */
 /* Faded wash of the same deep navy as the Try Live AI Operator button
-   (btn-glow's #17457c → #0b2a52 fill) — the panel reads as that button's
+   (btn-glow's #17649B → #0F3F63 fill) — the panel reads as that button's
    colour with the volume turned down, not the generic card glass. */
 .de-benefits-panel {
   position: relative;
@@ -2133,8 +2142,8 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent,
-    rgba(42, 91, 150, 0.26) 30%,
-    rgba(42, 91, 150, 0.26) 70%,
+    rgba(21, 153, 206, 0.26) 30%,
+    rgba(21, 153, 206, 0.26) 70%,
     transparent
   );
 }
@@ -2143,8 +2152,8 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent,
-    rgba(111, 168, 220, 0.3) 30%,
-    rgba(111, 168, 220, 0.3) 70%,
+    rgba(77, 182, 226, 0.3) 30%,
+    rgba(77, 182, 226, 0.3) 70%,
     transparent
   );
 }
@@ -2156,7 +2165,7 @@ nav a:hover::after {
   width: 1px;
   height: 14px;
   background: linear-gradient(180deg, transparent, var(--gold-bright));
-  box-shadow: 0 0 6px rgba(74, 127, 192, 0.55);
+  box-shadow: 0 0 6px rgba(21, 153, 206, 0.55);
   animation: deCtaDescend 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
@@ -2173,20 +2182,20 @@ nav a:hover::after {
 .de-card[data-lit],
 .mis-feature-card[data-lit],
 .ais-card[data-lit] {
-  border-color: rgba(74, 127, 192, 0.45);
+  border-color: rgba(21, 153, 206, 0.45);
   box-shadow:
     var(--shadow-card),
-    0 0 22px rgba(42, 91, 150, 0.14);
+    0 0 22px rgba(21, 153, 206, 0.14);
   transition-delay: 450ms;
 }
 
 .dark .de-card[data-lit],
 .dark .mis-feature-card[data-lit],
 .dark .ais-card[data-lit] {
-  border-color: rgba(111, 168, 220, 0.5);
+  border-color: rgba(77, 182, 226, 0.5);
   box-shadow:
     var(--shadow-card),
-    0 0 24px rgba(111, 168, 220, 0.16);
+    0 0 24px rgba(77, 182, 226, 0.16);
 }
 
 /* Application-window frame around the screen recording — breathes the same
@@ -2221,7 +2230,7 @@ nav a:hover::after {
 
 .dark .de-window::after,
 .dark .ais-window::after {
-  background: radial-gradient(ellipse at 50% 28%, rgba(143, 193, 238, 0.10) 0%, transparent 58%);
+  background: radial-gradient(ellipse at 50% 28%, rgba(127, 204, 236, 0.10) 0%, transparent 58%);
 }
 
 .de-window-frame:hover .de-window::after,
@@ -2351,9 +2360,9 @@ nav a:hover::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(111, 168, 220, 0.18) 80deg,
-    rgba(143, 193, 238, 0.34) 120deg,
-    rgba(111, 168, 220, 0.18) 160deg,
+    rgba(77, 182, 226, 0.18) 80deg,
+    rgba(127, 204, 236, 0.34) 120deg,
+    rgba(77, 182, 226, 0.18) 160deg,
     transparent 240deg,
     transparent 360deg
   );
@@ -2373,7 +2382,7 @@ nav a:hover::after {
   margin: -2px 0 0 -2px;
   border-radius: 50%;
   background: var(--gold-bright);
-  box-shadow: 0 0 7px rgba(143, 193, 238, 0.85);
+  box-shadow: 0 0 7px rgba(127, 204, 236, 0.85);
   animation: misxParticleOrbit var(--d, 5.5s) linear infinite;
   animation-delay: var(--delay, 0s);
   pointer-events: none;
@@ -2451,7 +2460,7 @@ nav a:hover::after {
     90deg,
     var(--border-subtle) 0%,
     var(--border-subtle) 38%,
-    rgba(111, 168, 220, 0.16) 50%,
+    rgba(77, 182, 226, 0.16) 50%,
     var(--border-subtle) 62%,
     var(--border-subtle) 100%
   );
@@ -2482,9 +2491,9 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(42, 91, 150, 0.16) 40%,
+    rgba(21, 153, 206, 0.16) 40%,
     rgba(192, 219, 245, 0.42) 50%,
-    rgba(42, 91, 150, 0.16) 60%,
+    rgba(21, 153, 206, 0.16) 60%,
     transparent 100%
   );
   pointer-events: none;
@@ -2496,9 +2505,9 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(111, 168, 220, 0.18) 40%,
+    rgba(77, 182, 226, 0.18) 40%,
     rgba(192, 219, 245, 0.34) 50%,
-    rgba(111, 168, 220, 0.18) 60%,
+    rgba(77, 182, 226, 0.18) 60%,
     transparent 100%
   );
 }
@@ -2553,7 +2562,7 @@ nav a:hover::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #C0DBF5 0%, var(--gold-bright) 45%, var(--gold) 100%);
+  background: linear-gradient(180deg, #BFE4F4 0%, var(--gold-bright) 45%, var(--gold) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2697,7 +2706,7 @@ nav a:hover::after {
   position: absolute;
   inset: -7px;
   border-radius: 50%;
-  border: 1.5px solid rgba(42, 91, 150, 0.35);
+  border: 1.5px solid rgba(21, 153, 206, 0.35);
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease;
   animation: caMicBreathe 3.2s ease-in-out infinite;
   pointer-events: none;
@@ -2705,7 +2714,7 @@ nav a:hover::after {
 
 .ca-mic:hover .ca-mic-ring {
   transform: scale(1.12);
-  border-color: rgba(42, 91, 150, 0.6);
+  border-color: rgba(21, 153, 206, 0.6);
 }
 
 .ca-mic-live .ca-mic-ring {
@@ -2713,8 +2722,8 @@ nav a:hover::after {
 }
 
 @keyframes caMicBreathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(42, 91, 150, 0.14); }
-  50%      { box-shadow: 0 0 18px 4px rgba(42, 91, 150, 0.14); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(21, 153, 206, 0.14); }
+  50%      { box-shadow: 0 0 18px 4px rgba(21, 153, 206, 0.14); }
 }
 
 /* Feature checklist — golden shimmer sweeps the check icon on hover */
@@ -2738,7 +2747,7 @@ nav a:hover::after {
 }
 
 .ca-feature:hover .ca-feature-icon {
-  box-shadow: 0 0 12px rgba(42, 91, 150, 0.35);
+  box-shadow: 0 0 12px rgba(21, 153, 206, 0.35);
 }
 
 .ca-feature:hover .ca-feature-icon::after {
@@ -2753,8 +2762,8 @@ nav a:hover::after {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(143, 193, 238, 0.55), transparent 70%);
-  box-shadow: 0 0 10px rgba(143, 193, 238, 0.45);
+  background: radial-gradient(circle, rgba(127, 204, 236, 0.55), transparent 70%);
+  box-shadow: 0 0 10px rgba(127, 204, 236, 0.45);
   pointer-events: none;
 }
 
@@ -2777,7 +2786,7 @@ nav a:hover::after {
   width: 100%;
   height: 100%;
   transform-origin: top;
-  background: linear-gradient(180deg, var(--gold), rgba(143, 193, 238, 0.6));
+  background: linear-gradient(180deg, var(--gold), rgba(127, 204, 236, 0.6));
 }
 
 /* Floating AI Workforce Navigator — same rail/node/pulse visual language as
@@ -2798,7 +2807,7 @@ nav a:hover::after {
   background: linear-gradient(180deg, var(--gold), var(--gold-bright));
   border-radius: 1px;
   pointer-events: none;
-  box-shadow: 0 0 8px rgba(42, 91, 150, 0.35);
+  box-shadow: 0 0 8px rgba(21, 153, 206, 0.35);
 }
 
 .wfn-node {
@@ -2815,7 +2824,7 @@ nav a:hover::after {
 .wfn-node[data-active] {
   background: var(--gold-bright);
   opacity: 1;
-  box-shadow: 0 0 0 3px rgba(42, 91, 150, 0.18), 0 0 12px rgba(42, 91, 150, 0.5);
+  box-shadow: 0 0 0 3px rgba(21, 153, 206, 0.18), 0 0 12px rgba(21, 153, 206, 0.5);
 }
 
 .wfn-pulse {
@@ -2826,7 +2835,7 @@ nav a:hover::after {
   margin-left: -4px;
   margin-top: -4px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(143, 193, 238, 0.9), transparent 70%);
+  background: radial-gradient(circle, rgba(127, 204, 236, 0.9), transparent 70%);
   pointer-events: none;
 }
 
@@ -2854,10 +2863,10 @@ nav a:hover::after {
 
 @keyframes psGlowBreathe {
   0%, 100% {
-    box-shadow: 0 0 0 1px rgba(143, 193, 238, 0.35), 0 0 30px rgba(74, 127, 192, 0.24);
+    box-shadow: 0 0 0 1px rgba(127, 204, 236, 0.35), 0 0 30px rgba(21, 153, 206, 0.24);
   }
   50% {
-    box-shadow: 0 0 0 1.5px rgba(143, 193, 238, 0.6), 0 0 60px rgba(74, 127, 192, 0.45);
+    box-shadow: 0 0 0 1.5px rgba(127, 204, 236, 0.6), 0 0 60px rgba(21, 153, 206, 0.45);
   }
 }
 
@@ -2866,7 +2875,7 @@ nav a:hover::after {
    as luminous energy. */
 .ps-border-ring {
   border-radius: 16px;
-  background: rgba(74, 127, 192, 0.5);
+  background: rgba(21, 153, 206, 0.5);
 }
 
 /* Very subtle concentric ripple breathing out from the fabric centre
@@ -2879,7 +2888,7 @@ nav a:hover::after {
   height: 72px;
   margin: -36px 0 0 -36px;
   border-radius: 50%;
-  border: 1px solid rgba(143, 193, 238, 0.55);
+  border: 1px solid rgba(127, 204, 236, 0.55);
   opacity: 0;
   pointer-events: none;
   animation: psRipple 5s ease-out infinite;
@@ -2932,16 +2941,16 @@ nav a:hover::after {
   border-radius: 50%;
   background: radial-gradient(
     circle at 38% 32%,
-    rgba(143, 193, 238, 0.9),
-    rgba(42, 91, 150, 0.55) 55%,
-    rgba(42, 91, 150, 0.15) 100%
+    rgba(127, 204, 236, 0.9),
+    rgba(21, 153, 206, 0.55) 55%,
+    rgba(21, 153, 206, 0.15) 100%
   );
   animation: psOrbBreathe 3.6s ease-in-out infinite;
 }
 
 @keyframes psOrbBreathe {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(42, 91, 150, 0.18); }
-  50%      { transform: scale(1.08); box-shadow: 0 0 34px rgba(42, 91, 150, 0.34); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(21, 153, 206, 0.18); }
+  50%      { transform: scale(1.08); box-shadow: 0 0 34px rgba(21, 153, 206, 0.34); }
 }
 
 /* Luminous ribbon between the cards — gradient stroke set on the SVG
@@ -2953,18 +2962,18 @@ nav a:hover::after {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-opacity: 0.7;
-  filter: drop-shadow(0 0 4px rgba(74, 127, 192, 0.8));
+  filter: drop-shadow(0 0 4px rgba(21, 153, 206, 0.8));
   transition: stroke-opacity 600ms ease, filter 600ms ease;
 }
 
 .ps-flow-hot {
   stroke-opacity: 0.95;
-  filter: drop-shadow(0 0 6px rgba(74, 127, 192, 0.9));
+  filter: drop-shadow(0 0 6px rgba(21, 153, 206, 0.9));
 }
 
 .ps-flow-dim {
   stroke-opacity: 0.38;
-  filter: drop-shadow(0 0 2px rgba(74, 127, 192, 0.4));
+  filter: drop-shadow(0 0 2px rgba(21, 153, 206, 0.4));
 }
 
 /* Luminous comet flowing along the silk thread, fabric → model.
@@ -2997,7 +3006,7 @@ nav a:hover::after {
    never disconnected; it merely holds its breath until the click. */
 .ps-flow-idle {
   stroke-opacity: 0.3;
-  filter: drop-shadow(0 0 2px rgba(74, 127, 192, 0.35));
+  filter: drop-shadow(0 0 2px rgba(21, 153, 206, 0.35));
 }
 
 /* ── Studio lighting composition ──────────────
@@ -3067,7 +3076,7 @@ nav a:hover::after {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 12px 28px rgba(255, 255, 255, 0.07),
-    inset 0 -30px 44px rgba(23, 43, 77, 0.16);
+    inset 0 -30px 44px rgba(23, 43, 61, 0.16);
 }
 
 .ps-fabric-sheen {
@@ -3106,11 +3115,11 @@ nav a:hover::after {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
-  background: rgba(23, 43, 77, 0.55);
+  background: rgba(23, 43, 61, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 18px rgba(23, 43, 77, 0.35);
+  box-shadow: 0 4px 18px rgba(23, 43, 61, 0.35);
   opacity: 0.88;
   pointer-events: none;
   transition: opacity 300ms ease, transform 300ms ease, box-shadow 300ms ease;
@@ -3119,7 +3128,7 @@ nav a:hover::after {
 .ps-fabric-wrap:hover .ps-click-badge {
   opacity: 1;
   transform: translateX(-50%) translateY(-2px);
-  box-shadow: 0 6px 24px rgba(42, 91, 150, 0.4), 0 0 0 1px rgba(143, 193, 238, 0.35);
+  box-shadow: 0 6px 24px rgba(21, 153, 206, 0.4), 0 0 0 1px rgba(127, 204, 236, 0.35);
 }
 
 /* ── AI workspace panel ───────────────────────
@@ -3129,8 +3138,8 @@ nav a:hover::after {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(74, 127, 192, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 127, 192, 0.11) 1px, transparent 1px);
+    linear-gradient(rgba(21, 153, 206, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 153, 206, 0.11) 1px, transparent 1px);
   background-size: 26px 26px;
   -webkit-mask: radial-gradient(120% 90% at 50% 45%, #000 25%, transparent 78%);
   mask: radial-gradient(120% 90% at 50% 45%, #000 25%, transparent 78%);
@@ -3147,7 +3156,7 @@ nav a:hover::after {
   inset: 0;
   background: radial-gradient(
     60% 50% at 50% 42%,
-    rgba(74, 127, 192, 0.10),
+    rgba(21, 153, 206, 0.10),
     transparent 70%
   );
   animation: psAmbientBreathe 6s ease-in-out infinite;
@@ -3170,7 +3179,7 @@ nav a:hover::after {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  border: 1px solid rgba(74, 127, 192, 0.35);
+  border: 1px solid rgba(21, 153, 206, 0.35);
   animation: psRingBreathe 3.6s ease-in-out infinite;
 }
 
@@ -3186,7 +3195,7 @@ nav a:hover::after {
 
 .ps-core-hot .ps-ai-ring {
   animation-duration: 1.4s;
-  border-color: rgba(143, 193, 238, 0.6);
+  border-color: rgba(127, 204, 236, 0.6);
 }
 
 /* Reveal complete — the hidden workspace stops paying animation cost */
@@ -3203,7 +3212,7 @@ nav a:hover::after {
   height: 4px;
   border-radius: 50%;
   background: var(--gold-bright);
-  box-shadow: 0 0 8px rgba(143, 193, 238, 0.9);
+  box-shadow: 0 0 8px rgba(127, 204, 236, 0.9);
 }
 
 /* ── Polished-glass title word ────────────────
@@ -3225,7 +3234,7 @@ nav a:hover::after {
   -webkit-text-fill-color: transparent;
   filter:
     drop-shadow(0 1px 0 rgba(255, 255, 255, 0.3))
-    drop-shadow(0 8px 22px rgba(42, 91, 150, 0.2));
+    drop-shadow(0 8px 22px rgba(21, 153, 206, 0.2));
 }
 
 .dark .ps-title .mis-hero-gold,
@@ -3239,7 +3248,7 @@ nav a:hover::after {
   );
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 8px 22px rgba(111, 168, 220, 0.22));
+  filter: drop-shadow(0 8px 22px rgba(77, 182, 226, 0.22));
 }
 
 /* ── Story rail (right column) ────────────────
@@ -3263,8 +3272,8 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(42, 91, 150, 0.3) 12%,
-    rgba(42, 91, 150, 0.3) 88%,
+    rgba(21, 153, 206, 0.3) 12%,
+    rgba(21, 153, 206, 0.3) 88%,
     transparent 100%
   );
 }
@@ -3273,8 +3282,8 @@ nav a:hover::after {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(111, 168, 220, 0.35) 12%,
-    rgba(111, 168, 220, 0.35) 88%,
+    rgba(77, 182, 226, 0.35) 12%,
+    rgba(77, 182, 226, 0.35) 88%,
     transparent 100%
   );
 }
@@ -3292,7 +3301,7 @@ nav a:hover::after {
   height: 7px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 10px rgba(74, 127, 192, 0.5);
+  box-shadow: 0 0 10px rgba(21, 153, 206, 0.5);
 }
 
 .ps-story-label {
@@ -3319,12 +3328,12 @@ nav a:hover::after {
 }
 
 .ps-insight-card:hover {
-  border-color: rgba(42, 91, 150, 0.3);
+  border-color: rgba(21, 153, 206, 0.3);
   box-shadow: var(--shadow-md);
 }
 
 .dark .ps-insight-card:hover {
-  border-color: rgba(111, 168, 220, 0.4);
+  border-color: rgba(77, 182, 226, 0.4);
 }
 
 .ps-insight-head {
@@ -3347,13 +3356,13 @@ nav a:hover::after {
   height: 36px;
   border-radius: 12px;
   color: var(--gold);
-  background: rgba(42, 91, 150, 0.08);
-  border: 1px solid rgba(42, 91, 150, 0.18);
+  background: rgba(21, 153, 206, 0.08);
+  border: 1px solid rgba(21, 153, 206, 0.18);
 }
 
 .dark .ps-insight-chip {
-  background: rgba(111, 168, 220, 0.12);
-  border-color: rgba(111, 168, 220, 0.28);
+  background: rgba(77, 182, 226, 0.12);
+  border-color: rgba(77, 182, 226, 0.28);
 }
 
 .ps-insight-chevron {
@@ -3370,7 +3379,7 @@ nav a:hover::after {
 
 .ps-insight-head:hover .ps-insight-chevron {
   color: var(--gold);
-  border-color: rgba(42, 91, 150, 0.35);
+  border-color: rgba(21, 153, 206, 0.35);
 }
 
 .ps-insight-divider {
@@ -3379,8 +3388,8 @@ nav a:hover::after {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(42, 91, 150, 0.22) 20%,
-    rgba(42, 91, 150, 0.22) 80%,
+    rgba(21, 153, 206, 0.22) 20%,
+    rgba(21, 153, 206, 0.22) 80%,
     transparent
   );
 }
@@ -3389,8 +3398,8 @@ nav a:hover::after {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(111, 168, 220, 0.28) 20%,
-    rgba(111, 168, 220, 0.28) 80%,
+    rgba(77, 182, 226, 0.28) 20%,
+    rgba(77, 182, 226, 0.28) 80%,
     transparent
   );
 }
@@ -3404,13 +3413,13 @@ nav a:hover::after {
    an interactive experience.
 ───────────────────────────────────────────── */
 .btn-glow {
-  background: linear-gradient(180deg, #17457c 0%, #0b2a52 100%);
+  background: linear-gradient(180deg, #17649B 0%, #0F3F63 100%);
   color: #fff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 0 1px rgba(111, 168, 220, 0.35),
-    0 10px 30px rgba(42, 91, 150, 0.35),
-    0 0 26px rgba(74, 127, 192, 0.28);
+    0 0 0 1px rgba(77, 182, 226, 0.35),
+    0 10px 30px rgba(21, 153, 206, 0.35),
+    0 0 26px rgba(21, 153, 206, 0.28);
 }
 
 /* Once the model is generated the CTA carries a stronger standing
@@ -3418,18 +3427,18 @@ nav a:hover::after {
 .btn-glow[data-emphasis] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 0 1.5px rgba(143, 193, 238, 0.55),
-    0 12px 34px rgba(42, 91, 150, 0.45),
-    0 0 40px rgba(74, 127, 192, 0.4);
+    0 0 0 1.5px rgba(127, 204, 236, 0.55),
+    0 12px 34px rgba(21, 153, 206, 0.45),
+    0 0 40px rgba(21, 153, 206, 0.4);
 }
 
 .btn-glow:hover {
   color: #fff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 0 0 1px rgba(143, 193, 238, 0.6),
-    0 14px 36px rgba(42, 91, 150, 0.45),
-    0 0 44px rgba(74, 127, 192, 0.42);
+    0 0 0 1px rgba(127, 204, 236, 0.6),
+    0 14px 36px rgba(21, 153, 206, 0.45),
+    0 0 44px rgba(21, 153, 206, 0.42);
 }
 
 /* Energy ribbon flowing left → right across the button, forever */
@@ -3444,12 +3453,12 @@ nav a:hover::after {
 
 .btn-glow-wave path {
   fill: none;
-  stroke: rgba(143, 193, 238, 0.85);
+  stroke: rgba(127, 204, 236, 0.85);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 0.35 0.65;
   stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 5px rgba(143, 193, 238, 0.9));
+  filter: drop-shadow(0 0 5px rgba(127, 204, 236, 0.9));
   animation: btnGlowFlow 2.6s linear infinite;
 }
 
@@ -3465,7 +3474,7 @@ nav a:hover::after {
   inset: 0;
   background: radial-gradient(
     110px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(143, 193, 238, 0.3),
+    rgba(127, 204, 236, 0.3),
     transparent 70%
   );
   opacity: 0;
@@ -3509,11 +3518,11 @@ nav a:hover::after {
 .footer-link:hover {
   color: var(--text-primary);
   transform: translateX(2px);
-  text-shadow: 0 0 14px rgba(42, 91, 150, 0.25);
+  text-shadow: 0 0 14px rgba(21, 153, 206, 0.25);
 }
 
 .dark .footer-link:hover {
-  text-shadow: 0 0 14px rgba(111, 168, 220, 0.3);
+  text-shadow: 0 0 14px rgba(77, 182, 226, 0.3);
 }
 
 .footer-link:hover::after {
@@ -3552,13 +3561,13 @@ nav a:hover::after {
 
 .footer-social:hover .footer-social-icon {
   color: var(--gold);
-  border-color: rgba(42, 91, 150, 0.35);
-  box-shadow: 0 4px 14px rgba(42, 91, 150, 0.14), 0 0 18px rgba(42, 91, 150, 0.1);
+  border-color: rgba(21, 153, 206, 0.35);
+  box-shadow: 0 4px 14px rgba(21, 153, 206, 0.14), 0 0 18px rgba(21, 153, 206, 0.1);
 }
 
 .dark .footer-social:hover .footer-social-icon {
-  border-color: rgba(111, 168, 220, 0.4);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 18px rgba(111, 168, 220, 0.14);
+  border-color: rgba(77, 182, 226, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 18px rgba(77, 182, 226, 0.14);
 }
 
 /* ─────────────────────────────────────────────
@@ -3591,21 +3600,21 @@ nav a:hover::after {
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   border: 1px solid var(--border);
-  box-shadow: 0 0 22px rgba(42, 91, 150, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 22px rgba(21, 153, 206, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition: box-shadow 340ms ease, filter 340ms ease;
 }
 
 .dark .sbp-icon-orb {
-  box-shadow: 0 0 22px rgba(111, 168, 220, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 22px rgba(77, 182, 226, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .de-card:hover .sbp-icon-orb {
   filter: brightness(1.12);
-  box-shadow: 0 0 32px rgba(42, 91, 150, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 32px rgba(21, 153, 206, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .dark .de-card:hover .sbp-icon-orb {
-  box-shadow: 0 0 32px rgba(111, 168, 220, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 32px rgba(77, 182, 226, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Occasional scanning beam crossing the technology canvas — a soft vertical
@@ -3616,7 +3625,7 @@ nav a:hover::after {
   bottom: 0;
   left: 0;
   width: 9%;
-  background: linear-gradient(90deg, transparent, rgba(143, 193, 238, 0.10), transparent);
+  background: linear-gradient(90deg, transparent, rgba(127, 204, 236, 0.10), transparent);
   pointer-events: none;
   will-change: transform, opacity;
   animation: sbpScan 16s ease-in-out infinite;
@@ -3640,4 +3649,279 @@ nav a:hover::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ─────────────────────────────────────────────
+   AI WORKFORCE HEXAGON + VASTRAAPP MCP
+───────────────────────────────────────────── */
+/* Connection lines: faint hexagon, spokes with light flowing to the hub. */
+.eco-line {
+  stroke: var(--gold);
+  stroke-opacity: 0.18;
+  fill: none;
+  transition: stroke-opacity 300ms ease;
+}
+
+.eco-spoke {
+  stroke: var(--gold);
+  stroke-opacity: 0.35;
+  stroke-dasharray: 3 7;
+  fill: none;
+  animation: ecoFlow 2.8s linear infinite;
+  transition: stroke-opacity 300ms ease;
+}
+
+.eco-spoke[data-active] {
+  stroke-opacity: 0.85;
+}
+
+@keyframes ecoFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Chat illustration bubbles (MCP page). */
+.mcp-bubble-user {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.mcp-bubble-ai {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* ─────────────────────────────────────────────
+   AI WORKFORCE ORBIT — round buttons around VastraApp MCP
+   Brand palette: #1599CE primary blue (dominant), #17649B deep blue,
+   #F39200 orange + #12B778 green as small accents in the border sweep.
+───────────────────────────────────────────── */
+.orbit-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  border-radius: 9999px;
+  text-align: center;
+  text-decoration: none;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    var(--shadow-card),
+    0 0 14px rgba(21, 153, 206, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: box-shadow 320ms ease;
+}
+
+@media (min-width: 640px) {
+  .orbit-btn { width: 112px; height: 112px; gap: 7px; }
+}
+
+/* Thin illuminated border: blue-dominant conic sweep with a short
+   green → orange accent arc, masked to a 1.5px ring. */
+.orbit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 200deg,
+    #1599CE 0%,
+    #17649B 30%,
+    #1599CE 55%,
+    #12B778 70%,
+    #F39200 80%,
+    #1599CE 92%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.orbit-btn:hover,
+.orbit-btn:focus-visible,
+.orbit-btn[data-active] {
+  box-shadow:
+    var(--shadow-md),
+    0 0 26px rgba(21, 153, 206, 0.30),
+    0 0 6px rgba(21, 153, 206, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.orbit-btn:hover::before,
+.orbit-btn:focus-visible::before,
+.orbit-btn[data-active]::before {
+  opacity: 1;
+}
+
+.orbit-btn:focus-visible { outline: 2px solid #1599CE; outline-offset: 3px; }
+
+.orbit-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: filter 320ms ease;
+}
+
+@media (min-width: 640px) {
+  .orbit-icon { width: 28px; height: 28px; }
+}
+
+.orbit-btn:hover .orbit-icon {
+  filter: drop-shadow(0 0 6px rgba(21, 153, 206, 0.55));
+}
+
+.orbit-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+  max-width: 80px;
+}
+
+@media (min-width: 640px) {
+  .orbit-label { font-size: 11.5px; max-width: 90px; }
+}
+
+.orbit-status {
+  position: absolute;
+  top: 12%;
+  right: 14%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--text-muted);
+  box-shadow: 0 0 0 2px var(--bg-elevated);
+  transition: background 400ms ease;
+}
+
+.orbit-status[data-online] {
+  background: #12B778;
+  animation: dotPulse 2.5s ease-in-out infinite;
+}
+
+/* Orbit ring: two soft pulses travelling round the circle. */
+.orbit-ring {
+  fill: none;
+  stroke: #1599CE;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+  stroke-dasharray: 5 45;
+  animation: orbitTravel 9s linear infinite;
+}
+
+@keyframes orbitTravel {
+  to { stroke-dashoffset: -100; }
+}
+
+.orbit-particles {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: orbitSpin 40s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit-hub-glow {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: orbitHubBreathe 5s ease-in-out infinite;
+}
+
+@keyframes orbitHubBreathe {
+  0%, 100% { opacity: 0.7; transform: scale(0.94); }
+  50%      { opacity: 1;   transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-particles,
+  .orbit-hub-glow,
+  .orbit-status[data-online] { animation: none; }
+}
+
+/* ─────────────────────────────────────────────
+   VASTRAAPP MCP PAGE — integration flow
+───────────────────────────────────────────── */
+.mcp-flow-link {
+  position: relative;
+  width: 24px;
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg, rgba(21, 153, 206, 0.55) 0 4px, transparent 4px 9px);
+  background-size: 18px 100%;
+  animation: mcpDash 1.4s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .mcp-flow-link { width: 40px; }
+}
+
+.mcp-flow-link-v {
+  width: 1.5px;
+  height: 36px;
+  background: repeating-linear-gradient(180deg, rgba(21, 153, 206, 0.55) 0 4px, transparent 4px 9px);
+  background-size: 100% 18px;
+  animation-name: mcpDashV;
+}
+
+.mcp-flow-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: #1599CE;
+  box-shadow: 0 0 8px rgba(21, 153, 206, 0.8);
+  animation: mcpDotX 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.mcp-flow-link-v .mcp-flow-dot {
+  top: 0;
+  left: 50%;
+  margin: -3px 0 0 -3px;
+  animation-name: mcpDotY;
+}
+
+@keyframes mcpDash  { to { background-position: 18px 0; } }
+@keyframes mcpDashV { to { background-position: 0 18px; } }
+@keyframes mcpDotX {
+  0%   { left: 0;    opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes mcpDotY {
+  0%   { top: 0;    opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* The MCP hub node: same card, brand-blue illuminated edge. */
+.mcp-flow-hub {
+  border-color: rgba(21, 153, 206, 0.45);
+  box-shadow: var(--shadow-card), 0 0 22px rgba(21, 153, 206, 0.18);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-flow-link,
+  .mcp-flow-dot { animation: none; }
+  .mcp-flow-dot { display: none; }
 }

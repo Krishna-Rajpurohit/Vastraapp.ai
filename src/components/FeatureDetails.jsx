@@ -121,9 +121,11 @@ export default function FeatureDetails({ steps, faqs, demo, crossLink }) {
         viewport={VIEWPORT}
         className="flex flex-col sm:flex-row items-center justify-center gap-3"
       >
-        <a href={demo.href} target="_blank" rel="noopener" className="btn-primary justify-center">
-          {demo.label}
-        </a>
+        {demo && (
+          <a href={demo.href} target="_blank" rel="noopener" className="btn-primary justify-center">
+            {demo.label}
+          </a>
+        )}
         <Link to={crossLink.to} className="btn-secondary justify-center">
           {crossLink.label}
         </Link>

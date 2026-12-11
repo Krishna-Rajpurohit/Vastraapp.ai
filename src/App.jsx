@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useTheme } from './utilities/useTheme'
 import { smoothScrollToSection } from './utilities/smoothScroll'
 import Navbar from './components/navigation/Navbar'
@@ -93,6 +93,8 @@ export default function App() {
               <Route path="/mis-assistant-demo" element={<MISExperiencePage />} />
               <Route path="/launch-assistant" element={<LaunchAssistantPage />} />
               <Route path="/ai-data-entry-demo" element={<DataEntryExperiencePage />} />
+              {/* MCP is one homepage section; keep the old URL working. */}
+              <Route path="/vastraapp-mcp" element={<Navigate to="/#vastraapp-mcp" replace />} />
               {/* New route? Register it in src/seo/seoConfig.js too — the build
                   emits per-route HTML only for configured paths. */}
               <Route path="*" element={<NotFoundPage />} />
